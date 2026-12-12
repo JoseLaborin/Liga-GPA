@@ -707,7 +707,8 @@ const REAL=[
  {pos:{JL:3,SA:2,ES:1,CS:4,GM:"DNF"},vr:"ES"},
  {pos:{JL:5,SA:2,ES:1,CS:4,GM:3},vr:"ES"},
  {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"CS"},
- {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"}
+ {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"},
+ {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -933,6 +934,12 @@ const PISTA={
  {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"ES",t:"Silva lo hizo otra vez: ahora se llevó a Mazato de paseo",b:["En plena sanción sin reinicios, Emir Silva provocó un choque que dejó fuera a Guillermo Mazato. Resultado: doble DNF y cero puntos para los dos.","Silva asegura que solo quería «compartir la experiencia de la sanción con un amigo». Mazato, por su parte, ya pidió que al auto de Silva le instalen claxon y luces intermitentes."]},
  {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"GM",t:"Mazato conoce el otro lado del karma",b:["En Okayama, las repeticiones lo señalaron como el origen del caos de la salida. En Watkins Glen, el universo le cobró con intereses… vía Emir Silva.","Fuentes cercanas aseguran que Mazato vuelve a pensar en el Call of Duty: «Ahí por lo menos los choques los provoco yo»."]},
  {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"JL",t:"La Liga GPA evalúa darle a Silva su propio carril",b:["Tras dos incidentes seguidos, la organización estudia medidas para Jeddah: un carril exclusivo, salida desde el pit lane o, de plano, que corra en otro servidor.","Mientras tanto, Arguello gana y recupera la punta con 40 puntos, uno más que Laborin, que firmó la vuelta rápida. Salcido sigue al acecho con 34."]}
+],
+7:[
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"ES",t:"A la tercera fue la vencida: Silva gana en Valencia",b:["Valencia necesitó tres intentos: dos carreras se suspendieron porque los pilotos tuvieron que atender asuntos fuera de la pista, y la tercera arrancó con un caos tal en la curva 1 que hubo que reiniciar a los 16 segundos.","Cuando por fin hubo carrera, Emir Silva hizo lo que no hacía desde Istanbul: terminar. Y de paso, ganar. En su último día de sanción sin reinicios, sin tocar a nadie y con una parada en pits a media carrera, se llevó su tercera victoria.","Vale Chisme, de Paddock Rosa, fue la única que lo vio venir: atinó al ganador y al podio completo. «Se los dije», escribió, antes de pedir aumento."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruzó primero… y aun así no ganó",b:["Saul Arguello salió de la pole y lideró casi toda la carrera. En la última vuelta recibió una sanción de 3 segundos y, aunque cruzó la meta centésimas delante de Silva, el tiempo extra lo bajó al segundo lugar.","El consuelo: sigue líder del campeonato con 47 puntos y le saca 7 a Laborin. Fuentes cercanas confirman que ya pidió por escrito que le expliquen qué fue exactamente lo que hizo."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"JL",t:"Laborin, una tarde para olvidar en Valencia",b:["José Laborin peleó por el podio en la primera vuelta, pero perdió terreno al final del giro, se llevó 3 segundos de sanción y en la última vuelta le cedió el cuarto lugar a Mazato. Terminó quinto, con un punto.","Ahora está a 7 de Arguello y Salcido lo persigue a solo uno. Don Chuy Cronómetro, que había apostado por él, declaró: «Un muro es un muro, y una mala tarde es una mala tarde»."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"GM",t:"Mazato manda a su doble de IA… y hace la vuelta rápida",b:["Ni Salcido ni Mazato corrieron en persona: los dos mandaron a sus dobles de IA. Al de Salcido le fue de maravilla: tercero, quinto podio de la temporada y a un punto de Laborin.","El de Mazato hizo la vuelta rápida, lideró 14 gloriosos segundos en la primera vuelta y terminó cuarto. Es su primera vuelta rápida del año. Ya hay quien propone que la IA corra el resto del campeonato."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -960,10 +967,16 @@ const REPORT={
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
  7:[
-  {r:"LT",win:"SA",pod:["SA","JL","CS"],t:"En un urbano gana el que no se distrae, y Arguello llega en racha. Diez años de carreras no me dejan mentir.",loca:"Laborin repite vuelta rápida.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","SA","CS"],t:"En urbanos Laborin no perdona: ya ganó en Norisring y los muros no son lo suyo.",loca:"Nadie se sale en la primera curva.",lok:null},
-  {r:"VC",win:"ES",pod:["ES","SA","CS"],t:"Última carrera de su sanción y Silva llega con hambre. Cuando no choca, gana.",loca:"Silva y Mazato terminan y se dan la mano.",lok:null},
-  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y hoy pongo a Mazato. Dejó el COD, practicó y el universo le debe una.",loca:"Mazato lidera de principio a fin.",lok:null}
+  {r:"LT",win:"SA",pod:["SA","JL","CS"],t:"En un urbano gana el que no se distrae, y Arguello llega en racha. Diez años de carreras no me dejan mentir.",loca:"Laborin repite vuelta rápida.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","SA","CS"],t:"En urbanos Laborin no perdona: ya ganó en Norisring y los muros no son lo suyo.",loca:"Nadie se sale en la primera curva.",lok:false},
+  {r:"VC",win:"ES",pod:["ES","SA","CS"],t:"Última carrera de su sanción y Silva llega con hambre. Cuando no choca, gana.",loca:"Silva y Mazato terminan y se dan la mano.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y hoy pongo a Mazato. Dejó el COD, practicó y el universo le debe una.",loca:"Mazato lidera de principio a fin.",lok:false}
+ ],
+ 8:[
+  {r:"LT",win:"SA",pod:["SA","CS","JL"],t:"En las permanentes largas manda la constancia, y Arguello no se baja del podio. Road America es su terreno.",loca:"Salcido suma su cuarto podio seguido.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Los grandes vuelven después de una mala tarde. Laborin tiene 6.4 km para olvidarse de Valencia.",loca:"Laborin recupera la punta del campeonato.",lok:null},
+  {r:"VC",win:"ES",pod:["ES","SA","GM"],t:"Ya sin sanción y con la confianza por las nubes. Le atiné en Valencia y no pienso cambiar de caballo.",loca:"Silva gana y nadie choca con nadie.",lok:null},
+  {r:"TR",win:"GM",pod:["GM","ES","CS"],t:"Ya hizo la vuelta rápida y ya lideró, aunque fueran 14 segundos. Nunca saben lo que voy a poner: el siguiente paso es ganar.",loca:"Mazato hace la vuelta rápida y gana.",lok:null}
  ]
 };
 /* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
