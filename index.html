@@ -700,6 +700,8 @@ const PISTAS=[
  {n:"Road America",p:"Estados Unidos",km:6.44,u:false},
  {n:"Rise Motordrome",p:"Ruanda",km:5.90,u:false},
  {n:"Sebring",p:"Estados Unidos",km:5.85,u:false}];
+/* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
+const SANC=[{p:"ES",pts:-2,tras:9,t:"Colisiones en los intentos de Sebring"}];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
  {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"ES"},
@@ -763,7 +765,7 @@ function compute(){
   const S=PILOTOS.map(p=>{
     const res=R.map(r=>r.pos[p]);
     const fin=res.map(num).filter(Boolean);
-    const cum=[0];R.forEach(r=>cum.push(cum[cum.length-1]+pts(r,p)));
+    const cum=[0];R.forEach((r,i)=>{let v=cum[cum.length-1]+pts(r,p);if(mode==="real")SANC.filter(x=>x.p===p&&x.tras===i+1).forEach(x=>v+=x.pts);cum.push(v)});
     const wins=fin.filter(n=>n===1).length, sec=fin.filter(n=>n===2).length;
     const vr=R.filter(r=>r.vr===p&&num(r.pos[p])).length;
     const avg=t=>{const rs=R.map((r,i)=>[r,i]).filter(([r,i])=>PISTAS[i].u===t);return rs.length?rs.reduce((a,[r])=>a+pts(r,p),0)/rs.length:null};
@@ -1007,7 +1009,8 @@ const PRONOS={
 };
 /* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
 const AVISOS={
- 10:[{tag:"Calendario · C10",real:true,spice:true,p:"SA",t:"Adiós, Las Vegas: la gran final se corre en Sebring",b:["La Liga GPA cambió la sede de la última carrera: el campeonato se decide en el Sebring International Raceway, en Florida, 5.85 km montados sobre las pistas de un viejo aeródromo militar, famosos por sus baches de concreto.","Con el cambio, el calendario termina con tres urbanos y siete permanentes. La organización asegura que no tuvo nada que ver con el casino; los pilotos aseguran que sí.","Laborin llega con 57 puntos, Silva con 54 y Arguello con 50. Sebring es la casa de las 12 Horas, pero aquí basta con cinco vueltas para que haya campeón."]}],
+ 10:[{tag:"Sanción · C10",real:true,spice:true,p:"ES",t:"Silva pierde dos puntos… en una carrera que todavía no se corre",b:["Los intentos de arrancar la final en Sebring terminaron en reinicio tras reinicio, y la dirección de carrera revisó las colisiones de esas salidas canceladas. Veredicto: Emir Silva pierde dos puntos del campeonato.","Silva baja de 54 a 52: ahora está a cinco de Laborin y apenas dos por delante de Arguello. La final pasa de duelo a pelea de tres en serio.","Es la primera sanción en la historia de la Liga GPA aplicada en una carrera que oficialmente no ha empezado. Vale Chisme asegura que Silva ya pidió que le cuenten los choques de las carreras canceladas como «prácticas libres»."]},
+ {tag:"Calendario · C10",real:true,spice:true,p:"SA",t:"Adiós, Las Vegas: la gran final se corre en Sebring",b:["La Liga GPA cambió la sede de la última carrera: el campeonato se decide en el Sebring International Raceway, en Florida, 5.85 km montados sobre las pistas de un viejo aeródromo militar, famosos por sus baches de concreto.","Con el cambio, el calendario termina con tres urbanos y siete permanentes. La organización asegura que no tuvo nada que ver con el casino; los pilotos aseguran que sí.","Laborin llega con 57 puntos, Silva con 52 y Arguello con 50. Sebring es la casa de las 12 Horas, pero aquí basta con cinco vueltas para que haya campeón."]}],
  7:[{tag:"Calendario · C7",real:true,spice:true,p:"ES",t:"Jeddah se cae del calendario: la Liga GPA se muda a Valencia",b:["Por cuestiones técnicas, la carrera 7 ya no se corre en Jeddah sino en el Valencia Street Circuit, en España: 5.4 km de calles, puerto y muros.","La organización niega que el cambio tenga algo que ver con los muros de Jeddah, pegados a la pista, ni con el historial reciente de cierto piloto. «Fue un tema técnico», insistió un vocero mientras escondía una lista de daños titulada «Silva, temporada 1».","El cambio no borra la sanción: Silva cumple en Valencia su segunda y última carrera sin reinicios. Mazato, por su parte, solo preguntó si en Valencia hay paella para los que abandonan en la primera vuelta.","Los reporteros de Paddock Picks mantienen sus pronósticos. Don Chuy Cronómetro asegura que «un muro es un muro, en Arabia o en España»."]}]
 };
 const PR_PTS={win:3,pod:1,loca:2};
