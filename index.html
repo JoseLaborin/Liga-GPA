@@ -552,18 +552,27 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .vsrows div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .vsrows div span:nth-child(2){text-align:center;color:var(--mute)}
 .vsrows div span:last-child{text-align:right}
+.dlay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:20px}
+.dlay .duel{margin-top:0}
+.dlay .vs{margin-top:0}
+.dlay .vsout,.dlay .vsrows{max-width:none}
+@media(max-width:1120px){.dlay{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="duelos">
   <div class="wrap">
     <h2>Duelos cara a cara</h2>
     <p class="lede">Cuántas veces el piloto de la fila terminó delante del de la columna. Si uno abandona y el otro termina, gana el que terminó.</p>
-    <div class="scroll"><table class="duel" id="duel"></table></div>
-    <div class="vs">
-      <label for="va" class="hint" style="margin:0">Comparar</label>
-      <select id="va"></select><span>contra</span><select id="vb"></select>
+    <div class="dlay">
+      <div class="scroll"><table class="duel" id="duel"></table></div>
+      <div class="dcmp">
+        <div class="vs">
+          <label for="va" class="hint" style="margin:0">Comparar</label>
+          <select id="va"></select><span>contra</span><select id="vb"></select>
+        </div>
+        <div class="vsout" id="vsout"></div>
+        <div class="vsrows" id="vsrows"></div>
+      </div>
     </div>
-    <div class="vsout" id="vsout"></div>
-    <div class="vsrows" id="vsrows"></div>
   </div>
 </section>
 <style>
