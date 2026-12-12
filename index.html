@@ -812,6 +812,7 @@ function render(){
 }
 
 function vs(){
+  [["#va","#vb"],["#vb","#va"]].forEach(([x,y])=>{const o=$(y).value;[...$(x).options].forEach(op=>{const off=op.value===o;op.disabled=off;op.hidden=off})});
   const a=$("#va").value,b=$("#vb").value,S=window.__S,D=window.__D;if(!S)return;
   const A=S.find(s=>s.p===a),B=S.find(s=>s.p===b);
   if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";return;}
