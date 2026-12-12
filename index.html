@@ -34,6 +34,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-o
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("gpa-modo")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
+<script>
+/* Vercel Web Analytics: solo se carga en el sitio publicado en Vercel */
+if(/\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var va=document.createElement("script");va.defer=true;va.src="/_vercel/insights/script.js";document.head.appendChild(va);}
+</script>
 </head>
 <body>
 
