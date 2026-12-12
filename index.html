@@ -552,7 +552,12 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .vsrows div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .vsrows div span:nth-child(2){text-align:center;color:var(--mute)}
 .vsrows div span:last-child{text-align:right}
-.dlay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:20px}
+.dlay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:stretch;margin-top:24px}
+.dlay>.scroll{height:100%}
+.dlay .duel{height:100%}
+.dcmp{display:flex;flex-direction:column}
+.dcmp .vsrows{margin-top:auto}
+.dcmp .vsrows div:last-child{border-bottom:0}
 .dlay .duel{margin-top:0}
 .dlay .vs{margin-top:0}
 .dlay .vsout,.dlay .vsrows{max-width:none}
@@ -561,7 +566,6 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 <section class="band" id="duelos">
   <div class="wrap">
     <h2>Duelos cara a cara</h2>
-    <p class="lede">Cuántas veces el piloto de la fila terminó delante del de la columna. Si uno abandona y el otro termina, gana el que terminó.</p>
     <div class="dlay">
       <div class="scroll"><table class="duel" id="duel"></table></div>
       <div class="dcmp">
@@ -790,7 +794,7 @@ function render(){
     else pod=i===done?`<span class="nx">Próxima carrera</span>`:`<span class="wait">Por correr</span>`;
     return `<li class="${r?"done":i===done?"next":""}">${FLAG[t.p]||""}<span class="rn">${i+1}</span><span class="tr">${trkSvg(t.n,"",1.8)}</span><div><div class="tn">${esc(t.n)}${t.u?'<span class="tag u">Urbano</span>':'<span class="tag">Permanente</span>'}</div><div class="td">${esc(t.p)} · ${t.km.toFixed(2)} km</div></div><div class="pod">${pod}</div></li>`}).join("");
   const D={};PILOTOS.forEach(a=>{D[a]={};PILOTOS.forEach(b=>D[a][b]=R.filter(r=>ahead(r,a,b)).length)});
-  $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self"></td>`:`<td class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self"></td>`:`<td class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
   const fb=$("#fbar");
   if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
   else{fb.hidden=true;fb.innerHTML="";}
