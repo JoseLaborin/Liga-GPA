@@ -708,7 +708,8 @@ const REAL=[
  {pos:{JL:5,SA:2,ES:1,CS:4,GM:3},vr:"ES"},
  {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"CS"},
  {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"},
- {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"}
+ {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"},
+ {pos:{JL:1,SA:"DNF",ES:2,CS:"DNF",GM:3},vr:"ES"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -940,6 +941,12 @@ const PISTA={
  {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruzó primero… y aun así no ganó",b:["Saul Arguello salió de la pole y lideró casi toda la carrera. En la última vuelta recibió una sanción de 3 segundos y, aunque cruzó la meta centésimas delante de Silva, el tiempo extra lo bajó al segundo lugar.","El consuelo: sigue líder del campeonato con 47 puntos y le saca 7 a Laborin. Fuentes cercanas confirman que ya pidió por escrito que le expliquen qué fue exactamente lo que hizo."]},
  {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"JL",t:"Laborin, una tarde para olvidar en Valencia",b:["José Laborin peleó por el podio en la primera vuelta, pero perdió terreno al final del giro, se llevó 3 segundos de sanción y en la última vuelta le cedió el cuarto lugar a Mazato. Terminó quinto, con un punto.","Ahora está a 7 de Arguello y Salcido lo persigue a solo uno. Don Chuy Cronómetro, que había apostado por él, declaró: «Un muro es un muro, y una mala tarde es una mala tarde»."]},
  {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"GM",t:"Mazato manda a su doble de IA… y hace la vuelta rápida",b:["Ni Salcido ni Mazato corrieron en persona: los dos mandaron a sus dobles de IA. Al de Salcido le fue de maravilla: tercero, quinto podio de la temporada y a un punto de Laborin.","El de Mazato hizo la vuelta rápida, lideró 14 gloriosos segundos en la primera vuelta y terminó cuarto. Es su primera vuelta rápida del año. Ya hay quien propone que la IA corra el resto del campeonato."]}
+],
+8:[
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"JL",t:"Laborin gana en Road America y es el nuevo líder",b:["José Laborin tomó la punta en la primera vuelta, cuando Arguello se salió, y ya no la soltó en las cinco vueltas. Es su tercera victoria del año y la primera desde Norisring.","Con 50 puntos pasa al frente del campeonato, tres por delante de Arguello. Don Chuy Cronómetro, que apostó por él, se adueña de la Tabla de los Picks y exige que lo llamen «el profeta de Wisconsin»."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"SA",t:"Arguello: de la pole al muro",b:["Saul Arguello arrancó adelante y lideraba la primera vuelta hasta que se salió de la pista. Desde ahí todo fue cuesta abajo: tres sanciones (+3, +8 y +13 segundos), una visita a pits y, al final, el auto parado contra el muro. DNF.","Pierde la punta del campeonato, que tenía desde Watkins Glen. Vale Chisme asegura que ya lo vieron ensayando la primera curva de Ruanda en una servilleta."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"ES",t:"Silva, segundo y con la vuelta rápida: el villano se reforma",b:["Libre por fin de su sanción, Emir Silva sumó su segundo podio seguido y la vuelta rápida. Mazato le quitó el segundo lugar en la vuelta 3, pero Silva se lo recuperó en la última vuelta.","Con 43 puntos está a siete de la punta. En el paddock ya circula la teoría de que la sanción le sirvió más que cualquier entrenamiento."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"GM",t:"Seis salidas, una carrera y dos dobles de IA con suerte muy distinta",b:["Road America necesitó seis arranques: cinco reinicios antes de que por fin hubiera carrera. La organización evalúa cobrar la salida número siete.","Las IAs vivieron tardes opuestas: la de Mazato terminó tercera y le dio su cuarto podio del año; la de Salcido abandonó en la vuelta 3 y le cortó una racha de tres podios seguidos."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -973,10 +980,16 @@ const PRONOS={
   {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y hoy pongo a Mazato. Dejó el COD, practicó y el universo le debe una.",loca:"Mazato lidera de principio a fin.",lok:false}
  ],
  8:[
-  {r:"LT",win:"SA",pod:["SA","CS","JL"],t:"En las permanentes largas manda la constancia, y Arguello no se baja del podio. Road America es su terreno.",loca:"Salcido suma su cuarto podio seguido.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Los grandes vuelven después de una mala tarde. Laborin tiene 6.4 km para olvidarse de Valencia.",loca:"Laborin recupera la punta del campeonato.",lok:null},
-  {r:"VC",win:"ES",pod:["ES","SA","GM"],t:"Ya sin sanción y con la confianza por las nubes. Le atiné en Valencia y no pienso cambiar de caballo.",loca:"Silva gana y nadie choca con nadie.",lok:null},
-  {r:"TR",win:"GM",pod:["GM","ES","CS"],t:"Ya hizo la vuelta rápida y ya lideró, aunque fueran 14 segundos. Nunca saben lo que voy a poner: el siguiente paso es ganar.",loca:"Mazato hace la vuelta rápida y gana.",lok:null}
+  {r:"LT",win:"SA",pod:["SA","CS","JL"],t:"En las permanentes largas manda la constancia, y Arguello no se baja del podio. Road America es su terreno.",loca:"Salcido suma su cuarto podio seguido.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Los grandes vuelven después de una mala tarde. Laborin tiene 6.4 km para olvidarse de Valencia.",loca:"Laborin recupera la punta del campeonato.",lok:true},
+  {r:"VC",win:"ES",pod:["ES","SA","GM"],t:"Ya sin sanción y con la confianza por las nubes. Le atiné en Valencia y no pienso cambiar de caballo.",loca:"Silva gana y nadie choca con nadie.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","ES","CS"],t:"Ya hizo la vuelta rápida y ya lideró, aunque fueran 14 segundos. Nunca saben lo que voy a poner: el siguiente paso es ganar.",loca:"Mazato hace la vuelta rápida y gana.",lok:false}
+ ],
+ 9:[
+  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Una victoria, un segundo lugar y una vuelta rápida en dos carreras. Cuando un piloto entra en racha, hay que subirse con él.",loca:"Arguello vuelve al podio.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El líder no se discute. Laborin ya ganó en urbano y en permanente; Ruanda es solo otra raya en la pared.",loca:"Laborin gana con más de 5 segundos de ventaja.",lok:null},
+  {r:"VC",win:"SA",pod:["SA","JL","ES"],t:"Arguello perdió la punta y está furioso. Me dicen que no ha dormido de tanto ensayar la primera curva.",loca:"Arguello y Laborin se tocan en la primera curva.",lok:null},
+  {r:"TR",win:"CS",pod:["CS","GM","JL"],t:"Nunca saben lo que voy a poner, y hoy pongo a Salcido: el único que no ha ganado en todo el año. Ya le toca.",loca:"Los dos de IA terminan en el podio.",lok:null}
  ]
 };
 /* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
