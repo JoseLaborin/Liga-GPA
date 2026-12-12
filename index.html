@@ -541,6 +541,12 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .duel td b{font:900 18px "Titillium Web"}
 .duel td.win b{color:var(--red)}
 .duel tr.dim,.duel .dimc{opacity:.35}
+.duel td.hc,.duel th.hc{background:color-mix(in srgb,var(--ca) 16%,transparent)}
+.duel td.hr,.duel th.hr{background:color-mix(in srgb,var(--cb) 16%,transparent)}
+.duel thead th.hc{box-shadow:inset 0 -4px 0 var(--ca)}
+.duel tbody th.hr{box-shadow:inset 4px 0 0 var(--cb)}
+.duel td.hx{background:linear-gradient(135deg,color-mix(in srgb,var(--ca) 30%,transparent) 50%,color-mix(in srgb,var(--cb) 30%,transparent) 50%);outline:2px solid var(--ink);outline-offset:-2px}
+.duel td,.duel th{transition:background-color .2s}
 .vs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 .vs select{font:600 16px Inter;padding:10px 12px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
 .vs select{max-width:100%}
@@ -804,7 +810,7 @@ function render(){
     else pod=i===done?`<span class="nx">Próxima carrera</span>`:`<span class="wait">Por correr</span>`;
     return `<li class="${r?"done":i===done?"next":""}">${FLAG[t.p]||""}<span class="rn">${i+1}</span><span class="tr">${trkSvg(t.n,"",1.8)}</span><div><div class="tn">${esc(t.n)}${t.u?'<span class="tag u">Urbano</span>':'<span class="tag">Permanente</span>'}</div><div class="td">${esc(t.p)} · ${t.km.toFixed(2)} km</div></div><div class="pod">${pod}</div></li>`}).join("");
   const D={};PILOTOS.forEach(a=>{D[a]={};PILOTOS.forEach(b=>D[a][b]=R.filter(r=>ahead(r,a,b)).length)});
-  $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self"></td>`:`<td class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th data-c="${s.p}" class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th data-r="${a.p}"><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self" data-r="${a.p}" data-c="${b.p}"></td>`:`<td data-r="${a.p}" data-c="${b.p}" class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
   const fb=$("#fbar");
   if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
   else{fb.hidden=true;fb.innerHTML="";}
@@ -814,6 +820,8 @@ function render(){
 function vs(){
   [["#va","#vb"],["#vb","#va"]].forEach(([x,y])=>{const o=$(y).value;[...$(x).options].forEach(op=>{const off=op.value===o;op.disabled=off;op.hidden=off})});
   const a=$("#va").value,b=$("#vb").value,S=window.__S,D=window.__D;if(!S)return;
+  {const t=$("#duel"),H=window.__HEX;t.style.setProperty("--ca",H[a]);t.style.setProperty("--cb",H[b]);
+   t.querySelectorAll("[data-c],[data-r]").forEach(el=>{const c=el.dataset.c===a,r=el.dataset.r===b;el.classList.toggle("hc",c);el.classList.toggle("hr",r);el.classList.toggle("hx",c&&r)});}
   const A=S.find(s=>s.p===a),B=S.find(s=>s.p===b);
   if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";return;}
   const H=window.__HEX,ph=p=>`<button type="button" class="vsph" data-p="${esc(p)}" style="--pc:${H[p]}" title="Ver ficha de ${FN(p)}"><img src="fotos/${esc(p)}.webp" alt="Foto de ${FN(p)}"></button>`;
