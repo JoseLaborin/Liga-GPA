@@ -560,15 +560,17 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .vsph img{width:118%;height:auto;max-width:none;display:block;margin-bottom:-6%}
 .vsn{font:700 18px "Titillium Web",sans-serif;margin-top:4px}
 .dcmp .vsout{margin-bottom:14px}
-.vsbody{flex:1;display:grid;grid-template-columns:clamp(110px,13vw,170px) minmax(0,1fr) clamp(110px,13vw,170px);gap:18px;margin-top:14px;min-height:0}
+.vsbody{flex:1;display:grid;grid-template-columns:clamp(120px,13vw,170px) minmax(0,1fr) clamp(120px,13vw,170px);gap:18px;min-height:0}
 .vscen{display:flex;flex-direction:column;min-width:0}
-.vscen .vsout{margin-top:0}
+.vscen .vsout{margin-top:48px}
 .vscen .vsrows{margin-top:auto}
-.vspic{display:flex;min-height:0}
-.vspic .vsph{width:100%;height:100%;min-height:220px;border-radius:10px}
+.vscol{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.vssel{width:100%;min-width:0;font:600 14px Inter,sans-serif;padding:8px 26px 8px 10px;min-height:40px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%23888%27/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer}
+.vspic{display:flex;flex:1;min-height:0}
+.vspic .vsph{width:100%;height:100%;min-height:200px;border-radius:10px}
 .vspic .vsph{position:relative}
 .vspic .vsph img{position:absolute;left:0;right:0;bottom:0;top:7%;width:100%;height:93%;max-width:none;margin:0;object-fit:cover;object-position:50% 0}
-@media(max-width:600px){.vspic .vsph img{width:190%;height:auto;left:50%;right:auto;bottom:0;top:auto;transform:translateX(-50%)}.vsbody{grid-template-columns:72px minmax(0,1fr) 72px;gap:10px}.vspic .vsph{min-height:150px}.vscen .vsout{gap:4px 6px}.vscen .vsn{font-size:13px}.vscen .mid{font-size:11px}.vscen .vsrows div{font-size:13px;grid-template-columns:2.2em minmax(0,1fr) 2.2em}.vscen .big{font-size:40px}}
+@media(max-width:600px){.vspic .vsph img{width:190%;height:auto;left:50%;right:auto;bottom:0;top:auto;transform:translateX(-50%)}.vssel{font-size:12px;padding:6px 16px 6px 7px;min-height:36px;background-position:right 5px center}.vscen .vsout{margin-top:44px}.vsbody{grid-template-columns:86px minmax(0,1fr) 86px;gap:10px}.vspic .vsph{min-height:150px}.vscen .vsout{gap:4px 6px}.vscen .vsn{display:none}.vsbody{gap:8px!important}.vscen .mid{font-size:11px}.vscen .vsrows div{font-size:13px;grid-template-columns:2.2em minmax(0,1fr) 2.2em}.vscen .big{font-size:40px}}
 
 .vsout .mid{color:var(--mute);font-size:14px;text-align:center}
 .vsrows{max-width:620px;margin-top:10px}
@@ -592,14 +594,10 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
     <div class="dlay">
       <div class="scroll"><table class="duel" id="duel"></table></div>
       <div class="dcmp">
-        <div class="vs">
-          <label for="va" class="hint" style="margin:0">Comparar</label>
-          <select id="va"></select><span>contra</span><select id="vb"></select>
-        </div>
         <div class="vsbody">
-          <div class="vspic" id="vpa"></div>
+          <div class="vscol"><select id="va" class="vssel" aria-label="Primer piloto"></select><div class="vspic" id="vpa"></div></div>
           <div class="vscen"><div class="vsout" id="vsout"></div><div class="vsrows" id="vsrows"></div></div>
-          <div class="vspic r" id="vpb"></div>
+          <div class="vscol"><select id="vb" class="vssel" aria-label="Segundo piloto"></select><div class="vspic r" id="vpb"></div></div>
         </div>
       </div>
     </div>
@@ -1091,7 +1089,7 @@ $("#combo").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if
 $("#stats").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)ficha(r.dataset.p)});
 $("#m-real").addEventListener("click",()=>{if(REAL.length){mode="real";render()}});
 $("#m-demo").addEventListener("click",()=>{mode="demo";render()});
-const opts=PILOTOS.map(p=>`<option value="${esc(p)}">${FN(p)}</option>`).join("");
+const opts=PILOTOS.map(p=>`<option value="${esc(p)}">${NM(p)}</option>`).join("");
 $("#va").innerHTML=opts;$("#vb").innerHTML=opts;$("#va").value=PILOTOS[0];$("#vb").value=PILOTOS[1];
 $("#va").addEventListener("change",vs);$("#vb").addEventListener("change",vs);
 const mb=$("#modebtn");
