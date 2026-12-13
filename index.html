@@ -560,7 +560,16 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .vsph img{width:118%;height:auto;max-width:none;display:block;margin-bottom:-6%}
 .vsn{font:700 18px "Titillium Web",sans-serif;margin-top:4px}
 .dcmp .vsout{margin-bottom:14px}
-@media(max-width:600px){.vsph{width:72px;height:84px}.vsside{flex-direction:column;align-items:flex-start;gap:6px}.vsside.r{flex-direction:column-reverse;align-items:flex-end}}
+.vsbody{flex:1;display:grid;grid-template-columns:clamp(110px,13vw,170px) minmax(0,1fr) clamp(110px,13vw,170px);gap:18px;margin-top:14px;min-height:0}
+.vscen{display:flex;flex-direction:column;min-width:0}
+.vscen .vsout{margin-top:0}
+.vscen .vsrows{margin-top:auto}
+.vspic{display:flex;min-height:0}
+.vspic .vsph{width:100%;height:100%;min-height:220px;border-radius:10px}
+.vspic .vsph{position:relative}
+.vspic .vsph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 12%;transform:scale(1.12);transform-origin:50% 100%}
+@media(max-width:600px){.vsbody{grid-template-columns:64px minmax(0,1fr) 64px;gap:10px}.vspic .vsph{min-height:150px}.vscen .vsout{gap:4px 6px}.vscen .vsn{font-size:14px}.vscen .mid{font-size:11px}.vscen .vsrows div{font-size:13px;grid-template-columns:2.2em minmax(0,1fr) 2.2em}.vscen .big{font-size:40px}}
+
 .vsout .mid{color:var(--mute);font-size:14px;text-align:center}
 .vsrows{max-width:620px;margin-top:10px}
 .vsrows div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
@@ -587,8 +596,11 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
           <label for="va" class="hint" style="margin:0">Comparar</label>
           <select id="va"></select><span>contra</span><select id="vb"></select>
         </div>
-        <div class="vsout" id="vsout"></div>
-        <div class="vsrows" id="vsrows"></div>
+        <div class="vsbody">
+          <div class="vspic" id="vpa"></div>
+          <div class="vscen"><div class="vsout" id="vsout"></div><div class="vsrows" id="vsrows"></div></div>
+          <div class="vspic r" id="vpb"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -829,9 +841,10 @@ function vs(){
   {const t=$("#duel"),H=window.__HEX;t.style.setProperty("--ca",H[a]);t.style.setProperty("--cb",H[b]);
    t.querySelectorAll("[data-c],[data-r]").forEach(el=>{const c=el.dataset.c===a,r=el.dataset.r===b;el.classList.toggle("hc",c);el.classList.toggle("hr",r);el.classList.toggle("hx",c&&r)});}
   const A=S.find(s=>s.p===a),B=S.find(s=>s.p===b);
-  if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";return;}
+  if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";$("#vpa").innerHTML=$("#vpb").innerHTML="";return;}
   const H=window.__HEX,ph=p=>`<button type="button" class="vsph" data-p="${esc(p)}" style="--pc:${H[p]}" title="Ver ficha de ${FN(p)}"><img src="fotos/${esc(p)}.webp" alt="Foto de ${FN(p)}"></button>`;
-  $("#vsout").innerHTML=`<div class="vsside">${ph(a)}<div><div class="big" style="color:${COL[a]}">${D[a][b]}</div><div class="vsn">${NM(a)}</div></div></div><div class="mid">carreras<br>por delante</div><div class="vsside r"><div><div class="big" style="color:${COL[b]}">${D[b][a]}</div><div class="vsn">${NM(b)}</div></div>${ph(b)}</div>`;
+  $("#vpa").innerHTML=ph(a);$("#vpb").innerHTML=ph(b);
+  $("#vsout").innerHTML=`<div class="vsside"><div><div class="big" style="color:${COL[a]}">${D[a][b]}</div><div class="vsn">${NM(a)}</div></div></div><div class="mid">carreras<br>por delante</div><div class="vsside r"><div><div class="big" style="color:${COL[b]}">${D[b][a]}</div><div class="vsn">${NM(b)}</div></div></div>`;
   const rows=[["Puntos",A.total,B.total],["Victorias",A.wins,B.wins],["Podios",A.pod,B.pod],["Vueltas rápidas",A.vr,B.vr],["DNF",A.dnf,B.dnf]];
   $("#vsrows").innerHTML=rows.map(([l,x,y])=>`<div><span class="num" style="font-weight:${x>y?700:400}">${x}</span><span>${l}</span><span class="num" style="font-weight:${y>x?700:400}">${y}</span></div>`).join("");
 }
@@ -1041,7 +1054,7 @@ const prFit=()=>{const g=$("#prgrid");g.classList.remove("ovf");g.classList.togg
 window.addEventListener("resize",prFit);
 $("#prtabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){prSel=+b.dataset.r;renderPronos()}});
 $("#prgrid").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)});
-$("#vsout").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)});
+[$("#vpa"),$("#vpb")].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)}));
 let NEWS=[];
 function renderNews(){
   const G=[];const nx=R.length+1;
