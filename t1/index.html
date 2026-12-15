@@ -235,7 +235,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
       <figure><img src="../img/a-bordo.webp" alt="Vista desde atrás del monoplaza en plena carrera"><figcaption>En pista</figcaption></figure>
       <div class="etx"><p class="lead" id="ed-t">La Liga GPA es el campeonato de carreras entre amigos del Grupo Premium Automotriz.</p><p class="sub">Cinco pilotos y diez Grandes Premios con reglamento al estilo F1, en el simulador LibreCorsa.</p><p class="big">Al límite —<span>curva tras curva.</span></p></div>
       <a class="nxc" id="nxc" href="#calendario"></a>
-      <figure class="lid" id="ed-lider-f"><img id="ed-lider" src="../fotos/JL.webp" alt="" style="object-position:center top"><figcaption id="ed-lider-c">Los pilotos</figcaption></figure>
+      <figure class="lid" id="ed-lider-f"><img id="ed-lider" src="fotos/JL.webp" alt="" style="object-position:center top"><figcaption id="ed-lider-c">Los pilotos</figcaption></figure>
     </div>
   </div>
 </section>
@@ -840,12 +840,12 @@ function render(){
   {const c=$("#nxc");if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
    else{c.innerHTML=`<span class="k">Temporada terminada</span><span class="t">${NM(L.p)}, campeón</span><span class="d">${L.total} puntos</span><span class="go">Ver calendario →</span>`;}}
   $("#hero-now").textContent=nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
-  if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="../fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
+  if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
   else{$("#ed-lider-c").textContent="Los pilotos";}
   $("#bsub").textContent=done?"Después de "+done+" de "+PISTAS.length+" carreras":"Antes de la primera carrera";
-  const card=(s,i)=>`<button type="button" class="pp p${i+1}${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><img class="ph" src="../fotos/${esc(s.p)}.webp" alt="" loading="eager"><span class="big">${i+1}</span><span class="nm" style="--len:${Math.max(4,(NOM[s.p]?NOM[s.p][1]:s.p).length)}">${NM(s.p)}</span><span class="fn">${FN(s.p)} · ${esc(s.p)}</span><span class="st"><span><strong>${s.total}</strong> pts</span><span>${s.wins} ${s.wins===1?"victoria":"victorias"}</span><span>${i===0?(done?(done===PISTAS.length?"Campeón":"Líder"):""):(L.total===s.total?"Empatado":"−"+(L.total-s.total))}</span></span></button>`;
+  const card=(s,i)=>`<button type="button" class="pp p${i+1}${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><img class="ph" src="fotos/${esc(s.p)}.webp" alt="" loading="eager"><span class="big">${i+1}</span><span class="nm" style="--len:${Math.max(4,(NOM[s.p]?NOM[s.p][1]:s.p).length)}">${NM(s.p)}</span><span class="fn">${FN(s.p)} · ${esc(s.p)}</span><span class="st"><span><strong>${s.total}</strong> pts</span><span>${s.wins} ${s.wins===1?"victoria":"victorias"}</span><span>${i===0?(done?(done===PISTAS.length?"Campeón":"Líder"):""):(L.total===s.total?"Empatado":"−"+(L.total-s.total))}</span></span></button>`;
   $("#podium").innerHTML=[1,0,2].map(i=>card(order[i],i)).join("");
-  $("#rest").innerHTML=order.slice(3).map((s,k)=>`<button type="button" class="rr${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><span class="rp">${k+4}</span><span class="av" style="background-image:url(../fotos/${esc(s.p)}.webp)"></span><span class="rn">${NM(s.p)}</span><span class="rb"><span>${s.pod} ${s.pod===1?"podio":"podios"} · ${s.vr} VR</span><span><strong>${s.total}</strong> pts</span></span></button>`).join("");
+  $("#rest").innerHTML=order.slice(3).map((s,k)=>`<button type="button" class="rr${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><span class="rp">${k+4}</span><span class="av" style="background-image:url(fotos/${esc(s.p)}.webp)"></span><span class="rn">${NM(s.p)}</span><span class="rb"><span>${s.pod} ${s.pod===1?"podio":"podios"} · ${s.vr} VR</span><span><strong>${s.total}</strong> pts</span></span></button>`).join("");
   const f1=v=>v==null?"—":v.toFixed(1);
   $("#stats tbody").innerHTML=order.map(s=>`<tr class="${dim(s.p)}" data-p="${esc(s.p)}" style="cursor:pointer"><td class="drvn"><span class="chip" style="background:${COL[s.p]}"></span>${NM(s.p)}</td><td class="num">${s.wins}</td><td class="num">${s.pod}</td><td class="num">${s.vr}</td><td class="num">${s.dnf}</td><td class="num">${f1(s.avgPos)}</td><td class="num">${s.best?s.best+".º":"—"}</td><td class="num">${f1(done?s.ppr:null)}</td><td><span class="form">${s.res.slice(-5).map(v=>num(v)?`<span class="${num(v)===1?"w":""}">${num(v)}</span>`:`<span class="d">DNF</span>`).join("")||"—"}</span></td></tr>`).join("");
   const maxT=Math.max(1,...S.flatMap(s=>[s.urb||0,s.per||0]));
@@ -862,7 +862,7 @@ function render(){
   const D={};PILOTOS.forEach(a=>{D[a]={};PILOTOS.forEach(b=>D[a][b]=R.filter(r=>ahead(r,a,b)).length)});
   $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th data-c="${s.p}" class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th data-r="${a.p}"><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self" data-r="${a.p}" data-c="${b.p}"></td>`:`<td data-r="${a.p}" data-c="${b.p}" class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
   const fb=$("#fbar");
-  if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(../fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
+  if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
   else{fb.hidden=true;fb.innerHTML="";}
   window.__D=D;window.__S=S;window.__O=order;vs();drawEvo();renderNews();renderPronos();renderResumen();requestAnimationFrame(prFit);
 }
@@ -874,7 +874,7 @@ function vs(){
    t.querySelectorAll("[data-c],[data-r]").forEach(el=>{const c=el.dataset.c===a,r=el.dataset.r===b;el.classList.toggle("hc",c);el.classList.toggle("hr",r);el.classList.toggle("hx",c&&r)});}
   const A=S.find(s=>s.p===a),B=S.find(s=>s.p===b);
   if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";$("#vpa").innerHTML=$("#vpb").innerHTML="";return;}
-  const H=window.__HEX,ph=p=>`<button type="button" class="vsph" data-p="${esc(p)}" style="--pc:${H[p]}" title="Ver ficha de ${FN(p)}"><img src="../fotos/${esc(p)}.webp" alt="Foto de ${FN(p)}"></button>`;
+  const H=window.__HEX,ph=p=>`<button type="button" class="vsph" data-p="${esc(p)}" style="--pc:${H[p]}" title="Ver ficha de ${FN(p)}"><img src="fotos/${esc(p)}.webp" alt="Foto de ${FN(p)}"></button>`;
   $("#vpa").innerHTML=ph(a);$("#vpb").innerHTML=ph(b);
   $("#vsout").innerHTML=`<div class="vsside"><div><div class="big" style="color:${COL[a]}">${D[a][b]}</div><div class="vsn">${NM(a)}</div></div></div><div class="mid">carreras<br>por delante</div><div class="vsside r"><div><div class="big" style="color:${COL[b]}">${D[b][a]}</div><div class="vsn">${NM(b)}</div></div></div>`;
   const rows=[["Puntos",A.total,B.total],["Victorias",A.wins,B.wins],["Podios",A.pod,B.pod],["Vueltas rápidas",A.vr,B.vr],["DNF",A.dnf,B.dnf]];
@@ -930,7 +930,7 @@ function ficha(p){
   const strip=PISTAS.map((t,i)=>{const r=R[i];if(!r)return `<div class="${i===done?"":"nx"}" title="${esc(t.n)}"><em>C${i+1}</em><b>·</b><i>${i===done?"Próx.":""}</i></div>`;
     const n=num(r.pos[p]),pt=pts(r,p),vr=r.vr===p&&n;
     return `<div class="${n===1?"w":n&&n<=3?"p3":!n?"dnf":""}" title="${esc(t.n)}"><em>C${i+1}</em><b>${n?n+"º":"DNF"}</b><i>${pt?"+"+pt:""}${vr?' <span style="color:var(--vr);font-weight:700">★</span>':""}</i></div>`}).join("");
-  $("#fbox").innerHTML=`<div class="fhero" style="--pc:${HX}"><span class="fp">${rank}<small>º</small></span><img src="../fotos/${esc(p)}.webp" alt="${FN(p)}"><div class="fn2"><b style="--len:${len}">${NM(p)}</b><span>${FN(p)} · ${esc(p)}</span></div></div>
+  $("#fbox").innerHTML=`<div class="fhero" style="--pc:${HX}"><span class="fp">${rank}<small>º</small></span><img src="fotos/${esc(p)}.webp" alt="${FN(p)}"><div class="fn2"><b style="--len:${len}">${NM(p)}</b><span>${FN(p)} · ${esc(p)}</span></div></div>
   <div class="fbody" style="--pc:${HX}"><div class="fnav"><div><button type="button" data-go="-1" aria-label="Piloto anterior">‹</button><button type="button" data-go="1" aria-label="Piloto siguiente">›</button></div><button type="button" data-close aria-label="Cerrar">✕</button></div>
   <p class="fsum" id="f-title"><b>${s.total} puntos</b> · ${gap}</p>
   <div class="fk"><div><strong>${s.wins}</strong><span>Victorias</span></div><div><strong>${s.pod}</strong><span>Podios</span></div><div><strong>${s.vr}</strong><span>Vueltas rápidas</span></div><div><strong>${s.dnf}</strong><span>DNF</span></div>
@@ -1080,7 +1080,7 @@ function renderPronos(){
   $("#prstat").innerHTML=`<span><b>Carrera ${prSel} · ${esc(t.n)}</b></span><span>${res?`Ganó <b>${NM(wReal)}</b>`:"Antes de la carrera"}</span>`;
   const mic=`<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
   $("#prgrid").innerHTML=PRONOS[prSel].map(x=>{const R0=REPORT[x.r],s=prScore(prSel,x);
-    return `<article class="prc" style="--rc:${R0.c}"><div class="prw"><span class="prav">${R0.ini}${mic}</span><div><h3>${esc(R0.n)}</h3><small>${esc(R0.m)}</small></div><button type="button" class="prpick" data-p="${esc(x.win)}" style="--pc:${H[x.win]}" title="Ver ficha de ${FN(x.win)}"><span class="ph" style="background-image:url(../fotos/${esc(x.win)}.webp)"></span><span><span class="k">Su ganador</span><b>${NM(x.win)}</b></span></button></div>
+    return `<article class="prc" style="--rc:${R0.c}"><div class="prw"><span class="prav">${R0.ini}${mic}</span><div><h3>${esc(R0.n)}</h3><small>${esc(R0.m)}</small></div><button type="button" class="prpick" data-p="${esc(x.win)}" style="--pc:${H[x.win]}" title="Ver ficha de ${FN(x.win)}"><span class="ph" style="background-image:url(fotos/${esc(x.win)}.webp)"></span><span><span class="k">Su ganador</span><b>${NM(x.win)}</b></span></button></div>
     <div class="prpod" aria-label="Podio pronosticado"><span class="pk">Podio</span>${x.pod.map((p,k)=>`<span data-n="${k+1}" class="${s&&s.top.includes(p)?"ok":""}" style="--pc:${H[p]}">${NM(p)}</span>`).join("")}</div>
     <p class="prq">${esc(x.t)}</p><p class="prl"><b>Efecto Safety Car:</b> ${esc(x.loca)}</p>
     ${s?`<div class="prres"><span class="${s.okW?"y":"n"}">${s.okW?"✓ Le atinó al ganador":"✗ Falló el ganador"}</span><span>${s.pod}/3 en el podio</span>${x.lok!=null?`<span class="${x.lok?"y":"n"}">${x.lok?"✓ Efecto Safety Car":"✗ Sin Safety Car"}</span>`:""}<span class="t">+${s.pts} pts</span></div>`:""}</article>`}).join("");
@@ -1132,8 +1132,8 @@ function renderNews(){
   NEWS=G.flatMap(g=>g.it);const H=window.__HEX;
   const tag=n=>`<span class="ntag${n.cr?" cr":""}">${esc(n.tag)}</span>`;
   const f=NEWS[0];
-  $("#nfeat").innerHTML=`<button type="button" class="nfeat" data-n="0"><span class="np" style="--pc:${H[f.p]}"><img src="../fotos/${esc(f.p)}.webp" alt=""></span><span class="nt"><span>${tag(f)}<h3>${esc(f.t)}</h3><p>${esc(f.b.join(" "))}</p></span><span class="nmore">Leer nota →</span></span></button>`;
-  const card=(n,k)=>`<button type="button" class="ncard" data-n="${k}"><span class="av" style="--pc:${H[n.p]};background-image:url(../fotos/${esc(n.p)}.webp)"></span><span>${tag(n)}<h4>${esc(n.t)}</h4><p>${esc(n.b[0])}</p></span></button>`;
+  $("#nfeat").innerHTML=`<button type="button" class="nfeat" data-n="0"><span class="np" style="--pc:${H[f.p]}"><img src="fotos/${esc(f.p)}.webp" alt=""></span><span class="nt"><span>${tag(f)}<h3>${esc(f.t)}</h3><p>${esc(f.b.join(" "))}</p></span><span class="nmore">Leer nota →</span></span></button>`;
+  const card=(n,k)=>`<button type="button" class="ncard" data-n="${k}"><span class="av" style="--pc:${H[n.p]};background-image:url(fotos/${esc(n.p)}.webp)"></span><span>${tag(n)}<h4>${esc(n.t)}</h4><p>${esc(n.b[0])}</p></span></button>`;
   const SHOW=2+(mode==="real"&&AVISOS[R.length+1]?1:0);let k=0,html="";
   G.forEach((g,gi)=>{const cards=g.it.map(n=>{const c=k?card(n,k):"";k++;return c}).join("");
     if((gi<SHOW||window.__nmore)&&cards)html+=`<h3 class="nlab">${g.l}</h3><div class="ngc">${cards}</div>`;});
@@ -1145,7 +1145,7 @@ function renderNews(){
 }
 const ndl=$("#nota");
 function nota(k){const n=NEWS[k],H=window.__HEX;if(!n)return;
-  $("#ndlg").innerHTML=`<div class="np" style="--pc:${H[n.p]}"><img src="../fotos/${esc(n.p)}.webp" alt="${FN(n.p)}"><button type="button" class="nx" data-x aria-label="Cerrar">✕</button></div><div class="nb"><span class="ntag${n.cr?" cr":""}">${esc(n.tag)}</span><h3 id="n-title">${esc(n.t)}</h3>${n.b.map(x=>`<p>${esc(x)}</p>`).join("")}<small>${n.spice?"Basada en lo que pasó en pista, con bastante sazón.":n.real?"Nota basada en lo que pasó en pista.":n.cr?"Crónica generada con los resultados de la carrera.":"Nota inventada, en broma. Cualquier parecido con la realidad es pura coincidencia… o no."}</small></div>`;
+  $("#ndlg").innerHTML=`<div class="np" style="--pc:${H[n.p]}"><img src="fotos/${esc(n.p)}.webp" alt="${FN(n.p)}"><button type="button" class="nx" data-x aria-label="Cerrar">✕</button></div><div class="nb"><span class="ntag${n.cr?" cr":""}">${esc(n.tag)}</span><h3 id="n-title">${esc(n.t)}</h3>${n.b.map(x=>`<p>${esc(x)}</p>`).join("")}<small>${n.spice?"Basada en lo que pasó en pista, con bastante sazón.":n.real?"Nota basada en lo que pasó en pista.":n.cr?"Crónica generada con los resultados de la carrera.":"Nota inventada, en broma. Cualquier parecido con la realidad es pura coincidencia… o no."}</small></div>`;
   if(!ndl.open)ndl.showModal();}
 $("#nmore").addEventListener("click",e=>{e.stopPropagation();window.__nmore=!window.__nmore;renderNews();requestAnimationFrame(prFit)});
 $("#noticias").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)nota(+b.dataset.n)});
