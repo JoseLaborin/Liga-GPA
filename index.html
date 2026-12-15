@@ -228,12 +228,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
         <h1 id="headline">Liga GPA</h1>
         <div class="meta" id="meta"></div>
       </div>
-      <div class="mode" role="group" aria-label="Datos que se muestran">
-        <button id="m-real" type="button" aria-pressed="false">Temporada real</button>
-        <button id="m-demo" type="button" aria-pressed="false">Ejemplo</button>
-      </div>
     </div>
-    <p class="demo" id="demo-note" hidden>Estás viendo <strong>datos de ejemplo</strong> (6 carreras inventadas) para ver cómo se llena la página. La Temporada 2 aún no arranca.</p>
     <div class="board" id="board">
       <div class="bhead"><div style="display:flex;align-items:center;gap:14px"><div class="bflag" aria-hidden="true"></div><b>Clasificación</b></div><span id="bsub"></span></div>
       <div class="podium" id="podium"></div>
@@ -871,9 +866,7 @@ function compute(){
 
 function render(){
   const {S,order}=compute();
-  $("#m-real").setAttribute("aria-pressed",mode==="real");$("#m-demo").setAttribute("aria-pressed",mode==="demo");
 
-  $("#demo-note").hidden=mode!=="demo";
   const done=R.length, L=order[0], second=order[1];
   if(!done){$("#headline").innerHTML="Temporada 2: <b>todos en cero</b>";}
   else if(done===PISTAS.length){const d=L.total-second.total;$("#headline").innerHTML=NM(L.p)+", <b>campeón</b>"+(d?" por "+d+" "+(d===1?"punto":"puntos"):"");}
@@ -1079,7 +1072,7 @@ const HOF=[
  {t:1,pil:{p:"SA",pts:60,d:"3 victorias · por 2 puntos sobre Laborin"},cons:null,picks:{n:"Vale Chisme",m:"Paddock Rosa",pts:14,c:"#d63384",ini:"VC"}}];
 const RECORDS=[
  ["Más victorias en una temporada","ES","4","Temporada 1"],
- ["Más puntos en una temporada","SA","60","Temporada 1 (sistema 10-7-5-3-1)"],
+ ["Más puntos en una temporada","SA","60","Temporada 1"],
  ["Más podios en una temporada","JL","7","Temporada 1, empatado con Salcido"],
  ["Más vueltas rápidas en una temporada","ES","4","Temporada 1"],
  ["Primera victoria de la historia","JL","Red Bull Ring","Temporada 1, carrera 1"]];
@@ -1130,8 +1123,6 @@ $("#board").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if
 $("#cons").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
 $("#combo").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
 $("#stats").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)ficha(r.dataset.p)});
-$("#m-real").addEventListener("click",()=>{mode="real";render()});
-$("#m-demo").addEventListener("click",()=>{mode="demo";render()});
 const opts=PILOTOS.map(p=>`<option value="${esc(p)}">${NM(p)}</option>`).join("");
 $("#va").innerHTML=opts;$("#vb").innerHTML=opts;$("#va").value=PILOTOS[0];$("#vb").value=PILOTOS[1];
 $("#va").addEventListener("change",vs);$("#vb").addEventListener("change",vs);
