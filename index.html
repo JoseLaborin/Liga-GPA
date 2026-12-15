@@ -722,7 +722,8 @@ const REAL=[
  {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"},
  {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"},
  {pos:{JL:1,SA:"DNF",ES:2,CS:"DNF",GM:3},vr:"ES"},
- {pos:{JL:2,SA:4,ES:1,CS:3,GM:5},vr:"ES"}
+ {pos:{JL:2,SA:4,ES:1,CS:3,GM:5},vr:"ES"},
+ {pos:{JL:5,SA:1,ES:4,CS:2,GM:3},vr:"GM"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -796,6 +797,7 @@ function render(){
   $("#demo-note").hidden=mode!=="demo";
   const done=R.length, L=order[0], second=order[1];
   if(!done){$("#headline").innerHTML="Arranca la temporada: <b>todos en cero</b>";}
+  else if(done===PISTAS.length){const d=L.total-second.total;$("#headline").innerHTML=NM(L.p)+", <b>campeón</b>"+(d?" por "+d+" "+(d===1?"punto":"puntos"):"");}
   else{const d=L.total-second.total;$("#headline").innerHTML=d?NM(L.p)+" lidera por <b>"+d+" "+(d===1?"punto":"puntos")+"</b>":NM(L.p)+" y "+NM(second.p)+", <b>empatados a "+L.total+"</b>";}
   const nx=PISTAS[done];
   $("#meta").textContent=(done?"Después de "+done+" de "+PISTAS.length+" carreras":"0 de "+PISTAS.length+" carreras")+(nx?" · Próxima: "+nx.n+(nx.u?" (urbano)":""):" · Temporada terminada");
@@ -806,10 +808,10 @@ function render(){
   {const c=$("#nxc");if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
    else{c.innerHTML=`<span class="k">Temporada terminada</span><span class="t">${NM(L.p)}, campeón</span><span class="d">${L.total} puntos</span><span class="go">Ver calendario →</span>`;}}
   $("#hero-now").textContent=nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
-  if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML="Líder · "+L.total+" pts<b>"+NM(L.p)+"</b>";}
+  if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
   else{$("#ed-lider-c").textContent="Los pilotos";}
   $("#bsub").textContent=done?"Después de "+done+" de "+PISTAS.length+" carreras":"Antes de la primera carrera";
-  const card=(s,i)=>`<button type="button" class="pp p${i+1}${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><img class="ph" src="fotos/${esc(s.p)}.webp" alt="" loading="eager"><span class="big">${i+1}</span><span class="nm" style="--len:${Math.max(4,(NOM[s.p]?NOM[s.p][1]:s.p).length)}">${NM(s.p)}</span><span class="fn">${FN(s.p)} · ${esc(s.p)}</span><span class="st"><span><strong>${s.total}</strong> pts</span><span>${s.wins} ${s.wins===1?"victoria":"victorias"}</span><span>${i===0?(done?"Líder":""):(L.total===s.total?"Empatado":"−"+(L.total-s.total))}</span></span></button>`;
+  const card=(s,i)=>`<button type="button" class="pp p${i+1}${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><img class="ph" src="fotos/${esc(s.p)}.webp" alt="" loading="eager"><span class="big">${i+1}</span><span class="nm" style="--len:${Math.max(4,(NOM[s.p]?NOM[s.p][1]:s.p).length)}">${NM(s.p)}</span><span class="fn">${FN(s.p)} · ${esc(s.p)}</span><span class="st"><span><strong>${s.total}</strong> pts</span><span>${s.wins} ${s.wins===1?"victoria":"victorias"}</span><span>${i===0?(done?(done===PISTAS.length?"Campeón":"Líder"):""):(L.total===s.total?"Empatado":"−"+(L.total-s.total))}</span></span></button>`;
   $("#podium").innerHTML=[1,0,2].map(i=>card(order[i],i)).join("");
   $("#rest").innerHTML=order.slice(3).map((s,k)=>`<button type="button" class="rr${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><span class="rp">${k+4}</span><span class="av" style="background-image:url(fotos/${esc(s.p)}.webp)"></span><span class="rn">${NM(s.p)}</span><span class="rb"><span>${s.pod} ${s.pod===1?"podio":"podios"} · ${s.vr} VR</span><span><strong>${s.total}</strong> pts</span></span></button>`).join("");
   const f1=v=>v==null?"—":v.toFixed(1);
@@ -892,7 +894,7 @@ function ficha(p){
   const others=PILOTOS.filter(q=>q!==p);
   const best=done?others.map(q=>[q,D[p][q],D[q][p]]).sort((a,b)=>b[1]-a[1]||(b[1]-b[2])-(a[1]-a[2]))[0]:null;
   const worst=done?others.map(q=>[q,D[q][p],D[p][q]]).sort((a,b)=>b[1]-a[1]||(b[1]-b[2])-(a[1]-a[2]))[0]:null;
-  const gap=rank===1?(done?"Líder del campeonato":"Sin carreras aún"):(L.total===s.total?"Empatado con el líder":(L.total-s.total)+" pts detrás de "+NM(L.p));
+  const gap=rank===1?(done?(done===PISTAS.length?"Campeón de la Liga GPA":"Líder del campeonato"):"Sin carreras aún"):(L.total===s.total?"Empatado con el líder":(L.total-s.total)+" pts detrás de "+NM(L.p));
   const strip=PISTAS.map((t,i)=>{const r=R[i];if(!r)return `<div class="${i===done?"":"nx"}" title="${esc(t.n)}"><em>C${i+1}</em><b>·</b><i>${i===done?"Próx.":""}</i></div>`;
     const n=num(r.pos[p]),pt=pts(r,p),vr=r.vr===p&&n;
     return `<div class="${n===1?"w":n&&n<=3?"p3":!n?"dnf":""}" title="${esc(t.n)}"><em>C${i+1}</em><b>${n?n+"º":"DNF"}</b><i>${pt?"+"+pt:""}${vr?' <span style="color:var(--vr);font-weight:700">★</span>':""}</i></div>`}).join("");
@@ -967,6 +969,12 @@ const PISTA={
  {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"ES",t:"Silva arrasa en Ruanda y se mete en la pelea por el título",b:["Por fin una carrera con una sola salida, y Emir Silva la aprovechó: arrancó tercero, pasó a todos en el arranque y sostuvo un duelo con Laborin que tuvo seis cambios de líder en el primer minuto. Desde ahí se escapó y ganó por 10 segundos, con vuelta rápida incluida.","Es su segunda victoria en tres carreras. Con 54 puntos queda a solo tres de Laborin. Laura T., de Stereo 100.3, fue la única que lo vio venir."]},
  {tag:"Sanción · C9",cr:true,real:true,spice:true,p:"GM",t:"Culpable: Mazato recibe 30 segundos por tocar a Arguello",b:["En la primera vuelta, Arguello y Mazato se intercambiaron el tercer lugar seis veces en poco más de medio minuto. Justo después de que Mazato lo recuperó, Arguello cayó hasta el quinto puesto y desde ahí perdió entre 11 y 12 segundos por vuelta contra el líder: el patrón de un auto tocado.","Arguello confirmó el contacto y la dirección de carrera sancionó a Mazato con 30 segundos. Con eso, Mazato baja al quinto lugar y Arguello sube al cuarto: dos puntos que lo dejan con 50, a siete de la punta.","Mazato ya anunció que apelará con un documento de 4,000 páginas que nadie en la organización piensa leer. Mientras tanto, Toño R. pide que en Sebring lo pongan a él de comisario."]},
  {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"JL",t:"Laborin, segundo y todavía líder: Sebring decide",b:["José Laborin peleó la punta en el arranque y terminó segundo. Llega a la última fecha con 57 puntos, tres por delante de Silva y siete sobre Arguello, que sigue vivo en las matemáticas.","Salcido, tercero en Ruanda, suma 44. La final en Sebring tiene tres aspirantes y un solo trofeo."]}
+],
+10:[
+ {tag:"Campeón · C10",cr:true,real:true,spice:true,p:"SA",t:"¡Saul Arguello, campeón de la Liga GPA!",b:["Llegó a Sebring tercero, a siete puntos de la punta, y se fue con la corona. Saul Arguello ganó la gran final en 8:44.123, su tercera victoria del año, y cerró la temporada con 60 puntos, dos más que Laborin.","Es la vuelta completa: de la pole al muro en Road America, de la investigación por el toque en Ruanda a campeón en Florida. Vale Chisme, la única de Paddock Picks que apostó por él, también se lleva la tabla de los pronósticos con 14 puntos."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"JL",t:"Laborin, el muro de Sebring le quitó el título",b:["José Laborin llegó como líder y a la final solo le faltaba no equivocarse. En la segunda vuelta se estrelló, siguió con el auto tocado, sumó 8 segundos de sanción y terminó quinto, a una vuelta. Un punto.","Se queda con el subcampeonato y 58 puntos, a dos del título. Don Chuy Cronómetro, que lo daba por campeón «sin despeinarse», pidió no hacer más preguntas."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"ES",t:"Silva se sale en la vuelta 2 y se despide de la corona",b:["Emir Silva necesitaba ganar. En la segunda vuelta se salió de la pista y, aunque volvió, ya no pudo alcanzar a los del podio: cuarto, a 86 segundos y con 3 segundos de sanción.","Cierra tercero en el campeonato con 55 puntos y cuatro victorias, más que nadie en la temporada. Los dos puntos de la sanción por los choques de los intentos previos no cambiaron el resultado, pero sí el ambiente."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"CS",t:"Salcido y Mazato, el podio que nadie vio venir",b:["Hicieron falta cinco reinicios para que la final arrancara. Cuando por fin hubo carrera, Carlos Salcido terminó segundo a 1.9 segundos del campeón y Guillermo Mazato tercero, a solo una décima de él y con la vuelta rápida.","Toño R., de Toño 93.9, había puesto a los dos en su podio. «Nunca saben lo que voy a poner», recordó, «pero esta vez sí sabía»."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1012,10 +1020,10 @@ const PRONOS={
   {r:"TR",win:"CS",pod:["CS","GM","JL"],t:"Nunca saben lo que voy a poner, y hoy pongo a Salcido: el único que no ha ganado en todo el año. Ya le toca.",loca:"Salcido y Mazato terminan en el podio.",lok:false}
  ],
  10:[
-  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Dos victorias en tres carreras y la vuelta rápida en las dos últimas. Silva llega a Sebring en el mejor momento de su vida.",loca:"Silva gana en Sebring y se corona.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El que llega de líder a la última carrera sabe administrar. Laborin no necesita ganar; necesita no equivocarse. Y aun así va a ganar.",loca:"Laborin es campeón sin despeinarse.",lok:null},
-  {r:"VC",win:"SA",pod:["SA","ES","JL"],t:"Arguello sigue vivo en las matemáticas y furioso con lo de Ruanda. Un piloto enojado en las viejas pistas de aterrizaje de Sebring es una bomba de tiempo… o un campeón.",loca:"Mazato y Arguello aclaran lo de Ruanda en la primera curva.",lok:null},
-  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y para cerrar el año pongo a Mazato. Sin presión, sin título en juego, sin nada que perder.",loca:"Mazato gana su primera carrera del año.",lok:null}
+  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Dos victorias en tres carreras y la vuelta rápida en las dos últimas. Silva llega a Sebring en el mejor momento de su vida.",loca:"Silva gana en Sebring y se corona.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El que llega de líder a la última carrera sabe administrar. Laborin no necesita ganar; necesita no equivocarse. Y aun así va a ganar.",loca:"Laborin es campeón sin despeinarse.",lok:false},
+  {r:"VC",win:"SA",pod:["SA","ES","JL"],t:"Arguello sigue vivo en las matemáticas y furioso con lo de Ruanda. Un piloto enojado en las viejas pistas de aterrizaje de Sebring es una bomba de tiempo… o un campeón.",loca:"Mazato y Arguello aclaran lo de Ruanda en la primera curva.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y para cerrar el año pongo a Mazato. Sin presión, sin título en juego, sin nada que perder.",loca:"Mazato gana su primera carrera del año.",lok:false}
  ]
 };
 /* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
