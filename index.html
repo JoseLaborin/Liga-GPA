@@ -658,14 +658,14 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
   </div>
 </section>
 <style>
-.rules{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:1px;background:#2a2a2f;margin-top:24px;border:1px solid #2a2a2f}
+.rules{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:#2a2a2f;margin-top:24px;border:1px solid #2a2a2f}
 .rules div{background:#141417;padding:16px 14px}
 .rules b{display:block;font:900 clamp(28px,3.4vw,46px)/1 "Titillium Web";color:#fff}
 .rules span{font-size:13px;color:#9b9ba3}
 .rules .vr b{color:#b57bff}
 .rnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;font-size:15px;color:#d6d6db}
 .rnotes strong{display:block;font:700 17px "Titillium Web";color:#fff;margin-bottom:4px}
-@media(max-width:900px){.rules{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:720px){.rules{grid-template-columns:repeat(4,minmax(0,1fr))}.rnotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rules{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:720px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}.rnotes{grid-template-columns:minmax(0,1fr)}}
 footer{background:#0b0b0c;color:#9b9ba3;border-top:1px solid #222;padding:28px max(5vw,16px) 40px;font-size:13px}
 .ftrk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #222}
 .ftrk a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#6f6f78;text-decoration:none;font-size:11px;text-align:center;transition:color .2s}
@@ -693,7 +693,7 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
     <p class="lede">Así se reparten los puntos en cada Gran Premio. Cada curva cuenta.</p>
     <div class="rules" id="rules"></div>
     <div class="rnotes">
-      <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera dentro del top 10.</div>
+      <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera dentro del top 4.</div>
       <div><strong>Constructores</strong>Cada equipo suma los puntos de sus dos pilotos. Hay campeón de pilotos y campeón de constructores.</div>
       <div><strong>Desempate</strong>Gana quien tenga más victorias; si siguen igual, más segundos lugares. Un DNF no suma puntos.</div>
     </div>
@@ -766,7 +766,7 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
 const PILOTOS=["JL","MG","SA","AG","ES","JN","GM","CS"];
 /* Código de cada piloto en LibreCorsa (para seguir las carreras) */
 const LC={MG:"NYA",JN:"HUY",AG:"RUB"};
-const PUNTOS=[25,18,15,12,10,8,6,4,2,1], BONO=1, BONO_TOP=10;
+const PUNTOS=[25,18,15,12,10,8,6,4], BONO=1, BONO_TOP=4;
 /* Equipos: n = nombre (provisional), c = color, p = pilotos */
 const EQUIPOS=[
  {id:"OP",n:"Optura",c:"#00a19b",p:["JL","MG"]},
@@ -1042,7 +1042,7 @@ const PRONOS={
  ]
 };/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
 const AVISOS={
- 1:[{tag:"Pretemporada",real:true,p:"SA",t:"Arranca la Temporada 2: ocho pilotos, cuatro equipos y dos coronas",b:["La Liga GPA vuelve más grande. Después de una Temporada 1 que se decidió por dos puntos en Sebring, el campeonato pasa de cinco a ocho pilotos y estrena formato por equipos.","Ahora hay dos títulos en juego: el de pilotos y el de constructores, que suma los puntos de los dos pilotos de cada equipo.","El reparto de puntos también cambia al estilo F1: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1 para los diez primeros, más un punto por la vuelta rápida si ese piloto termina en el top 10.","Saul Arguello defiende la corona; Laborin, Silva, Salcido y Mazato llegan con cuentas pendientes."]},
+ 1:[{tag:"Pretemporada",real:true,p:"SA",t:"Arranca la Temporada 2: ocho pilotos, cuatro equipos y dos coronas",b:["La Liga GPA vuelve más grande. Después de una Temporada 1 que se decidió por dos puntos en Sebring, el campeonato pasa de cinco a ocho pilotos y estrena formato por equipos.","Ahora hay dos títulos en juego: el de pilotos y el de constructores, que suma los puntos de los dos pilotos de cada equipo.","El reparto de puntos también cambia al estilo F1: 25, 18, 15, 12, 10, 8, 6 y 4 del primero al octavo, más un punto por la vuelta rápida si ese piloto termina en el top 4.","Saul Arguello defiende la corona; Laborin, Silva, Salcido y Mazato llegan con cuentas pendientes."]},
 {tag:"Fichajes",real:true,p:"MG",t:"Bienvenidos Gracia, Nájera y Gutiérrez",b:["Tres pilotos nuevos llegan a la parrilla. Moisés Gracia corre con José Laborin en Optura; Javier Nájera, con Emir Silva en Macrohard, y Alan Gutiérrez, con el campeón Saul Arguello en Mao Zedong.","Carlos Salcido y Guillermo Mazato forman Los Caballeros, el único equipo con los dos pilotos de la Temporada 1. Salcido ya se puso los colores de su compañero.","Cada pareja comparte color y monoplaza: el título de constructores se pelea en equipo."]},
  {tag:"Calendario",real:true,p:"ES",t:"Chang abre la Temporada 2 y Qiddiya la cierra",b:["La Liga GPA presentó el calendario: diez fechas, cuatro urbanas y seis permanentes, todas con trazado completo.","Arranca en Chang, Tailandia, y sigue por Mónaco, Sachsenring, Virginia, Valencia, Grobnik, Barbagallo, Norisring y Las Vegas. La gran final será en Qiddiya, Arabia Saudita: 8.16 km, el circuito más largo de la historia de la liga.","Siete sedes son nuevas: Mónaco, Valencia y Norisring repiten, y Las Vegas por fin tendrá su carrera después de quedarse fuera de la Temporada 1. Silva ya pidió el mapa de los muros de cada una."]}]
 };const PR_PTS={win:3,pod:1,loca:2};
