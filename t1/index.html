@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga GPA · Temporada 1</title>
+<meta name="claude:search" content="Página de la Liga GPA, un campeonato de carreras entre amigos en el simulador LibreCorsa, al estilo de la Fórmula 1. Muestra la clasificación como un tablero de podio de transmisión televisiva con la foto de cada piloto; al tocar un piloto se abre su ficha con estadísticas, una gráfica de puntos acumulados carrera a carrera, estadísticas por piloto, el calendario de diez pistas con su podio y una tabla de duelos cara a cara. Diseño al estilo de un sitio oficial de Fórmula 1: barra blanca con logo rojo, portada con el monoplaza y la marca gigante en rojo, bloque editorial con fotos en blanco y negro y secciones negras con tarjetas oscuras. Incluye noticias del paddock en broma y una cinta de última hora. Tiene un botón para cambiar a modo oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sport, a friends' league taken seriously
+   IDEA an official motorsport series website (white nav, red wordmark, black card sections)
+   PICTURE broadcast-style podium board with driver photos, then cumulative-points chart
+   COLOUR white paper, black ink, signal red #e10600, one colour per driver
+   TYPE Titillium Web (display, F1-like) + Inter
+   LAYOUT podium board full width, chart under it; same order on phone */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#666666;--rule:#e3e3e3;--panel:#f4f4f3;--red:#e2100f;--c1:#e10600;--c2:#1d4fd0;--c3:#f07800;--c4:#00a19b;--c5:#c2187a;--c6:#5b6577;--vr:#7e22ce}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+html[data-mode=dark]{color-scheme:dark;--bg:#151518;--ink:#f1f1f3;--mute:#a3a3ab;--rule:#2d2d33;--panel:#1f1f24;--red:#ff3b30;--c2:#5b84ff;--c6:#9aa3b2;--navbg:#151518;--ed:#1c1c20;--edline:#34343b;--vr:#a66bff}
+body{transition:background .25s,color .25s}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titillium Web",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:900}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lede{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{if(localStorage.getItem("gpa-modo")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
+<script>
+/* Vercel Web Analytics: solo se carga en el sitio publicado en Vercel */
+if(/\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var va=document.createElement("script");va.defer=true;va.src="/_vercel/insights/script.js";document.head.appendChild(va);}
+</script>
+</head>
+<body>
+
+<style>
+.top h1 b{color:var(--red);font-weight:900}
+.meta{color:var(--mute);margin-top:8px}
+.mode{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.mode button{border:0;background:none;padding:10px 16px;min-height:44px;font-weight:600}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mode button:disabled{opacity:.4;cursor:not-allowed}
+.demo{margin:14px 0 0;padding:8px 12px;border-left:4px solid var(--red);background:var(--panel);font-size:14px}
+.board{margin-top:24px;background:#15151e;color:#fff;border-radius:10px;overflow:clip;overflow-clip-margin:14px}
+.podium{position:relative}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(14px,2.5vw,24px);flex-wrap:wrap}
+.bhead b{font:900 italic clamp(20px,2.6vw,28px)/1 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.bhead span{font-size:13px;color:#c9c9d2}
+.bflag{width:64px;height:12px;background:repeating-conic-gradient(#fff 0 25%,#15151e 0 50%) 0 0/8px 8px;transform:skewX(-20deg)}
+.podium{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);align-items:end}
+.pp{container-type:inline-size;position:relative;min-height:300px;padding:16px clamp(10px,2vw,20px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;cursor:pointer;background:var(--pc);border:0;color:#fff;text-align:left;font:inherit}
+.pp.p1{min-height:370px}
+.pp::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.32) 1.3px,transparent 1.8px) 0 0/9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+.pp::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,color-mix(in srgb,var(--pc) 70%,#000) 8%,color-mix(in srgb,var(--pc) 40%,transparent) 55%,transparent)}
+.pp>*{position:relative;z-index:1}
+.pp .big{text-shadow:0 2px 12px rgba(0,0,0,.25);position:absolute;top:6px;left:clamp(10px,2vw,20px);font:900 clamp(84px,13vw,170px)/.85 "Titillium Web",sans-serif;letter-spacing:-.04em}
+.pp>img.ph{position:absolute;z-index:0;bottom:0;left:50%;height:86%;width:auto;max-width:none;transform:translateX(-38%)}
+.pp.p1>img.ph{height:84%}
+.pp .nm{font:900 italic min(72px,calc((100cqw - 4px) / (var(--len) * .76)))/.9 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.pp .fn{font:600 12px Inter;opacity:.9;margin-top:4px}
+.pp .st{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;font-size:13px;font-weight:600}
+.pp .st strong{font:900 22px/1 "Titillium Web"}
+.rest{padding:8px 0 14px}
+.rr{display:grid;grid-template-columns:3.2em 48px minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:10px;padding:5px clamp(14px,2.5vw,24px) 5px 0;cursor:pointer;background:none;border:0;color:#fff;width:100%;font:inherit;text-align:left}
+.rr .rp{font:900 italic 32px/1 "Barlow Condensed","Titillium Web",sans-serif;text-align:center}
+.rr .av{width:48px;height:48px;border-radius:50%;background:var(--pc) center top/120% auto no-repeat}
+.rr .rn{font:900 italic clamp(24px,3vw,32px)/1 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase}
+.rr .rb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,transparent,var(--pc) 30%);font:700 15px "Titillium Web";border-radius:2px}
+.rr .rb strong{font:900 22px/1 "Titillium Web"}
+.pp.dim,.rr.dim{opacity:.3}
+.pp,.rr{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.pp>img.ph{transition:transform .25s ease}
+@media(hover:hover){
+.pp:hover,.pp:focus-visible{filter:brightness(1.1);transform:scale(1.045);z-index:3;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.pp:hover>img.ph{transform:translateX(-38%) scale(1.05);transform-origin:bottom center}
+.rr:hover,.rr:focus-visible{filter:brightness(1.12);transform:scale(1.025);z-index:3}
+}
+@media(max-width:600px){.pp{min-height:220px}.pp.p1{min-height:270px}.pp .st{font-size:12px}.pp>img.ph{height:78%;transform:translateX(-44%)}.rr{grid-template-columns:2.4em 40px minmax(0,1fr) auto}.rr .av{width:40px;height:40px}.rr .rb span:first-child{display:none}}
+.chart{margin-top:clamp(28px,4vw,44px)}
+.chart h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Inter,sans-serif;fill:var(--mute)}
+.fig .lab{font:700 14px "Titillium Web",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:6px;line-height:1.45;opacity:0;transition:opacity .12s;z-index:2;white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<style>
+.nav{position:sticky;top:0;z-index:15;background:var(--navbg,#fff);border-bottom:1px solid var(--rule)}
+.nav ul{order:1}
+.modebtn{order:2;width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--rule);background:var(--panel);border-radius:50%;color:var(--ink)}
+.modebtn:hover{border-color:var(--ink)}
+.modebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.modebtn .sun{display:none}
+html[data-mode=dark] .modebtn .sun{display:block}
+html[data-mode=dark] .modebtn .moon{display:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.nav img{height:30px;width:auto;display:block}
+.nav ul{display:flex;gap:4px 22px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav li{flex:none}
+.nav a{color:var(--red);text-decoration:none;font-size:15px;white-space:nowrap;display:inline-block;padding:8px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.modebtn{order:1;margin-left:auto}.nav ul{order:2;width:100%;gap:18px}.nav a{font-size:14px;padding:4px 0}}
+.strip{background:#0b0b0c;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:stretch;overflow:hidden}
+.tk-l{flex:none;background:var(--red);color:#fff;padding:8px 14px;font-weight:800;font-style:italic;white-space:nowrap}
+.tk{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-in{display:flex;width:max-content;animation:tk 60s linear infinite;padding:8px 0}
+.tk-in span{white-space:nowrap;padding-right:42px}
+.tk-in b{color:#ff6a5e;margin-right:8px}
+.strip:hover .tk-in{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.fs{display:flex;flex-direction:column}
+@media(min-width:821px) and (min-height:620px){
+.fs{height:calc(100svh - var(--top,110px));min-height:520px}
+.fs .hero{flex:1 1 auto;min-height:0}
+.fs .ed{flex:none;padding-block:clamp(16px,2.4vh,28px)}
+.fs .hero .word{font-size:clamp(64px,min(10.5vw,15vh),150px)}
+.fs .hero .txt{padding-block:clamp(16px,3vh,48px)}
+.fs .eb,.fs .eb>*{min-height:clamp(150px,22vh,200px)}
+}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--bg);min-height:min(78svh,620px)}
+.hero .pic{position:relative;background:#0b0b0c;overflow:hidden;min-height:300px}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 60%}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.35),transparent 25%,transparent 78%,#0b0b0c),linear-gradient(0deg,rgba(11,11,12,.4),transparent 30%)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(28px,5vw,64px) clamp(20px,3vw,40px)}
+.word{font:900 italic clamp(64px,10.5vw,150px)/.82 "Titillium Web",sans-serif;color:var(--red);letter-spacing:-.045em;margin:0;text-transform:uppercase}
+.hero h2{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin:22px 0 0;line-height:1.15}
+.hero .now{margin-top:14px;color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;margin-top:22px}
+.btn:hover{background:#b80500}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{order:-1;align-items:flex-start;text-align:left}.hero .pic{min-height:300px}}
+.ed{background:var(--ed,#f1f0ee);color:var(--ink)}
+.eb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,1.05fr) minmax(0,.62fr);gap:0;background:var(--bg);border:1px solid var(--rule);border-radius:12px;overflow:hidden;min-height:200px}
+.eb>*{position:relative;min-height:200px}
+.eb>*+*{border-left:1px solid var(--rule)}
+.eb figure{margin:0;overflow:hidden;background:var(--panel)}
+.eb figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12)}
+.eb figcaption{position:absolute;left:0;bottom:0;background:#0b0b0c;color:#fff;font-size:12px;font-weight:600;padding:4px 8px;line-height:1.35}
+.eb .lid{background:color-mix(in srgb,var(--pc,#888) 24%,var(--bg))}
+.eb .lid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--pc,#888) 55%,transparent) 1.2px,transparent 1.7px) 0 0/8px 8px;-webkit-mask:linear-gradient(180deg,#000,transparent 80%);mask:linear-gradient(180deg,#000,transparent 80%)}
+.eb .lid img{filter:none;object-fit:contain;object-position:center bottom}
+.eb .lid figcaption{border-left:4px solid var(--pc,#888)}
+.eb figcaption b{display:block;font:900 italic 18px/1.05 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase}
+.eb .etx{padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.eb .lead{font:700 clamp(17px,1.6vw,20px)/1.3 "Titillium Web";margin:0}
+.eb .sub{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.eb .big{font:900 clamp(22px,2.2vw,28px)/1 "Titillium Web";color:var(--red);letter-spacing:-.02em;margin:0}
+.eb .big span{font:600 13px Inter;color:var(--ink);letter-spacing:0;margin-left:6px}
+.nxc{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:18px 20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:background .2s ease}
+.nxc>svg.fl{position:absolute;inset:0 auto 0 0;width:100%;height:100%;opacity:.16;-webkit-mask:linear-gradient(90deg,#000 10%,transparent);mask:linear-gradient(90deg,#000 10%,transparent)}
+.nxc>*{position:relative}
+.nxc .k{font-size:13px;font-weight:600;color:var(--mute)}
+.nxc .t{font:900 clamp(24px,2.6vw,34px)/1.05 "Titillium Web";margin:2px 0}
+.nxc .t em{font-style:normal;color:var(--red);margin-right:8px}
+.nxc .d{font-size:14px;color:var(--mute)}
+.nxc .ntr{position:absolute;right:16px;top:14px;bottom:14px;width:34%;color:var(--red);opacity:.9}
+.nxc .ntr svg{width:100%;height:100%}
+.nxc .k,.nxc .t,.nxc .d,.nxc .go{padding-right:36%}
+.nxc .go{margin-top:8px;font-size:13px;font-weight:700;color:var(--red)}
+@media(hover:hover){.nxc:hover{background:var(--panel)}}
+@media(max-width:900px){.eb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eb .etx{grid-column:1/-1;order:-1}.eb>*+*{border-left:0}.eb>*{border-top:1px solid var(--rule);min-height:170px}.eb .etx{border-top:0}.eb .nxc{grid-column:1/-1;order:3}.eb figure{order:1}.eb figure:last-child{border-left:1px solid var(--rule)}}
+.sec-h{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;padding-top:20px;border-top:1px solid var(--rule);margin-bottom:10px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.top h1{font-size:clamp(28px,3.6vw,42px);font-weight:900;margin-top:6px}
+.top h1 b{color:var(--red);font-weight:900}
+.meta{color:var(--mute);margin-top:8px}
+.mode{display:inline-flex;border:1px solid var(--ink);overflow:hidden}
+.mode button{border:0;background:none;padding:10px 16px;min-height:44px;font-weight:600}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mode button:disabled{opacity:.4;cursor:not-allowed}
+.demo{margin:14px 0 0;padding:8px 12px;border-left:4px solid var(--red);background:var(--panel);font-size:14px}
+</style>
+<style>
+.arch{background:#111;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.arch a{color:#fff;font-weight:700;margin-left:8px}
+.navt2{color:var(--ink)!important;font-weight:700}
+.rsm .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:22px}
+.rsm .k div{background:var(--bg);padding:16px 18px;border-top:4px solid var(--pc,var(--ink))}
+.rsm .k b{display:block;font:900 clamp(26px,3vw,36px)/1.05 "Titillium Web",sans-serif}
+.rsm .k span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.rsm .k em{display:block;font-style:normal;font-weight:600;margin-top:2px}
+.rsm h3{font:900 22px "Titillium Web",sans-serif;margin:30px 0 12px}
+.rsm ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rsm li{display:grid;grid-template-columns:3.2em minmax(0,11em) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.rsm li .n{font:900 24px "Titillium Web",sans-serif;color:var(--mute)}
+.rsm li .t{font:700 17px "Titillium Web",sans-serif}
+.rsm li .d{font-size:14px;color:var(--mute)}
+.rsm li .w{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.rsm li .w i{width:10px;height:10px;border-radius:2px;background:var(--pc)}
+@media(max-width:700px){.rsm li{grid-template-columns:2.4em minmax(0,1fr) auto}.rsm li .d{grid-column:2/-1}}
+</style>
+<div class="arch">Estás viendo el archivo de la <b>Temporada 1</b>.<a href="../">Ir a la temporada actual →</a></div>
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Liga GPA, inicio"><img src="../img/gpa-rojo.png" alt="GPA" width="105" height="30"></a>
+    <button type="button" class="modebtn" id="modebtn" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <ul>
+      <li><a href="#resumen">Resumen</a></li>
+      <li><a href="#clasificacion">Clasificación</a></li>
+      <li><a href="#noticias">Noticias</a></li>
+      <li><a href="#calendario">Calendario</a></li>
+      <li><a href="#estadisticas">Estadísticas</a></li>
+      <li><a href="#duelos">Duelos</a></li>
+      <li><a href="#reglamento">Reglamento</a></li>
+      <li><a href="../" class="navt2">Temporada actual →</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="strip" aria-label="Última hora"><span class="tk-l">Última hora</span><div class="tk"><div class="tk-in" id="tk-in"><span>Cinco pilotos. Diez carreras. Siempre al límite.</span></div></div></div>
+<div class="fs">
+<header class="hero" id="inicio">
+  <div class="pic">
+    <img src="../img/auto-lateral.webp" alt="Monoplaza de la Liga GPA en el garaje de LibreCorsa">
+
+  </div>
+  <div class="txt">
+    <h1 class="word">Liga<br>GPA</h1>
+    <h2>Al límite en cada curva.<br>Temporada 1 en LibreCorsa.</h2>
+    <div class="now" id="hero-now"></div>
+    <a class="btn" href="#clasificacion">Ver clasificación</a>
+  </div>
+</header>
+
+<section class="band ed" aria-labelledby="ed-t">
+  <div class="wrap">
+    <div class="eb">
+      <figure><img src="../img/a-bordo.webp" alt="Vista desde atrás del monoplaza en plena carrera"><figcaption>En pista</figcaption></figure>
+      <div class="etx"><p class="lead" id="ed-t">La Liga GPA es el campeonato de carreras entre amigos del Grupo Premium Automotriz.</p><p class="sub">Cinco pilotos y diez Grandes Premios con reglamento al estilo F1, en el simulador LibreCorsa.</p><p class="big">Al límite —<span>curva tras curva.</span></p></div>
+      <a class="nxc" id="nxc" href="#calendario"></a>
+      <figure class="lid" id="ed-lider-f"><img id="ed-lider" src="../fotos/JL.webp" alt="" style="object-position:center top"><figcaption id="ed-lider-c">Los pilotos</figcaption></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="band rsm" id="resumen">
+  <div class="wrap">
+    <h2>Resumen de la Temporada 1</h2>
+    <p class="lede">Diez carreras, cinco pilotos y una final decidida por dos puntos.</p>
+    <div class="k" id="rsm-k"></div>
+    <h3>Los momentos de la temporada</h3>
+    <ol id="rsm-m"></ol>
+  </div>
+</section>
+
+<section class="band" id="clasificacion">
+  <div class="wrap">
+    <div class="sec-h top">
+      <div>
+        <h2>Clasificación</h2>
+        <h1 id="headline">Liga GPA</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="mode" role="group" aria-label="Datos que se muestran">
+        <button id="m-real" type="button" aria-pressed="false">Temporada real</button>
+        <button id="m-demo" type="button" aria-pressed="false">Ejemplo</button>
+      </div>
+    </div>
+    <p class="demo" id="demo-note" hidden>Estás viendo <strong>datos de ejemplo</strong> (6 carreras inventadas) para ver cómo se llena la página. La temporada real aún no arranca.</p>
+    <div class="board" id="board">
+      <div class="bhead"><div style="display:flex;align-items:center;gap:14px"><div class="bflag" aria-hidden="true"></div><b>Clasificación</b></div><span id="bsub"></span></div>
+      <div class="podium" id="podium"></div>
+      <div class="rest" id="rest"></div>
+    </div>
+    <p class="hint">Toca un piloto para ver su ficha con todas sus estadísticas.</p>
+    <div class="chart">
+      <h3>Puntos acumulados, carrera a carrera</h3>
+      <div class="fig" id="evo"><svg id="evo-svg" role="img" aria-label="Gráfica de puntos acumulados por piloto"></svg><div class="tip" id="evo-tip"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.news{background:var(--ed,#f1f0ee)}
+.news .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;padding-top:20px;border-top:1px solid var(--edline,#cfcfcf)}
+.news .hd p{margin:0;font-size:13px;color:var(--mute)}
+.ngrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.nfeat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--bg);border:1px solid var(--rule);border-radius:10px;overflow:hidden;text-align:left;padding:0;color:var(--ink);min-height:320px}
+.nfeat .np{position:relative;background:var(--pc);overflow:hidden;min-height:240px}
+.nfeat .np::before,.ndlg .np::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.3) 1.3px,transparent 1.8px) 0 0/9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 75%);mask:linear-gradient(180deg,#000,transparent 75%)}
+.nfeat .np img,.ndlg .np img{position:absolute;bottom:0;left:50%;height:92%;width:auto;max-width:none;transform:translateX(-45%)}
+.nfeat .nt{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ntag{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:3px}
+.ntag.cr{background:var(--ink);color:var(--bg)}
+.nfeat h3{font:900 clamp(24px,2.6vw,34px)/1.05 "Titillium Web";margin:12px 0 10px}
+.nfeat p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nmore{font-size:14px;font-weight:700;color:var(--red)}
+#nfeat{display:grid}
+.nfeat{height:100%}
+.nside{display:grid;gap:10px;align-content:start}
+.ncard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px;text-align:left;color:var(--ink);width:100%}
+.ncard .av{width:52px;height:52px;border-radius:50%;background:var(--pc) center top/120% auto no-repeat}
+.ncard h4{font:700 17px/1.2 "Titillium Web";margin:6px 0 4px}
+.ncard p{margin:0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ncard.nhide{display:none}
+.nmorebtn{display:block;margin:16px auto 0;min-height:44px;padding:0 22px;border:1px solid var(--ink);background:none;font-weight:600}
+.nmorebtn:hover{background:var(--ink);color:var(--bg)}
+.nfeat,.ncard{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+@media(hover:hover){.nfeat:hover,.ncard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.14);filter:brightness(1.03)}}
+@media(max-width:860px){.ngrid{grid-template-columns:minmax(0,1fr)}.nrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.nfeat{grid-template-columns:minmax(0,1fr)}.nfeat .np{min-height:220px}}
+#nota{padding:0;border:0;border-radius:12px;width:min(760px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:auto}
+#nota::backdrop{background:rgba(10,10,16,.74)}
+#nota[open]{animation:fin .22s ease-out}
+.ndlg .np{position:relative;background:var(--pc);height:min(42vh,300px);overflow:hidden}
+.ndlg .nx{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+.ndlg .nb{padding:22px clamp(18px,4vw,32px) 26px}
+.ndlg h3{font:900 clamp(26px,3.4vw,38px)/1.05 "Titillium Web";margin:12px 0 14px}
+.ndlg p{margin:0 0 12px;font-size:17px;line-height:1.6}
+.ndlg small{display:block;margin-top:14px;color:var(--mute);font-size:13px}
+</style>
+<section class="band news" id="noticias">
+  <div class="wrap">
+    <div class="hd"><h2>Noticias del paddock</h2><p>Las crónicas y las notas «Desde la pista» son reales; lo demás es inventado y en broma.</p></div>
+    <div class="nlay">
+      <div class="nleft">
+        <div id="nfeat"></div>
+        <div id="ngroups"></div>
+        <button type="button" class="nmorebtn" id="nmore" hidden></button>
+      </div>
+      <div class="qwrap"><aside class="qpanel" id="pronosticos" aria-labelledby="pr-t">
+        <div class="qhd"><h2 id="pr-t">Paddock Picks</h2><span class="qsub">Lo que dice la prensa, en broma</span></div>
+        <div class="prtabs" id="prtabs" role="group" aria-label="Carrera"></div>
+        <div class="prstat" id="prstat"></div>
+        <div class="prgrid" id="prgrid"></div>
+        <div class="prtab" id="prtab"></div>
+      </aside></div>
+    </div>
+  </div>
+</section>
+<dialog id="nota" aria-labelledby="n-title"><div class="ndlg" id="ndlg"></div></dialog>
+<style>
+.nlay{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:22px;margin-top:22px;align-items:start}
+.nlab{display:flex;align-items:center;gap:12px;margin:26px 0 10px;font:700 13px/1 "Titillium Web",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.nlab::after{content:"";flex:1;height:1px;background:var(--edline,#cfcfcf)}
+.nlab b{color:var(--ink)}
+.ngc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ngc>:last-child:nth-child(odd){grid-column:1/-1}
+.qpanel{--bg:#0b0b0c;--ink:#f3f3f3;--mute:#9b9ba3;background:#0b0b0c;color:#f3f3f3;border:1px solid #2a2a2f;border-radius:12px;padding:20px}
+.qpanel h2{font-size:clamp(22px,2.2vw,28px)}
+.qhd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.qsub{font-size:12px;color:var(--mute)}
+.nlay{align-items:stretch}
+.qwrap{position:relative}
+.qpanel{display:flex;flex-direction:column}
+@media(min-width:1001px){
+ .qpanel{position:absolute;inset:0}
+ .prgrid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a40 transparent;padding-right:4px;margin-right:-4px}
+ .prgrid.ovf{-webkit-mask:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(180deg,#000 calc(100% - 26px),transparent);padding-bottom:20px}
+ .nlay.open{align-items:start}.nlay.open .qwrap{position:sticky;top:84px}.nlay.open .qpanel{position:static}
+ .nlay.open .prgrid{-webkit-mask:none;mask:none;padding-bottom:0}
+}
+@media(min-width:1001px) and (max-width:1180px){.nlay{grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr)}}
+.prtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.prtabs:empty{display:none}
+.prtabs button{min-height:34px;padding:0 12px;border:1px solid #3a3a40;background:none;color:#fff;border-radius:999px;font-size:13px;font-weight:600}
+.prtabs button[aria-pressed="true"]{background:#fff;color:#0b0b0c;border-color:#fff}
+.prstat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:#c9c9cf;margin:12px 0 10px;padding-top:10px;border-top:1px solid #2a2a2f}
+.prstat b{color:#fff}
+.prgrid{display:grid;gap:8px;align-content:start}
+.prc{background:#1a1a1e;border-radius:10px;padding:11px 14px;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--rc)}
+.prw{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center}
+.prrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.prpod .pk{background:none;padding:0;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.prpod .pk::before{content:none}
+.prav{position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:var(--rc);display:grid;place-items:center;font:900 15px "Titillium Web",sans-serif;color:#fff}
+.prav svg{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;padding:3px;border-radius:50%;background:#0b0b0c;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.prw h3{font:700 16px/1.15 "Titillium Web",sans-serif;margin:0}
+.prw small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.prpick{display:flex;gap:8px;align-items:center;background:#111114;border-radius:999px;padding:4px 12px 4px 4px;border:0;color:#fff;cursor:pointer;text-align:left}
+.prpick .ph{width:34px;height:34px;border-radius:50%;background:var(--pc) center top/120% auto no-repeat;flex:none}
+.prpick .k{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.prpick b{display:block;font:900 italic 18px/1 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase}
+.prpick:hover{background:#26262b}
+.prpod{display:flex;gap:5px;flex-wrap:wrap}
+.prpod span{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 7px 3px 0;background:#111114;border-radius:4px;overflow:hidden}
+.prpod span::before{content:attr(data-n);display:grid;place-items:center;width:20px;align-self:stretch;background:var(--pc);font-weight:700;color:#fff}
+.prpod span.ok{outline:1px solid #3ccf7a}
+.prq{margin:0;font-size:13px;line-height:1.45;color:#dcdce0}
+.prq::before{content:"«"}.prq::after{content:"»"}
+.prl{margin:0;font-size:13px;color:#c9c9cf;border-left:2px solid var(--rc);padding-left:9px}
+.prl b{color:#fff}
+.prres{display:flex;flex-wrap:wrap;gap:5px}
+.prres span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;background:#2a2a2f;color:#c9c9cf}
+.prres .y{background:#16502f;color:#7ff0ad}.prres .n{background:#4a1616;color:#ffb1b1}.prres .t{background:#fff;color:#0b0b0c}
+.prtab{margin-top:10px;padding-top:12px;border-top:1px solid #2a2a2f;flex:none}
+.prtab h3{font:700 17px/1.1 "Titillium Web",sans-serif;margin:0 0 3px}
+.prtab>p{margin:0 0 8px;font-size:12px;color:var(--mute)}
+.prtab ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.prtab li{display:grid;grid-template-columns:1.1em 26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #222227;font-size:14px}
+.prtab li .prav{width:26px;height:26px;font-size:10px}
+.prtab li em{font-style:normal;color:var(--mute);font-size:11px;display:block}
+.prtab li>span:nth-child(3){font-size:13px;line-height:1.2}
+.prtab li strong{font:700 19px "Titillium Web",sans-serif}
+.prtab .rl{margin-top:10px;font-size:12px;color:var(--mute);line-height:1.5}
+@media(max-width:1000px){.nlay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ngc{grid-template-columns:minmax(0,1fr)}.qpanel{padding:14px}}
+@media(max-width:420px){.prtab ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px) and (min-width:1001px),(max-width:400px){.prpick .k{display:none}.prpick b{font-size:16px}}
+@media(max-width:1180px) and (min-width:1001px){.prtab ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.dark{--bg:#0b0b0c;--ink:#f3f3f3;--mute:#9b9ba3;--rule:#2a2a2f;--panel:#1a1a1e;background:#0b0b0c;color:#f3f3f3}
+.ess{position:relative;overflow:hidden}
+.ess .wrap{position:relative;z-index:1}
+.ess .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #333;padding-top:22px}
+.ess .hd .btn{margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.card{background:#1c1c20;color:#fff;text-decoration:none;min-height:170px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:background .15s}
+.card:hover{background:#26262b}
+.card svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:700 19px/1.2 "Titillium Web";margin-top:12px}
+.card p{margin:0;font-size:13px;color:#b9b9c0;text-align:right;line-height:1.35}
+.grid5h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px;margin-top:40px;border-top:1px solid #333;padding-top:20px}
+.grid5h h3{font:900 clamp(22px,2.4vw,28px)/1 "Titillium Web"}
+.grid5h p{margin:0;font-size:13px;color:#9b9ba3}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.car5{position:relative;background:#161619;border:0;border-radius:8px;overflow:hidden;padding:0;color:#fff;text-align:left;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.car5 img{display:block;width:100%;aspect-ratio:840/470;object-fit:cover;transition:transform .3s ease}
+.car5 span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:3px solid var(--pc)}
+.car5 b{font:900 italic 20px/1 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase}
+.car5 i{font-style:normal;font-size:12px;color:#9b9ba3;white-space:nowrap}
+@media(hover:hover){.car5:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.5)}.car5:hover img{transform:scale(1.06)}}
+@media(max-width:900px){.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.car5 span{flex-direction:column;align-items:flex-start;gap:3px}.car5 b{font-size:18px}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cards{grid-template-columns:minmax(0,1fr)}.card{min-height:130px}}
+</style>
+
+
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right}
+.tbl td.drvn{font-family:"Titillium Web";font-weight:700;font-size:18px;white-space:nowrap}
+.tbl tr.dim{opacity:.35}
+.form{display:inline-flex;gap:3px;justify-content:flex-end}
+.form span{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 4px;border-radius:4px;font:700 13px "Titillium Web";background:var(--panel)}
+.form .w{background:var(--red);color:#fff}
+.form .d{color:var(--red);background:transparent;border:1px solid var(--red)}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.bars .row{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.bars .track{height:22px;background:var(--panel);border-radius:3px;overflow:hidden;display:flex}
+.bars .seg{height:100%}
+.bars .v{text-align:right;font:700 15px "Titillium Web"}
+.key{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.combo{margin-top:26px}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) 10.5em minmax(0,1fr);align-items:center;gap:14px;margin:8px 0;cursor:pointer}
+.cbh{font-size:13px;font-weight:600;color:var(--mute);cursor:default;margin-bottom:2px}
+.cbh span:first-child{text-align:right}
+.cb strong{text-align:center;font:700 16px "Titillium Web";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .tt{display:flex;justify-content:flex-end;height:26px;overflow:hidden;padding-left:12px}
+.cb .tt i{flex:none;transform:skewX(21deg)}
+.cb .tt i:last-child{margin-right:-6px;padding-right:14px!important}
+.cb .h{display:flex;overflow:hidden}
+.cb .h.l{justify-content:flex-end}
+.cb i{display:flex;align-items:center;height:100%;font-style:normal;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;gap:8px}
+.cb em{font-style:italic;font-weight:500}
+.cb b{font-style:italic;font-weight:600}
+.cb .u{background:var(--pc);justify-content:flex-end;padding-right:8px}
+.cb .u em{margin-right:auto;padding-left:10px}
+.cb .pm{background:color-mix(in srgb,var(--pc) 55%,#fff);padding-left:8px}
+.cb .pm em{margin-left:auto;padding-right:10px}
+.cb .u em:empty,.cb .pm em:empty{display:none}
+.cb .sb{display:flex;align-items:center;height:26px;overflow:hidden;padding-right:12px}
+.cb .sb i{padding:0 8px;justify-content:flex-end;flex:none;transform:skewX(-21deg)}
+.cb .sb>:first-child{margin-left:-6px;padding-left:14px}
+.cb i>em,.cb i>b,.cb .tot>span{display:inline-block}
+.cb .tt i>em,.cb .tt i>b{transform:skewX(-21deg)}
+.cb .sb i>em,.cb .tot>span{transform:skewX(21deg)}
+.cb .sb i em:empty{display:none}
+.cb .w{background:var(--red)}
+.cb .p{background:var(--ink);color:var(--bg)!important}
+.cb .p em{margin-right:auto}
+.cb .vr{background:var(--vr);justify-content:center!important}
+.cb .sb em b{font-weight:800;margin-left:3px}
+@media(max-width:520px){.cb .sb .wd{display:none}.cb .sb em b{margin-left:0}}
+.cb .tot{flex:none;height:26px;display:flex;align-items:center;padding:0 10px;border:1px solid var(--ink);background:var(--bg);transform:skewX(-21deg)}
+.cb .tot>span{font:italic 600 13px Inter;white-space:nowrap}
+
+.cb.dim{opacity:.3}
+@media(hover:hover){.cb:not(.cbh):hover{filter:brightness(1.06)}.cb:not(.cbh):hover strong{color:var(--red)}}
+@media(max-width:760px){.cb{grid-template-columns:minmax(0,1fr);gap:4px;margin:14px 0}.cb strong{text-align:left;order:-1}.cbh{display:none}.cb .tt::before{content:none}}
+.bf{display:grid;grid-template-columns:2.6em minmax(0,1fr) 6.2em minmax(0,1fr) 2.6em;align-items:center;gap:8px;margin:9px 0}
+.bf .t{height:24px;background:var(--panel);border-radius:3px;overflow:hidden;display:flex}
+.bf .t.l{justify-content:flex-end}
+.bf .t i{display:block;height:100%;background:var(--pc);border-radius:3px}
+.bf b{text-align:center;font:700 16px "Titillium Web";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bf .v{font:700 15px "Titillium Web"}
+.bf .v.r{text-align:right}
+.bf.dim{opacity:.3}
+.bfh{margin:12px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.bfh .l{text-align:right}
+@media(max-width:420px){.bf{grid-template-columns:2.2em minmax(0,1fr) 5em minmax(0,1fr) 2.2em;gap:5px}.bf b{font-size:14px}}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band" id="estadisticas">
+  <div class="wrap">
+    <h2 id="stats-title">Estadísticas por piloto</h2>
+    <p class="lede">Posición promedio solo cuenta carreras terminadas. La forma muestra las últimas cinco carreras; el rojo es victoria.</p>
+    <div class="scroll" style="margin-top:20px">
+      <table class="tbl" id="stats">
+        <thead><tr><th>Piloto</th><th>Victorias</th><th>Podios</th><th>V. rápidas</th><th>DNF</th><th>Pos. prom.</th><th>Mejor</th><th>Pts/carrera</th><th>Forma</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="combo" id="combo"></div>
+  </div>
+</section>
+
+<style>
+.cal{list-style:none;margin:20px 0 0;padding:10px 0 0;border-top:2px solid var(--ink);display:grid;gap:4px}
+.cal li{position:relative;overflow:hidden;display:grid;grid-template-columns:3em 58px minmax(0,1.3fr) minmax(0,2fr);gap:12px 20px;align-items:center;padding:14px 12px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.cal li>*{position:relative;z-index:1}
+.cal li>svg.fl{position:absolute;z-index:0;inset:0 auto 0 0;width:min(62%,560px);height:100%;opacity:.2;-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
+html[data-mode=dark] .cal li>svg.fl{opacity:.26}
+.cal li.next>svg.fl{opacity:.32}
+.cal li>svg.fl{transition:opacity .2s ease}
+@media(hover:hover){.cal li:hover{transform:translateY(-3px) scale(1.012);box-shadow:0 10px 26px rgba(0,0,0,.14);filter:brightness(1.04);z-index:2;border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.cal li:hover>svg.fl{opacity:.42}
+html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:brightness(1.15)}}
+.cal .vr{display:inline-flex;align-items:center;gap:5px;background:var(--vr);color:#fff;border-radius:4px;padding:2px 8px 2px 6px;font-weight:700}
+.cal .vr.nop{opacity:.6}
+.cal .vr.nop::after{content:"sin punto";font-weight:500;font-size:12px;margin-left:4px}
+.cal .vr em{color:#fff;opacity:.85;margin:0}
+.cal .vr svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.cal .rn{font:900 30px/1 "Titillium Web";color:var(--mute)}
+.cal li.done .rn{color:var(--ink)}
+.cal li.next{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 10%,transparent),transparent)}
+.cal li.next .rn{color:var(--red)}
+.cal .tn{font:700 20px/1.15 "Titillium Web"}
+.cal .td{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:2px;border:1px solid currentColor}
+.tag.u{color:var(--red)}
+.pod{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.pod span{white-space:nowrap;font-weight:600}
+.pod em{font-style:normal;color:var(--mute);font-weight:500;margin-right:4px}
+.pod .wait{color:var(--mute);font-weight:500}
+.pod .nx{color:var(--red);font-weight:700}
+@media(max-width:600px){.cal li{grid-template-columns:2.4em 44px minmax(0,1fr)}.cal .pod{grid-column:2/-1}.cal .tr{height:34px}}
+.cal .tr{height:42px;color:var(--ink);opacity:.75}
+.cal .tr svg{width:100%;height:100%}
+.cal li.next .tr{color:var(--red);opacity:1}
+.cal li:not(.done):not(.next) .tr{opacity:.4}
+</style>
+<section class="band" id="calendario" style="background:var(--ed,#f1f0ee)">
+  <div class="wrap">
+    <h2>Calendario y ganadores</h2>
+    <p class="lede">Diez fechas: tres urbanas y siete permanentes, trazado completo. <span style="color:var(--vr);font-weight:700">Morado</span> = vuelta rápida.</p>
+    <ol class="cal" id="cal"></ol>
+  </div>
+</section>
+
+<style>
+.duel{border-collapse:collapse;margin-top:20px;font-size:15px}
+.duel th,.duel td{padding:10px 12px;text-align:center;border:1px solid var(--rule);white-space:nowrap}
+.duel thead th{font:700 16px "Titillium Web";border-bottom:2px solid var(--ink)}
+.duel tbody th{text-align:left;font:700 16px "Titillium Web"}
+.duel td.self{background:var(--panel)}
+.duel td b{font:900 18px "Titillium Web"}
+.duel td.win b{color:var(--red)}
+.duel tr.dim,.duel .dimc{opacity:.35}
+.duel td.hc,.duel th.hc{background:color-mix(in srgb,var(--ca) 16%,transparent)}
+.duel td.hr,.duel th.hr{background:color-mix(in srgb,var(--cb) 16%,transparent)}
+.duel thead th.hc{box-shadow:inset 0 -4px 0 var(--ca)}
+.duel tbody th.hr{box-shadow:inset 4px 0 0 var(--cb)}
+.duel td.hx{background:linear-gradient(135deg,color-mix(in srgb,var(--ca) 30%,transparent) 50%,color-mix(in srgb,var(--cb) 30%,transparent) 50%);outline:2px solid var(--ink);outline-offset:-2px}
+.duel td,.duel th{transition:background-color .2s}
+.vs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.vs select{font:600 16px Inter;padding:10px 12px;min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.vs select{max-width:100%}
+.vsout{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 16px;align-items:center;max-width:620px}
+.vsout .big{font:900 clamp(40px,7vw,64px)/1 "Titillium Web"}
+.vsout .r{text-align:right}
+.vsside{display:flex;align-items:flex-end;gap:14px}
+.vsside.r{justify-content:flex-end}
+.vsph{flex:none;width:96px;height:112px;border:0;padding:0;border-radius:8px;overflow:hidden;background:var(--pc);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;transition:transform .15s}
+.vsph:hover{transform:scale(1.04)}
+.vsph img{width:118%;height:auto;max-width:none;display:block;margin-bottom:-6%}
+.vsn{font:700 18px "Titillium Web",sans-serif;margin-top:4px}
+.dcmp .vsout{margin-bottom:14px}
+.vsbody{flex:1;display:grid;grid-template-columns:clamp(120px,13vw,170px) minmax(0,1fr) clamp(120px,13vw,170px);gap:18px;min-height:0}
+.vscen{display:flex;flex-direction:column;min-width:0}
+.vscen .vsout{margin-top:48px}
+.vscen .vsrows{margin-top:auto}
+.vscol{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.vssel{width:100%;min-width:0;font:600 14px Inter,sans-serif;padding:8px 26px 8px 10px;min-height:40px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%23888%27/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer}
+.vspic{display:flex;flex:1;min-height:0}
+.vspic .vsph{width:100%;height:100%;min-height:200px;border-radius:10px}
+.vspic .vsph{position:relative}
+.vspic .vsph img{position:absolute;left:0;right:0;bottom:0;top:7%;width:100%;height:93%;max-width:none;margin:0;object-fit:cover;object-position:50% 0}
+@media(max-width:600px){.vspic .vsph img{width:190%;height:auto;left:50%;right:auto;bottom:0;top:auto;transform:translateX(-50%)}.vssel{font-size:12px;padding:6px 16px 6px 7px;min-height:36px;background-position:right 5px center}.vscen .vsout{margin-top:44px}.vsbody{grid-template-columns:86px minmax(0,1fr) 86px;gap:10px}.vspic .vsph{min-height:150px}.vscen .vsout{gap:4px 6px}.vscen .vsn{display:none}.vsbody{gap:8px!important}.vscen .mid{font-size:11px}.vscen .vsrows div{font-size:13px;grid-template-columns:2.2em minmax(0,1fr) 2.2em}.vscen .big{font-size:40px}}
+
+.vsout .mid{color:var(--mute);font-size:14px;text-align:center}
+.vsrows{max-width:620px;margin-top:10px}
+.vsrows div{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.vsrows div span:nth-child(2){text-align:center;color:var(--mute)}
+.vsrows div span:last-child{text-align:right}
+.dlay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:stretch;margin-top:24px}
+.dlay>.scroll{height:100%}
+.dlay .duel{height:100%}
+.dcmp{display:flex;flex-direction:column}
+.dcmp .vsrows{margin-top:auto}
+.dcmp .vsrows div:last-child{border-bottom:0}
+.dlay .duel{margin-top:0}
+.dlay .vs{margin-top:0}
+.dlay .vsout,.dlay .vsrows{max-width:none}
+@media(max-width:1120px){.dlay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="duelos">
+  <div class="wrap">
+    <h2>Duelos cara a cara</h2>
+    <div class="dlay">
+      <div class="scroll"><table class="duel" id="duel"></table></div>
+      <div class="dcmp">
+        <div class="vsbody">
+          <div class="vscol"><select id="va" class="vssel" aria-label="Primer piloto"></select><div class="vspic" id="vpa"></div></div>
+          <div class="vscen"><div class="vsout" id="vsout"></div><div class="vsrows" id="vsrows"></div></div>
+          <div class="vscol"><select id="vb" class="vssel" aria-label="Segundo piloto"></select><div class="vspic r" id="vpb"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.rules{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#2a2a2f;margin-top:24px;border:1px solid #2a2a2f}
+.rules div{background:#141417;padding:16px 14px}
+.rules b{display:block;font:900 clamp(34px,4.5vw,56px)/1 "Titillium Web";color:#fff}
+.rules span{font-size:13px;color:#9b9ba3}
+.rules .vr b{color:#b57bff}
+.rnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;font-size:15px;color:#d6d6db}
+.rnotes strong{display:block;font:700 17px "Titillium Web";color:#fff;margin-bottom:4px}
+@media(max-width:720px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}.rnotes{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0b0b0c;color:#9b9ba3;border-top:1px solid #222;padding:28px max(5vw,16px) 40px;font-size:13px}
+.ftrk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #222}
+.ftrk a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#6f6f78;text-decoration:none;font-size:11px;text-align:center;transition:color .2s}
+.ftrk a:hover{color:#fff}
+.ftrk svg{width:100%;height:44px}
+.ftrk a.on{color:var(--red)}
+@media(max-width:700px){.ftrk{grid-template-columns:repeat(5,minmax(0,1fr))}}
+footer img{height:26px;width:auto;display:block;margin-bottom:12px}
+</style>
+<section class="band dark" id="reglamento">
+  <div class="wrap">
+    <h2>Reglamento</h2>
+    <p class="lede">Así se reparten los puntos en cada Gran Premio. Cada curva cuenta.</p>
+    <div class="rules"><div><b>10</b><span>1.er lugar</span></div><div><b>7</b><span>2.º lugar</span></div><div><b>5</b><span>3.er lugar</span></div><div><b>3</b><span>4.º lugar</span></div><div><b>1</b><span>5.º lugar</span></div><div class="vr"><b>+1</b><span>Vuelta rápida</span></div></div>
+    <div class="rnotes">
+      <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera.</div>
+      <div><strong>Abandono (DNF)</strong>No suma puntos, aunque hayas ido adelante.</div>
+      <div><strong>Desempate</strong>Gana quien tenga más victorias; si siguen igual, más segundos lugares.</div>
+    </div>
+  </div>
+</section>
+<style>
+#ficha{padding:0;border:0;border-radius:12px;width:min(940px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden}
+#ficha::backdrop{background:rgba(10,10,16,.74)}
+#ficha[open]{animation:fin .22s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.fbox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-height:calc(100dvh - 24px)}
+.fhero{position:relative;background:var(--pc);color:#fff;min-height:460px;overflow:hidden;container-type:inline-size}
+.fhero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.3) 1.3px,transparent 1.8px) 0 0/9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 75%);mask:linear-gradient(180deg,#000,transparent 75%)}
+.fhero::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(0deg,color-mix(in srgb,var(--pc) 65%,#000) 10%,transparent)}
+.fhero img{position:absolute;bottom:0;left:50%;height:min(86%,600px);width:auto;max-width:none;transform:translateX(-42%)}
+.fhero .fp{position:absolute;top:10px;left:18px;font:900 clamp(80px,22cqw,150px)/.85 "Titillium Web";z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.fhero .fp small{font-size:.32em;vertical-align:top;margin-left:2px}
+.fhero .fn2{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.fhero .fn2 b{display:block;font:900 italic min(76px,calc((100cqw - 40px) / (var(--len) * .78)))/.9 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase;white-space:nowrap}
+.fhero .fn2 span{font-size:14px;font-weight:600}
+.fbody{padding:22px clamp(16px,3vw,28px) 24px;overflow:auto;max-height:calc(100dvh - 24px)}
+.fnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.fnav div{display:flex;gap:6px}
+.fnav button{min-width:44px;height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:8px;font-size:18px;font-weight:700}
+.fnav button:hover{border-color:var(--ink)}
+.fsum{font:700 20px/1.25 "Titillium Web";margin:0 0 16px}
+.fsum b{color:var(--red)}
+.fk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.fk div{background:var(--bg);padding:10px 12px}
+.fk strong{display:block;font:900 26px/1.1 "Titillium Web";font-variant-numeric:tabular-nums}
+.fk span{font-size:12px;color:var(--mute)}
+.fh{font:700 15px "Titillium Web";margin:18px 0 8px}
+.fr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.fr div{text-align:center;border-radius:6px;background:var(--panel);padding:6px 0 5px}
+.fr em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.fr b{display:block;font:900 17px/1.2 "Titillium Web"}
+.fr i{display:block;font-style:normal;font-size:11px;color:var(--mute);min-height:1.3em}
+.fr .w{background:var(--pc);color:#fff}.fr .w em,.fr .w i{color:#fff;opacity:.85}
+.fr .p3{box-shadow:inset 0 0 0 2px var(--pc)}
+.fr .dnf b{color:var(--red);font-size:13px;line-height:1.6}
+.fr .nx{opacity:.45}
+.fcar{border-radius:8px;overflow:hidden;background:#161619;border-bottom:3px solid var(--pc)}
+.fcar img{display:block;width:100%;height:clamp(140px,22dvh,200px);object-fit:cover;object-position:center 55%}
+.fduel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fduel div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
+.fduel strong{display:block;font:700 18px "Titillium Web"}
+.fhl{margin-top:16px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:none;font-weight:600}
+@media(max-width:640px){.fbox{grid-template-columns:minmax(0,1fr);overflow:auto}.fhero{min-height:300px}.fbody{overflow:visible;max-height:none}.fk{grid-template-columns:repeat(2,minmax(0,1fr))}.fr{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<style>
+#fbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;background:#15151e;color:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 24px);animation:fbin .2s ease-out}
+#fbar[hidden]{display:none}
+@keyframes fbin{from{opacity:0;transform:translate(-50%,12px)}}
+#fbar .av{width:36px;height:36px;border-radius:50%;background:var(--pc) center top/120% auto no-repeat;flex:none}
+#fbar span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fbar b{font:900 italic 18px "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase}
+#fbar button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:#15151e;font-weight:700;font-size:14px;white-space:nowrap}
+#fbar button:hover{background:#e9e9ee}
+#fbar i{font-style:normal}
+@media(max-width:480px){#fbar .fl{display:none}}
+.bars .row.dim{opacity:.3}
+</style>
+<div id="fbar" role="status" hidden></div>
+<dialog id="ficha" aria-labelledby="f-title"><div class="fbox" id="fbox"></div></dialog>
+<footer><div class="wrap"><div class="ftrk" id="ftrk"></div><img src="../img/gpa-blanco.png" alt="GPA" width="91" height="26"><strong style="color:#fff">Al límite en cada curva.</strong><br>Liga GPA · Grupo Premium Automotriz · Temporada 1 en LibreCorsa.</div></footer>
+
+<script>
+{
+/* ======== DATOS DE LA TEMPORADA (se actualizan desde la hoja) ======== */
+const PILOTOS=["JL","SA","ES","CS","GM"];
+const PUNTOS=[10,7,5,3,1], BONO=1;
+const PISTAS=[
+ {n:"Red Bull Ring",p:"Austria",km:4.31,u:false},
+ {n:"Mónaco",p:"Mónaco",km:3.31,u:true},
+ {n:"Okayama",p:"Japón",km:3.71,u:false},
+ {n:"Istanbul Park",p:"Turquía",km:5.32,u:false},
+ {n:"Norisring",p:"Alemania",km:2.16,u:true},
+ {n:"Watkins Glen",p:"Estados Unidos",km:5.46,u:false},
+ {n:"Valencia",p:"España",km:5.41,u:true},
+ {n:"Road America",p:"Estados Unidos",km:6.44,u:false},
+ {n:"Rise Motordrome",p:"Ruanda",km:5.90,u:false},
+ {n:"Sebring",p:"Estados Unidos",km:5.85,u:false}];
+/* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
+const SANC=[{p:"ES",pts:-2,tras:9,t:"Colisiones en los intentos de Sebring"}];
+/* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
+const REAL=[
+ {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"ES"},
+ {pos:{JL:3,SA:1,ES:4,CS:2,GM:5},vr:"CS"},
+ {pos:{JL:3,SA:2,ES:1,CS:4,GM:"DNF"},vr:"ES"},
+ {pos:{JL:5,SA:2,ES:1,CS:4,GM:3},vr:"ES"},
+ {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"CS"},
+ {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"},
+ {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"},
+ {pos:{JL:1,SA:"DNF",ES:2,CS:"DNF",GM:3},vr:"ES"},
+ {pos:{JL:2,SA:4,ES:1,CS:3,GM:5},vr:"ES"},
+ {pos:{JL:5,SA:1,ES:4,CS:2,GM:3},vr:"GM"}
+];
+/* ===================================================================== */
+const DEMO=[
+ {pos:{JL:2,SA:1,ES:3,CS:5,GM:4},vr:"SA"},
+ {pos:{JL:1,SA:3,ES:2,CS:"DNF",GM:4},vr:"ES"},
+ {pos:{JL:4,SA:2,ES:1,CS:3,GM:5},vr:"JL"},
+ {pos:{JL:1,SA:"DNF",ES:2,CS:4,GM:3},vr:"JL"},
+ {pos:{JL:3,SA:1,ES:4,CS:2,GM:5},vr:"SA"},
+ {pos:{JL:2,SA:1,ES:3,CS:5,GM:4},vr:"ES"}];
+const NOM={JL:["José","Laborin"],SA:["Saul","Arguello"],ES:["Emir","Silva"],CS:["Carlos","Salcido"],GM:["Guillermo","Mazato"]};
+const NM=p=>esc(NOM[p]?NOM[p][1]:p), FN=p=>esc(NOM[p]?NOM[p].join(" "):p);
+const stripes=(cols)=>cols.map((c,i)=>`<rect y="${i*100/cols.length}" width="600" height="${100/cols.length+.5}" fill="${c}"/>`).join("");
+const fsvg=b=>`<svg class="fl" viewBox="0 0 600 100" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${b}</svg>`;
+const TRK={
+"Red Bull Ring":[200,124,"M135 110L130 111L126 112L121 114L116 115L112 116L107 118L103 119L98 120L94 122L89 123L85 124L82 120L80 116L77 112L74 108L71 104L68 101L65 97L62 93L60 89L57 85L54 81L52 77L50 73L48 69L45 64L43 60L41 56L39 52L37 47L35 43L33 39L30 35L27 32L24 28L20 25L17 21L14 18L10 15L7 12L3 8L0 5L3 2L8 1L12 1L17 0L22 0L27 0L31 0L36 0L41 1L46 2L50 2L55 3L60 4L64 5L69 6L74 6L78 7L83 8L88 8L92 9L97 9L102 9L107 9L111 9L116 10L121 10L125 11L127 15L125 19L123 23L119 26L115 29L111 32L107 33L102 34L98 34L93 34L88 33L83 33L79 32L74 31L69 31L65 31L60 33L57 37L56 41L56 46L58 50L60 54L62 58L65 62L67 67L70 71L73 74L78 75L83 75L87 73L90 69L93 65L96 62L100 59L105 57L109 56L114 56L119 55L123 55L128 55L133 55L137 55L142 54L147 54L152 54L156 54L161 54L166 54L171 53L175 53L180 53L185 53L189 55L192 59L194 63L195 68L196 72L198 77L199 81L199 86L196 89L192 92L188 94L183 96L179 97L174 98L170 100L165 101L161 102L156 104L151 105L147 106L142 108L138 109Z"],
+"Mónaco":[139,200,"M2 141L1 137L1 133L0 129L0 125L0 121L1 117L1 113L2 109L2 105L2 101L5 99L9 98L13 97L17 96L21 96L25 95L29 93L32 92L36 91L40 89L44 88L47 87L51 86L55 86L59 84L63 82L66 80L69 79L73 77L77 76L81 75L85 74L89 73L92 72L96 70L99 67L101 64L103 60L102 56L101 53L99 49L97 46L94 44L91 40L91 37L92 33L94 29L96 26L98 22L100 19L103 16L105 13L107 9L109 6L112 3L115 1L118 4L119 7L121 11L123 14L125 18L128 20L130 16L127 14L124 11L122 7L125 4L128 3L132 1L136 0L139 2L139 6L139 10L139 14L139 18L139 22L139 26L139 30L138 34L137 38L136 41L135 45L134 49L132 53L131 56L129 60L126 63L123 65L119 67L116 69L112 71L109 73L106 75L102 77L99 79L95 81L92 83L88 84L84 85L80 86L76 87L72 88L69 89L66 92L64 95L60 95L56 94L52 95L48 96L44 97L40 97L36 98L33 99L29 100L25 101L21 101L17 102L14 104L11 108L10 111L9 115L9 119L8 123L9 127L9 131L10 135L12 138L15 140L17 143L19 147L20 151L21 155L21 159L22 163L20 166L19 170L20 174L22 177L24 181L26 184L29 187L32 189L36 191L39 192L40 196L36 198L33 199L29 200L25 199L23 196L22 192L19 189L17 186L15 182L13 179L11 175L10 171L9 168L7 164L6 160L5 156L4 152L3 149L2 145Z"],
+"Okayama":[200,90,"M127 87L123 87L118 87L114 88L110 88L105 88L101 89L97 89L92 90L88 89L84 87L83 83L83 79L84 75L86 71L88 67L91 64L93 60L96 56L98 53L99 49L98 44L97 40L94 37L90 35L86 33L82 31L78 30L74 28L70 26L66 25L62 24L58 24L54 25L49 26L45 26L41 26L36 25L32 23L28 22L24 21L20 21L15 20L11 20L7 19L3 18L0 15L0 10L2 6L5 3L9 1L13 0L17 0L21 0L26 1L30 2L34 4L38 5L42 6L46 8L50 9L54 10L59 12L63 13L67 14L71 16L75 17L79 18L83 20L87 21L92 22L96 24L100 25L104 26L108 27L112 28L116 30L121 31L125 32L129 33L133 34L137 35L141 37L142 41L139 44L135 44L131 43L126 42L122 41L118 41L115 44L114 48L113 53L113 57L112 61L112 65L115 68L119 69L124 69L128 69L132 69L137 69L141 69L145 69L150 68L154 68L158 68L163 68L167 67L170 64L169 60L166 57L162 56L158 54L154 51L153 47L156 44L160 43L164 44L169 44L173 45L177 46L182 46L186 47L190 48L193 51L194 55L196 59L197 63L199 68L200 72L200 76L197 80L193 82L189 82L185 82L180 83L176 83L172 83L167 84L163 84L159 84L155 85L150 85L146 85L142 86L137 86L133 86L129 87Z"],
+"Istanbul Park":[200,182,"M47 174L52 173L56 172L61 171L66 170L71 169L75 168L80 167L85 166L90 165L94 164L99 163L104 161L107 158L106 153L104 149L103 144L103 139L104 134L107 130L110 127L114 124L118 121L123 119L127 117L132 115L136 114L141 113L146 112L151 112L155 112L160 112L165 112L170 110L173 107L174 102L173 97L172 93L173 88L178 88L183 88L188 88L192 87L194 82L193 78L191 73L188 70L183 68L179 66L174 64L170 62L166 60L161 58L157 56L152 54L148 52L144 50L139 48L135 45L132 42L133 37L137 34L142 32L146 32L151 33L156 34L161 35L165 36L170 37L175 38L180 39L184 39L189 37L193 34L197 31L198 27L200 22L199 17L197 13L194 9L191 6L187 3L183 0L178 0L173 1L169 3L164 4L160 6L155 7L150 9L146 10L141 12L136 13L132 15L127 16L123 18L118 19L113 21L109 23L106 26L108 31L110 35L109 40L108 45L107 49L105 54L104 59L103 63L101 68L100 73L99 77L97 82L96 86L94 91L93 96L92 100L90 105L86 108L82 111L78 113L74 116L70 118L66 121L61 123L57 126L53 128L49 130L45 133L40 135L36 138L32 140L28 143L24 145L19 147L15 150L11 152L7 155L2 157L0 161L2 165L7 165L12 166L13 170L12 175L11 180L15 182L20 181L25 180L29 179L34 177L39 176L44 175Z"],
+"Norisring":[200,42,"M105 33L108 33L111 33L114 33L117 33L120 33L123 33L126 33L129 34L132 34L135 34L138 34L141 34L144 34L147 34L150 34L153 34L156 34L159 34L162 34L165 34L168 35L171 35L174 35L177 36L180 36L183 37L186 38L189 39L192 40L194 41L197 42L200 40L200 37L197 35L194 34L191 34L188 33L186 32L183 31L180 31L177 30L174 30L171 30L168 29L165 29L162 29L159 29L156 29L153 29L150 29L147 29L144 29L141 29L138 29L135 30L132 30L129 29L126 29L123 28L121 26L121 23L121 20L121 17L121 14L119 11L116 11L113 10L110 10L107 10L104 11L101 11L98 11L95 11L92 11L89 11L86 11L83 11L80 11L77 11L74 11L71 11L68 11L65 11L62 11L59 11L56 11L53 11L50 11L47 11L44 11L41 11L38 11L35 11L32 10L29 10L26 9L23 8L20 7L17 5L15 4L12 3L9 2L6 1L3 0L1 1L0 4L2 6L4 9L6 11L8 13L10 15L13 17L15 19L17 21L19 23L21 25L24 27L26 28L29 29L32 30L35 31L38 31L41 31L44 32L47 32L50 32L53 32L56 32L59 32L62 32L65 32L68 32L71 32L74 32L77 32L80 32L83 33L86 33L89 33L92 33L95 33L98 33L101 33L104 33Z"],
+"Watkins Glen":[80,200,"M3 41L3 37L4 33L4 29L4 25L5 21L5 17L6 13L6 9L6 5L7 2L11 0L15 0L19 1L23 2L27 3L30 4L34 4L38 5L42 7L45 9L48 12L50 15L52 19L53 22L53 26L54 30L55 34L56 38L59 41L61 44L64 46L67 49L70 52L73 55L75 58L76 62L78 66L79 70L79 74L79 78L79 82L79 86L79 90L79 94L79 98L79 102L79 106L80 110L80 113L80 117L80 121L80 125L80 129L80 133L79 137L77 140L76 144L76 148L77 152L80 155L80 159L80 163L80 167L79 171L77 174L74 177L71 178L67 179L63 178L59 176L56 174L54 171L51 167L49 164L46 161L44 158L41 155L39 152L36 149L32 149L28 150L25 152L24 156L24 160L24 164L24 168L24 172L24 176L24 180L24 184L24 188L24 192L24 196L22 199L18 200L14 199L11 196L10 193L9 189L9 185L9 181L9 177L8 173L8 169L8 165L8 161L7 157L7 153L7 149L7 145L6 141L6 137L6 133L6 129L8 126L12 125L16 126L19 128L23 130L26 132L30 133L34 135L37 137L41 137L44 134L46 131L45 127L44 123L44 119L43 115L42 111L41 107L40 103L40 99L38 96L36 93L32 91L29 90L25 90L21 89L17 89L13 89L9 88L5 88L2 85L0 81L0 77L1 73L1 70L1 66L1 62L2 58L2 54L2 50L3 46L3 42Z"],
+"Valencia":[200,95,"M81 55L80 52L79 49L78 46L77 43L76 40L75 37L75 34L74 31L75 28L75 25L77 22L79 19L82 17L84 14L87 11L90 8L93 6L96 4L99 6L101 9L104 9L107 9L110 9L113 9L116 10L119 10L122 10L125 11L128 11L130 8L131 5L134 4L137 5L140 5L143 6L146 6L149 6L152 5L155 4L158 3L161 2L164 1L167 1L170 0L173 0L176 0L179 0L182 0L185 2L188 3L191 4L194 5L197 6L200 8L199 11L196 14L196 17L196 20L195 23L195 26L194 29L191 28L188 26L185 25L182 25L179 24L176 24L173 24L170 25L167 25L164 26L161 28L158 29L155 31L152 33L150 36L147 38L145 41L143 44L141 47L139 50L137 53L135 56L133 59L130 62L128 65L125 68L122 71L119 74L117 77L114 79L112 82L109 85L106 87L103 86L102 83L99 83L96 84L94 87L92 90L89 93L86 95L83 94L80 92L77 90L75 87L72 86L69 84L66 82L63 82L60 81L57 80L54 80L51 80L48 81L45 82L42 82L39 83L36 84L33 84L30 85L27 85L24 85L21 86L18 87L15 87L12 88L9 88L6 88L3 89L0 88L1 85L4 83L7 81L10 80L12 77L13 74L13 71L14 68L17 66L20 64L23 62L26 61L29 62L32 63L35 64L38 65L41 66L44 67L47 68L50 70L53 72L56 73L59 74L62 74L65 75L68 75L71 75L74 74L77 73L80 73L83 73L86 74L89 76L92 76L92 73L90 70L89 67L87 64L85 61L83 58L82 55Z"],
+"Jeddah":[43,200,"M27 140L26 137L25 134L24 131L23 129L22 126L21 124L18 124L16 122L17 120L18 117L19 114L18 111L18 108L18 105L17 102L17 100L16 97L16 94L15 91L12 90L10 88L9 86L9 83L9 80L11 78L12 75L12 72L11 69L10 67L7 65L6 63L6 60L6 57L6 54L8 52L11 51L13 49L14 46L14 43L15 41L16 38L17 35L17 32L17 29L17 26L17 23L17 20L17 18L17 15L17 12L16 9L16 6L16 3L14 1L11 0L9 1L7 4L7 7L8 9L9 12L11 14L12 17L13 20L13 23L13 26L12 28L11 31L10 34L9 37L8 39L8 42L6 44L3 45L1 47L0 50L0 53L0 56L0 59L1 61L2 64L3 67L5 69L6 72L6 75L6 78L6 81L6 84L6 87L7 89L8 92L10 95L11 97L13 100L14 102L15 105L15 108L15 111L15 114L15 117L14 120L13 122L14 125L17 127L18 129L19 132L20 135L20 138L20 140L18 143L17 145L15 148L14 151L13 153L13 156L12 159L13 162L13 165L14 168L15 171L16 173L16 176L18 179L19 181L21 184L22 186L24 188L26 190L28 192L31 194L33 196L35 197L38 199L41 200L43 198L43 195L42 193L41 190L41 187L40 184L39 181L39 178L38 175L38 173L37 170L36 167L35 164L34 161L33 159L33 156L32 153L31 150L30 148L29 145L28 142Z"],
+"Road America":[140,200,"M139 106L139 112L139 118L139 124L139 129L139 135L139 141L139 147L139 153L138 159L138 165L139 171L139 177L138 183L138 189L134 193L128 195L122 196L117 197L111 198L105 199L99 200L93 200L87 200L81 200L76 197L74 192L75 186L75 180L76 174L77 169L78 163L79 157L80 151L82 145L83 139L85 134L87 128L89 123L91 117L93 111L95 106L97 100L99 95L102 89L104 84L105 78L107 72L108 67L109 61L110 55L111 49L105 47L100 47L94 47L88 47L82 47L76 48L71 51L71 56L71 62L71 68L71 74L70 80L66 84L62 88L57 91L52 95L47 99L43 102L38 106L33 109L29 114L30 119L34 124L37 129L41 134L42 139L42 145L39 151L35 155L30 157L24 158L18 157L13 153L10 149L8 143L7 137L6 131L4 126L3 120L2 114L1 108L0 102L0 96L2 91L5 86L9 81L12 77L16 72L20 67L24 63L29 59L33 55L36 50L39 45L42 40L45 35L47 29L50 24L52 18L53 13L55 7L57 2L63 0L69 2L74 4L80 6L84 10L88 14L93 18L99 20L104 19L110 17L116 16L122 14L127 14L133 14L138 17L140 23L140 29L140 35L139 41L139 46L139 52L139 58L139 64L139 70L139 76L139 82L139 88L139 94L139 100Z"],
+"Rise Motordrome":[200,119,"M161 60L156 59L152 58L148 57L143 56L139 55L134 54L130 53L126 51L122 49L117 48L113 48L109 49L104 51L100 53L96 54L92 55L88 57L83 59L79 60L75 60L71 58L68 54L69 50L71 46L74 42L76 38L79 35L81 31L84 27L86 23L90 22L94 24L98 27L102 29L106 31L109 29L108 25L105 21L103 17L101 13L100 9L99 5L97 1L93 1L89 4L86 7L83 10L79 13L76 16L72 18L69 21L66 24L62 27L59 30L55 33L52 36L48 39L45 42L42 45L38 48L35 51L31 54L28 57L25 60L21 62L18 65L14 68L11 71L7 74L4 77L1 80L1 84L5 86L9 84L13 82L16 80L20 77L24 75L29 74L33 72L37 71L41 73L45 75L49 77L52 80L55 84L58 87L61 91L63 94L66 98L69 102L72 105L74 109L77 112L81 115L85 117L89 118L94 119L98 118L100 114L98 110L96 106L93 103L90 99L87 96L84 92L83 88L82 84L84 80L88 77L92 76L97 75L101 75L106 76L110 77L114 80L117 83L121 85L125 86L129 85L134 84L138 86L141 89L145 92L149 93L153 94L158 92L161 89L164 86L168 84L172 83L177 83L181 83L186 82L190 80L194 77L197 75L200 71L198 68L193 67L189 66L184 65L180 64L176 63L171 62L167 61L162 60Z"],
+"Sebring":[200,166,"M74 130L77 130L80 130L83 130L86 130L89 130L92 130L95 130L98 130L101 129L104 129L107 129L110 129L113 129L116 129L119 129L122 129L125 129L128 129L131 129L134 129L137 129L140 129L143 129L146 129L149 128L152 126L155 123L157 120L159 117L159 114L160 111L160 108L160 105L159 102L159 99L159 96L158 93L157 90L157 87L156 84L156 81L155 78L155 75L154 72L154 69L154 66L154 63L154 60L154 57L154 54L152 51L149 49L146 49L143 49L140 49L137 47L134 44L131 42L128 41L125 41L122 42L119 45L118 48L117 51L115 54L114 57L112 60L109 63L107 66L105 69L102 71L99 74L96 75L93 77L90 79L87 80L84 82L81 83L78 84L75 84L72 85L69 85L66 85L63 85L60 85L57 85L54 85L51 85L48 85L45 85L42 85L39 85L36 85L33 85L30 85L27 85L24 85L21 85L18 85L15 85L12 85L9 85L6 85L3 85L0 83L0 80L3 77L4 74L5 71L5 68L6 65L9 62L12 59L14 56L17 54L20 51L23 49L26 48L29 46L32 45L35 44L38 43L41 43L44 41L47 40L50 39L53 38L56 36L59 33L62 30L65 27L68 24L71 21L74 18L77 15L80 12L83 9L86 6L89 3L92 0L95 0L98 2L101 5L103 8L105 11L108 12L111 13L114 15L117 15L120 16L123 15L126 14L129 13L132 12L135 10L138 9L141 7L144 7L147 6L150 6L153 6L156 6L159 6L162 6L165 6L168 8L170 11L170 14L170 17L170 20L170 23L170 26L170 29L170 32L170 35L170 38L170 41L170 44L170 47L170 50L170 53L170 56L170 59L170 62L170 65L170 68L170 71L169 74L169 77L170 80L171 83L172 86L173 89L175 92L176 95L177 98L179 101L181 104L184 106L186 109L189 111L192 114L195 117L197 120L199 123L200 126L200 129L198 132L196 135L195 138L193 141L192 144L192 147L191 150L191 153L191 156L191 159L189 162L186 164L183 165L180 165L177 165L174 165L171 165L168 165L165 165L162 165L159 165L156 165L153 165L150 165L147 165L144 165L141 165L138 165L135 165L132 165L129 165L126 165L123 165L120 165L117 165L114 165L111 165L108 165L105 165L102 165L99 165L96 165L93 165L90 165L87 165L84 165L81 165L78 165L75 165L72 165L69 165L66 165L63 165L60 165L57 165L54 165L51 165L48 165L45 165L42 165L39 165L36 165L33 166L30 165L27 164L24 162L21 160L18 159L15 156L13 153L11 150L11 147L11 144L12 141L14 138L17 135L20 133L23 132L26 131L29 130L32 130L35 130L38 130L41 130L44 130L47 130L50 130L53 130L56 130L59 130L62 130L65 130L68 130L71 130Z"],
+"Las Vegas":[120,200,"M103 186L106 183L109 179L111 176L114 173L117 170L117 166L114 164L110 163L107 165L103 167L100 170L97 172L93 172L89 170L86 167L85 163L85 159L84 155L84 151L84 147L84 143L84 139L84 135L84 131L84 127L84 122L84 118L84 114L84 110L84 106L84 102L84 98L84 94L84 90L84 86L84 81L84 77L86 74L90 74L94 74L98 74L102 74L106 73L110 72L114 70L116 67L118 63L120 59L120 55L117 53L115 50L116 46L118 43L118 39L114 38L110 38L106 38L102 37L98 37L94 37L90 37L86 37L82 36L78 35L74 34L70 32L67 29L65 26L63 22L61 18L60 14L58 11L55 8L52 5L49 3L45 2L41 1L37 0L34 2L32 5L30 9L28 13L26 16L24 20L22 23L20 27L18 30L16 34L15 38L13 41L11 45L10 49L8 53L7 57L6 61L5 65L4 69L3 73L3 77L2 81L2 85L2 89L1 93L1 97L1 101L1 105L1 110L1 114L1 118L1 122L1 126L1 130L1 134L1 138L1 142L1 146L1 151L0 155L0 159L0 163L0 167L0 171L0 175L0 179L0 183L0 187L0 192L2 194L6 196L9 199L13 200L17 200L21 200L25 200L29 200L33 200L38 200L42 200L46 200L50 200L54 200L58 200L62 200L66 200L70 200L74 200L79 200L83 200L87 199L91 198L94 196L97 193L100 190L102 187Z"]
+};
+const trkSvg=(n,cls,sw)=>{const t=TRK[n];if(!t)return"";return `<svg class="${cls}" viewBox="-8 -8 ${t[0]+16} ${t[1]+16}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${t[2]}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`};
+const FLAG={
+ "Austria":fsvg(stripes(["#c8102e","#ffffff","#c8102e"])),
+ "Mónaco":fsvg(stripes(["#ce1126","#ffffff"])),
+ "Japón":fsvg('<rect width="600" height="100" fill="#fff"/><circle cx="170" cy="50" r="30" fill="#bc002d"/>'),
+ "Turquía":fsvg('<rect width="600" height="100" fill="#e30a17"/><circle cx="150" cy="50" r="28" fill="#fff"/><circle cx="157" cy="50" r="22" fill="#e30a17"/><polygon fill="#fff" points="185,50 197,46 197,34 204,44 216,40 209,50 216,60 204,56 197,66 197,54"/>'),
+ "Alemania":fsvg(stripes(["#000000","#dd0000","#ffce00"])),
+ "Estados Unidos":fsvg(stripes(["#b22234","#fff","#b22234","#fff","#b22234","#fff","#b22234","#fff","#b22234","#fff","#b22234","#fff","#b22234"])+'<rect width="200" height="54" fill="#3c3b6e"/>'+Array.from({length:18},(_,k)=>`<circle cx="${30+(k%6)*28}" cy="${10+Math.floor(k/6)*16}" r="3.2" fill="#fff"/>`).join("")),
+ "Arabia Saudita":fsvg('<rect width="600" height="100" fill="#006c35"/><path d="M90 36h170M110 26h130M130 46h90" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M90 72h160l12 -5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'),
+ "España":fsvg(stripes(["#aa151b","#f1bf00","#f1bf00","#aa151b"])),
+ "Ruanda":fsvg('<rect width="600" height="100" fill="#00a1de"/><rect y="50" width="600" height="25" fill="#fad201"/><rect y="75" width="600" height="25" fill="#20603d"/><circle cx="270" cy="24" r="13" fill="#e5be01"/>')
+};
+const COL={JL:"var(--c4)",SA:"var(--c3)",ES:"var(--c1)",CS:"var(--c6)",GM:"var(--c2)"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mode=REAL.length?"real":"demo", focus=null, R=[];
+const num=v=>{const n=Number(v);return Number.isInteger(n)&&n>=1&&n<=PUNTOS.length?n:null};
+const pts=(r,p)=>{const n=num(r.pos[p]);return n?PUNTOS[n-1]+(r.vr===p?BONO:0):0};
+const ahead=(r,a,b)=>{const x=num(r.pos[a]),y=num(r.pos[b]);if(x&&y)return x<y;if(x&&!y)return true;return false};
+
+function compute(){
+  R=mode==="real"?REAL:DEMO;
+  const S=PILOTOS.map(p=>{
+    const res=R.map(r=>r.pos[p]);
+    const fin=res.map(num).filter(Boolean);
+    const cum=[0];R.forEach((r,i)=>{let v=cum[cum.length-1]+pts(r,p);if(mode==="real")SANC.filter(x=>x.p===p&&x.tras===i+1).forEach(x=>v+=x.pts);cum.push(v)});
+    const wins=fin.filter(n=>n===1).length, sec=fin.filter(n=>n===2).length;
+    const vr=R.filter(r=>r.vr===p&&num(r.pos[p])).length;
+    const avg=t=>{const rs=R.map((r,i)=>[r,i]).filter(([r,i])=>PISTAS[i].u===t);return rs.length?rs.reduce((a,[r])=>a+pts(r,p),0)/rs.length:null};
+    return {p,res,cum,total:cum[cum.length-1],wins,sec,pod:fin.filter(n=>n<=3).length,vr,dnf:res.length-fin.length,
+      avgPos:fin.length?fin.reduce((a,b)=>a+b,0)/fin.length:null,best:fin.length?Math.min(...fin):null,
+      ppr:R.length?cum[cum.length-1]/R.length:0,urb:avg(true),per:avg(false),
+      winPts:wins*PUNTOS[0],vrPts:vr*BONO};
+  });
+  S.forEach(s=>s.restPts=s.total-s.winPts-s.vrPts);
+  const order=[...S].sort((a,b)=>b.total-a.total||b.wins-a.wins||b.sec-a.sec);
+  return {S,order};
+}
+
+function render(){
+  const {S,order}=compute();
+  $("#m-real").setAttribute("aria-pressed",mode==="real");$("#m-demo").setAttribute("aria-pressed",mode==="demo");
+  $("#m-real").disabled=!REAL.length;$("#m-real").title=REAL.length?"":"Aún no hay carreras corridas";
+  $("#demo-note").hidden=mode!=="demo";
+  const done=R.length, L=order[0], second=order[1];
+  if(!done){$("#headline").innerHTML="Arranca la temporada: <b>todos en cero</b>";}
+  else if(done===PISTAS.length){const d=L.total-second.total;$("#headline").innerHTML=NM(L.p)+", <b>campeón</b>"+(d?" por "+d+" "+(d===1?"punto":"puntos"):"");}
+  else{const d=L.total-second.total;$("#headline").innerHTML=d?NM(L.p)+" lidera por <b>"+d+" "+(d===1?"punto":"puntos")+"</b>":NM(L.p)+" y "+NM(second.p)+", <b>empatados a "+L.total+"</b>";}
+  const nx=PISTAS[done];
+  $("#meta").textContent=(done?"Después de "+done+" de "+PISTAS.length+" carreras":"0 de "+PISTAS.length+" carreras")+(nx?" · Próxima: "+nx.n+(nx.u?" (urbano)":""):" · Temporada terminada");
+  const dim=p=>focus&&focus!==p?" dim":"";
+  window.__HEX=null;const HEX={JL:"#00a19b",SA:"#f07800",ES:"#e10600",CS:"#5b6577",GM:"#1e41a8"};
+  window.__HEX=HEX;
+  $("#ftrk").innerHTML=PISTAS.map((t,i)=>`<a href="#calendario" class="${i===done?"on":""}" title="${esc(t.n)}">${trkSvg(t.n,"",1.6)}<span>${i+1} · ${esc(t.n)}</span></a>`).join("");
+  {const c=$("#nxc");if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
+   else{c.innerHTML=`<span class="k">Temporada terminada</span><span class="t">${NM(L.p)}, campeón</span><span class="d">${L.total} puntos</span><span class="go">Ver calendario →</span>`;}}
+  $("#hero-now").textContent=nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
+  if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="../fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
+  else{$("#ed-lider-c").textContent="Los pilotos";}
+  $("#bsub").textContent=done?"Después de "+done+" de "+PISTAS.length+" carreras":"Antes de la primera carrera";
+  const card=(s,i)=>`<button type="button" class="pp p${i+1}${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><img class="ph" src="../fotos/${esc(s.p)}.webp" alt="" loading="eager"><span class="big">${i+1}</span><span class="nm" style="--len:${Math.max(4,(NOM[s.p]?NOM[s.p][1]:s.p).length)}">${NM(s.p)}</span><span class="fn">${FN(s.p)} · ${esc(s.p)}</span><span class="st"><span><strong>${s.total}</strong> pts</span><span>${s.wins} ${s.wins===1?"victoria":"victorias"}</span><span>${i===0?(done?(done===PISTAS.length?"Campeón":"Líder"):""):(L.total===s.total?"Empatado":"−"+(L.total-s.total))}</span></span></button>`;
+  $("#podium").innerHTML=[1,0,2].map(i=>card(order[i],i)).join("");
+  $("#rest").innerHTML=order.slice(3).map((s,k)=>`<button type="button" class="rr${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${HEX[s.p]}"><span class="rp">${k+4}</span><span class="av" style="background-image:url(../fotos/${esc(s.p)}.webp)"></span><span class="rn">${NM(s.p)}</span><span class="rb"><span>${s.pod} ${s.pod===1?"podio":"podios"} · ${s.vr} VR</span><span><strong>${s.total}</strong> pts</span></span></button>`).join("");
+  const f1=v=>v==null?"—":v.toFixed(1);
+  $("#stats tbody").innerHTML=order.map(s=>`<tr class="${dim(s.p)}" data-p="${esc(s.p)}" style="cursor:pointer"><td class="drvn"><span class="chip" style="background:${COL[s.p]}"></span>${NM(s.p)}</td><td class="num">${s.wins}</td><td class="num">${s.pod}</td><td class="num">${s.vr}</td><td class="num">${s.dnf}</td><td class="num">${f1(s.avgPos)}</td><td class="num">${s.best?s.best+".º":"—"}</td><td class="num">${f1(done?s.ppr:null)}</td><td><span class="form">${s.res.slice(-5).map(v=>num(v)?`<span class="${num(v)===1?"w":""}">${num(v)}</span>`:`<span class="d">DNF</span>`).join("")||"—"}</span></td></tr>`).join("");
+  const maxT=Math.max(1,...S.flatMap(s=>[s.urb||0,s.per||0]));
+  const maxP=Math.max(1,...S.map(s=>s.total));
+  {const lab=(w,t,m)=>w>=m?t:"",sw=f=>`calc((100% - 9.6em) * ${f/100})`,lb=(f,t,n,m)=>f>=m?`<span class="wd">${t} </span><b>${n}</b>`:f>=6?`<b>${n}</b>`:"";
+   $("#combo").innerHTML=`<div class="cb cbh"><span>Puntos promedio por tipo de pista</span><span></span><span>De dónde salen los puntos</span></div>`+order.map(s=>{const u=(s.urb||0)/maxT*100,pm=(s.per||0)/maxT*100,w=s.winPts/maxP*100,r=s.restPts/maxP*100,v=s.vrPts/maxP*100;
+   return `<div class="cb${dim(s.p)}" data-p="${esc(s.p)}" style="--pc:${COL[s.p]}"><div class="tt">${u?`<i class="u" style="width:${u/2}%"><em>${lab(u,"Urbano",62)}</em><b>${f1(s.urb)}</b></i>`:""}${pm?`<i class="pm" style="width:${pm/2}%"><b>${f1(s.per)}</b><em>${lab(pm,"Permanente",78)}</em></i>`:""}</div><strong>${FN(s.p)}</strong><div class="sb">${w?`<i class="w" style="width:${sw(w)}"><em>${lb(w,s.wins===1?"Victoria":"Victorias",s.winPts,s.wins===1?27:30)}</em></i>`:""}${r?`<i class="p" style="width:${sw(r)}"><em>${lb(r,"Puntos",s.restPts,24)}</em></i>`:""}${v?`<i class="vr" style="width:4.4em"><em>VR <b>${s.vrPts}</b></em></i>`:""}<span class="tot"><span>${s.total} pts</span></span></div></div>`}).join("");}
+  $("#cal").innerHTML=PISTAS.map((t,i)=>{
+    const r=R[i];let pod;
+    if(r){const by=PILOTOS.filter(p=>num(r.pos[p])).sort((a,b)=>num(r.pos[a])-num(r.pos[b]));
+      pod=by.slice(0,3).map((p,k)=>`<span><em>${k+1}.º</em><span class="chip" style="background:${COL[p]}"></span>${NM(p)}</span>`).join("")+(r.vr?`<span class="vr${num(r.pos[r.vr])?"":" nop"}" title="${num(r.pos[r.vr])?"Vuelta rápida":"Vuelta rápida sin punto: no terminó la carrera"}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg><em>VR</em>${NM(r.vr)}</span>`:"");}
+    else pod=i===done?`<span class="nx">Próxima carrera</span>`:`<span class="wait">Por correr</span>`;
+    return `<li class="${r?"done":i===done?"next":""}">${FLAG[t.p]||""}<span class="rn">${i+1}</span><span class="tr">${trkSvg(t.n,"",1.8)}</span><div><div class="tn">${esc(t.n)}${t.u?'<span class="tag u">Urbano</span>':'<span class="tag">Permanente</span>'}</div><div class="td">${esc(t.p)} · ${t.km.toFixed(2)} km</div></div><div class="pod">${pod}</div></li>`}).join("");
+  const D={};PILOTOS.forEach(a=>{D[a]={};PILOTOS.forEach(b=>D[a][b]=R.filter(r=>ahead(r,a,b)).length)});
+  $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th data-c="${s.p}" class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th data-r="${a.p}"><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self" data-r="${a.p}" data-c="${b.p}"></td>`:`<td data-r="${a.p}" data-c="${b.p}" class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  const fb=$("#fbar");
+  if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(../fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
+  else{fb.hidden=true;fb.innerHTML="";}
+  window.__D=D;window.__S=S;window.__O=order;vs();drawEvo();renderNews();renderPronos();renderResumen();requestAnimationFrame(prFit);
+}
+
+function vs(){
+  [["#va","#vb"],["#vb","#va"]].forEach(([x,y])=>{const o=$(y).value;[...$(x).options].forEach(op=>{const off=op.value===o;op.disabled=off;op.hidden=off})});
+  const a=$("#va").value,b=$("#vb").value,S=window.__S,D=window.__D;if(!S)return;
+  {const t=$("#duel"),H=window.__HEX;t.style.setProperty("--ca",H[a]);t.style.setProperty("--cb",H[b]);
+   t.querySelectorAll("[data-c],[data-r]").forEach(el=>{const c=el.dataset.c===a,r=el.dataset.r===b;el.classList.toggle("hc",c);el.classList.toggle("hr",r);el.classList.toggle("hx",c&&r)});}
+  const A=S.find(s=>s.p===a),B=S.find(s=>s.p===b);
+  if(a===b){$("#vsout").innerHTML=`<p class="hint" style="grid-column:1/-1">Elige dos pilotos distintos.</p>`;$("#vsrows").innerHTML="";$("#vpa").innerHTML=$("#vpb").innerHTML="";return;}
+  const H=window.__HEX,ph=p=>`<button type="button" class="vsph" data-p="${esc(p)}" style="--pc:${H[p]}" title="Ver ficha de ${FN(p)}"><img src="../fotos/${esc(p)}.webp" alt="Foto de ${FN(p)}"></button>`;
+  $("#vpa").innerHTML=ph(a);$("#vpb").innerHTML=ph(b);
+  $("#vsout").innerHTML=`<div class="vsside"><div><div class="big" style="color:${COL[a]}">${D[a][b]}</div><div class="vsn">${NM(a)}</div></div></div><div class="mid">carreras<br>por delante</div><div class="vsside r"><div><div class="big" style="color:${COL[b]}">${D[b][a]}</div><div class="vsn">${NM(b)}</div></div></div>`;
+  const rows=[["Puntos",A.total,B.total],["Victorias",A.wins,B.wins],["Podios",A.pod,B.pod],["Vueltas rápidas",A.vr,B.vr],["DNF",A.dnf,B.dnf]];
+  $("#vsrows").innerHTML=rows.map(([l,x,y])=>`<div><span class="num" style="font-weight:${x>y?700:400}">${x}</span><span>${l}</span><span class="num" style="font-weight:${y>x?700:400}">${y}</span></div>`).join("");
+}
+
+const svg=$("#evo-svg"),fig=$("#evo"),tip=$("#evo-tip");
+function drawEvo(){
+  const S=window.__S;if(!S)return;
+  const W=fig.clientWidth,H=fig.clientHeight,n=PISTAS.length,narrow=W<520;if(W<200||H<150)return;
+  const m={l:34,r:narrow?86:104,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const maxY=Math.max(20,Math.ceil(Math.max(...S.map(s=>s.total))/10)*10);
+  const x=i=>m.l+i/n*iw,y=v=>m.t+ih-v/maxY*ih;
+  let g="";
+  const step=maxY<=40?10:20;
+  for(let v=0;v<=maxY;v+=step)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let i=1;i<=n;i++)if(!narrow||i%2===1||i===n)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="${i===R.length+1?"var(--red)":""}">C${i}</text>`;
+  if(R.length<n)g+=`<rect x="${x(R.length)}" y="${m.t}" width="${x(n)-x(R.length)}" height="${ih}" fill="var(--panel)"/><text x="${(x(R.length)+x(n))/2}" y="${m.t+ih/2}" text-anchor="middle">${R.length?"Por correr":"La temporada arranca en Red Bull Ring"}</text>`;
+  const order=[...S].sort((a,b)=>a.total-b.total);
+  const labs=[];[...S].sort((a,b)=>b.total-a.total).forEach(s=>{let ly=y(s.total);labs.forEach(o=>{if(Math.abs(o-ly)<16)ly=o+16});labs.push(ly);s._ly=ly});
+  order.forEach(s=>{
+    const on=!focus||focus===s.p,pts=s.cum.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    g+=`<polyline points="${pts}" fill="none" stroke="${COL[s.p]}" stroke-width="${focus===s.p?4.5:3}" stroke-linejoin="round" opacity="${on?1:.18}"/>`;
+    if(R.length){const lx=x(R.length);g+=`<circle cx="${lx}" cy="${y(s.total)}" r="4.5" fill="${COL[s.p]}" opacity="${on?1:.18}"/><text class="lab" x="${lx+9}" y="${s._ly+5}" style="fill:${COL[s.p]}" opacity="${on?1:.25}">${NM(s.p)} ${s.total}</text>`;}
+  });
+  g+=`<line id="hov" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 3" opacity="0"/>`;
+  svg.innerHTML=g;svg._x={x,m,iw,n};
+}
+fig.addEventListener("pointermove",e=>{
+  const k=svg._x;if(!k||!R.length)return;const b=fig.getBoundingClientRect(),px=e.clientX-b.left;
+  const i=Math.round((px-k.m.l)/k.iw*k.n);
+  if(i<1||i>R.length){tip.style.opacity=0;svg.querySelector("#hov")?.setAttribute("opacity",0);return;}
+  const S=[...window.__S].sort((a,b)=>b.cum[i]-a.cum[i]);
+  tip.innerHTML=`<strong>C${i} · ${esc(PISTAS[i-1].n)}</strong><br>`+S.map(s=>`${NM(s.p)}: ${s.cum[i]} pts <span style="opacity:.7">(${esc(R[i-1].pos[s.p])}${R[i-1].vr===s.p?" · VR":""})</span>`).join("<br>");
+  const hv=svg.querySelector("#hov");hv.setAttribute("x1",k.x(i));hv.setAttribute("x2",k.x(i));hv.setAttribute("opacity",.6);
+  tip.style.opacity=1;const tw=tip.offsetWidth;let tx=k.x(i)+12;if(tx+tw>b.width)tx=k.x(i)-tw-12;tip.style.left=Math.max(0,tx)+"px";tip.style.top="8px";
+});
+fig.addEventListener("pointerleave",()=>{tip.style.opacity=0;svg.querySelector("#hov")?.setAttribute("opacity",0)});
+const evoRO=new ResizeObserver(drawEvo);evoRO.observe(fig);
+
+const toggle=p=>{focus=focus===p?null:p;render()};
+$("#fbar").addEventListener("click",e=>{if(e.target.closest("#fbar-x")){focus=null;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&focus&&!dlg.open){focus=null;render()}});
+const dlg=$("#ficha");let cur=null;
+function ficha(p){
+  const S=window.__S,O=window.__O,D=window.__D;if(!S)return;cur=p;
+  const s=S.find(x=>x.p===p),rank=O.findIndex(x=>x.p===p)+1,L=O[0],HX=window.__HEX[p];
+  const len=Math.max(4,(NOM[p]?NOM[p][1]:p).length),done=R.length,f1=v=>v==null?"—":v.toFixed(1);
+  const others=PILOTOS.filter(q=>q!==p);
+  const best=done?others.map(q=>[q,D[p][q],D[q][p]]).sort((a,b)=>b[1]-a[1]||(b[1]-b[2])-(a[1]-a[2]))[0]:null;
+  const worst=done?others.map(q=>[q,D[q][p],D[p][q]]).sort((a,b)=>b[1]-a[1]||(b[1]-b[2])-(a[1]-a[2]))[0]:null;
+  const gap=rank===1?(done?(done===PISTAS.length?"Campeón de la Liga GPA":"Líder del campeonato"):"Sin carreras aún"):(L.total===s.total?"Empatado con el líder":(L.total-s.total)+" pts detrás de "+NM(L.p));
+  const strip=PISTAS.map((t,i)=>{const r=R[i];if(!r)return `<div class="${i===done?"":"nx"}" title="${esc(t.n)}"><em>C${i+1}</em><b>·</b><i>${i===done?"Próx.":""}</i></div>`;
+    const n=num(r.pos[p]),pt=pts(r,p),vr=r.vr===p&&n;
+    return `<div class="${n===1?"w":n&&n<=3?"p3":!n?"dnf":""}" title="${esc(t.n)}"><em>C${i+1}</em><b>${n?n+"º":"DNF"}</b><i>${pt?"+"+pt:""}${vr?' <span style="color:var(--vr);font-weight:700">★</span>':""}</i></div>`}).join("");
+  $("#fbox").innerHTML=`<div class="fhero" style="--pc:${HX}"><span class="fp">${rank}<small>º</small></span><img src="../fotos/${esc(p)}.webp" alt="${FN(p)}"><div class="fn2"><b style="--len:${len}">${NM(p)}</b><span>${FN(p)} · ${esc(p)}</span></div></div>
+  <div class="fbody" style="--pc:${HX}"><div class="fnav"><div><button type="button" data-go="-1" aria-label="Piloto anterior">‹</button><button type="button" data-go="1" aria-label="Piloto siguiente">›</button></div><button type="button" data-close aria-label="Cerrar">✕</button></div>
+  <p class="fsum" id="f-title"><b>${s.total} puntos</b> · ${gap}</p>
+  <div class="fk"><div><strong>${s.wins}</strong><span>Victorias</span></div><div><strong>${s.pod}</strong><span>Podios</span></div><div><strong>${s.vr}</strong><span>Vueltas rápidas</span></div><div><strong>${s.dnf}</strong><span>DNF</span></div>
+  <div><strong>${f1(s.avgPos)}</strong><span>Posición promedio</span></div><div><strong>${s.best?s.best+"º":"—"}</strong><span>Mejor resultado</span></div><div><strong>${f1(s.urb)}</strong><span>Pts por carrera urbana</span></div><div><strong>${f1(s.per)}</strong><span>Pts por carrera permanente</span></div></div>
+  <h3 class="fh">Carrera por carrera</h3><div class="fr">${strip}</div>
+  <h3 class="fh">Su monoplaza</h3><div class="fcar"><img src="../img/autos/${esc(p)}.webp" alt="Monoplaza de ${FN(p)}"></div>
+  <h3 class="fh">Duelos</h3><div class="fduel"><div><span class="hint" style="margin:0">Le gana más seguido a</span><strong>${best?NM(best[0])+" · "+best[1]+"–"+best[2]:"—"}</strong></div><div><span class="hint" style="margin:0">Su rival más duro</span><strong>${worst?NM(worst[0])+" · "+worst[2]+"–"+worst[1]:"—"}</strong></div></div>
+  <button type="button" class="fhl" data-focus>${focus===p?"Quitar resaltado":"Resaltar en la página"}</button></div>`;
+  if(!dlg.open)dlg.showModal();
+}
+/* ======== NOTICIAS INVENTADAS (en broma) ======== */
+const HUMOR=[
+ {tag:"Exclusiva",p:"CS",t:"Salcido llega con traje de NASCAR y una duda: ¿por qué hay curvas a la derecha?",b:["Fuentes cercanas al garaje aseguran que Carlos Salcido pasó la primera práctica buscando el óvalo.","«En mi otra categoría solo se gira a la izquierda», habría dicho por radio. Su ingeniero le mandó el mapa del circuito; él pidió uno de Daytona."]},
+ {tag:"Polémica",p:"GM",t:"Mazato jura que el «MAX» de su traje significa «máximo esfuerzo»",b:["Guillermo Mazato se presentó al shakedown con un traje que dice MAX en el pecho.","Ante las preguntas de la prensa, explicó que es una filosofía de vida y no un préstamo. Nadie le creyó, pero nadie se atrevió a decírselo."]},
+ {tag:"Estrategia",p:"ES",t:"Silva presenta plan A, B, C y D para Mónaco",b:["Emir Silva llegó a la junta de pilotos con una estrategia de cuatro escenarios para Mónaco.","Cuando le preguntaron para qué tantos planes en una carrera corta, respondió: «Para confundir a los rivales». Hasta ahora solo ha confundido a su propio equipo."]},
+ {tag:"Rumor",p:"SA",t:"Arguello asegura que el papaya es más aerodinámico",b:["Saul Arguello sostiene que su color naranja reduce el arrastre y, sobre todo, «se ve mejor en los espejos de los demás».","Los ingenieros no lo confirman, pero tampoco lo descartan: dicen que prefieren no discutir con alguien tan seguro de sí mismo."]},
+ {tag:"Reglamento",p:"JL",t:"Laborin propone 5 segundos de castigo para quien diga «fue lag»",b:["José Laborin, piloto y organizador, presentó una moción para sancionar la excusa más usada del campeonato.","La medida se votará en la próxima junta. Salcido ya votó en contra, por si acaso."]},
+ {tag:"Técnica",p:"ES",t:"Comisión revisa cómo Silva maneja con el casco bajo el brazo",b:["En su foto oficial, Emir Silva aparece sonriente y con el casco bajo el brazo.","La comisión técnica investiga si así corre también. Silva no lo niega: «La visibilidad es increíble»."]},
+ {tag:"Mercado",p:"GM",t:"La Liga GPA busca piloto de reserva",b:["Requisitos: internet estable, no culpar al volante y aceptar que Mazato le explique su filosofía del «MAX».","Interesados, pasar al garaje. Se valora experiencia en curvas a la derecha."]}
+];
+/* ======== NOTAS DE PISTA (pasó de verdad) ======== */
+const PISTA={
+1:[
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"GM",t:"Mazato lideró las dos primeras vueltas en Red Bull Ring",b:["Guillermo Mazato se adueñó de la punta en el arranque y la defendió durante dos vueltas completas.","Al final cruzó la meta en tercer lugar, pero ya sabe lo que se siente ir adelante. Dice que, por fin, el «MAX» de su traje tuvo sentido."]},
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"SA",t:"Arguello se pasa en la curva 1… y sobrevive",b:["Saul Arguello se fue largo en la primera curva y visitó la zona de escape antes de que la carrera terminara de acomodarse.","Logró reincorporarse sin daños mayores en el auto y rescató un cuarto lugar. Los ingenieros confirman: el papaya también es resistente."]},
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"ES",t:"Silva se encuentra con el muro, pero ya está listo para Mónaco",b:["Emir Silva se salió de pista y terminó contra el muro, en el mismo día en que había marcado la vuelta más rápida de la carrera.","El piloto se encuentra bien y, en sus propias palabras, listo para seguir rumbiando. Mónaco, con muros en cada curva, ya lo está esperando."]}
+],
+2:[
+ {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"JL",t:"Muros 5, Liga GPA 0: Mónaco no perdonó a nadie",b:["En la carrera 2, los cinco pilotos de la Liga GPA tuvieron al menos un encuentro cercano con los muros del Principado. Ni uno solo se salvó.","Los guardarraíles ya pidieron un lugar en el podio: aseguran que fueron los que más contacto tuvieron con los autos en toda la tarde.","José Laborin, piloto y organizador, evalúa forrar el circuito con almohadas para la próxima visita. Lo único que lo detiene es el presupuesto… y que él también se dio su llegue."]},
+ {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"SA",t:"Arguello gana en Mónaco y jura que los muros «se le acercaron solos»",b:["Saul Arguello se llevó su primera victoria de la temporada en el circuito más estrecho del calendario, y no precisamente sin rozar nada.","«Yo iba en mi línea; el muro fue el que se movió», declaró al bajarse del auto. Los comisarios revisaron el video y no lograron demostrar lo contrario."]},
+ {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"CS",t:"Salcido, segundo y vuelta rápida: «En NASCAR los muros son para recargarse»",b:["Carlos Salcido firmó la vuelta más rápida de Mónaco, terminó segundo y quedó empatado en puntos con el líder.","Sobre sus visitas a los guardarraíles, explicó que en su otra categoría recargarse en el muro es técnica avanzada. En Mónaco, al parecer, también funciona."]},
+ {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"ES",t:"Silva ya lleva dos de dos… contra los muros",b:["Emir Silva mantiene su racha: también tuvo su cita con el muro en Mónaco. La diferencia es que esta vez sí cruzó la meta, en cuarto lugar, y sumó sus primeros 3 puntos.","Su equipo lo considera un avance: «Antes chocaba y abandonaba; ahora choca y termina». El muro de Okayama ya fue notificado."]},
+ {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"GM",t:"Mazato termina quinto y pide pagar el muro en cómodas mensualidades",b:["Guillermo Mazato cerró la carrera en quinto lugar, después de que el muro del Principado le cobrara la cuenta completa.","Ya negocia con la organización pagar los daños a meses sin intereses. Mientras tanto, el «MAX» de su traje sigue significando «máximo esfuerzo»… para enderezar la suspensión."]}
+],
+3:[
+ {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"ES",t:"Por fin, Silva: victoria y vuelta rápida en Okayama",b:["Después de abandonar en Red Bull Ring y de un romance intenso con los muros de Mónaco, Emir Silva por fin terminó una carrera a su manera: ganando y con la vuelta más rápida. Once puntos de un solo golpe.","Pasó de 3 a 14 puntos y ya está a solo 6 del liderato. El muro de Okayama se quedó esperándolo con los brazos abiertos."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"SA",t:"Caos en la salida: toda la parrilla corrió con el auto lastimado",b:["Un altercado en el arranque dejó a todos los autos con daños. Nadie se rindió: cuatro de cinco llegaron a la meta con alerones chuecos y suspensiones de dudosa procedencia.","Los ingenieros calificaron la tarde como una demostración de habilidad «heroica… y muy cara». En la tabla, Arguello y Laborin quedan empatados a 20 puntos, y Arguello manda por el desempate."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"GM",t:"Mazato, señalado por el caos de la salida, se va con DNF",b:["Las repeticiones apuntan a Guillermo Mazato como el origen del altercado del arranque. El karma no tardó en cobrar: abandono y cero puntos.","Mazato asegura que solo «intentaba ganar la primera curva con máximo esfuerzo». Los comisarios le sugieren que, de ahora en adelante, el «MAX» de su traje signifique «mínimo contacto»."]}
+],
+4:[
+ {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"GM",t:"Mazato deja el Call of Duty, se pone a practicar… y sube al podio",b:["Guillermo Mazato cambió las partidas de COD por horas de práctica en LibreCorsa, y se notó: tercer lugar en Istanbul Park, una carrera después de su DNF en Okayama.","Fuentes cercanas aseguran que el único disparo de la tarde fue su salida. Sus rivales, preocupados, ya le mandaron invitación para volver al COD cuanto antes."]},
+ {tag:"Análisis · C4",cr:true,real:true,p:"ES",t:"Silva, imparable: segunda victoria seguida con vuelta rápida",b:["Emir Silva repitió la fórmula de Okayama: victoria y vuelta rápida en Istanbul Park. Son 22 puntos en dos carreras.","El piloto que abandonó en la primera fecha ya es segundo del campeonato, a solo 2 puntos del líder. Los muros, por cierto, lo extrañan."]},
+ {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"JL",t:"Laborin, quinto, presenta una queja formal… ante sí mismo",b:["Saul Arguello sumó otro segundo lugar y estira su ventaja: 27 puntos, 2 más que Silva.","José Laborin terminó quinto y cayó al tercer puesto. Como organizador de la liga ya presentó una queja formal; el único problema es que tiene que resolverla él mismo."]}
+],
+5:[
+ {tag:"Sanción · C5",cr:true,real:true,spice:true,p:"ES",t:"Torpedo de Silva en la curva 1: dos carreras sin reinicios",b:["Emir Silva llegó a Norisring con dos victorias seguidas y se fue con un DNF: su maniobra en la primera curva desató el caos y condicionó toda la carrera.","La dirección de carrera lo sancionó con dos carreras sin reinicios. Traducción: en Watkins Glen y Jeddah, si se equivoca, se aguanta. Los muros de Jeddah ya ensayan su mejor sonrisa."]},
+ {tag:"Desde la pista · C5",cr:true,real:true,spice:true,p:"JL",t:"Laborin gana en Norisring, recupera la punta y retira su queja formal",b:["José Laborin sobrevivió al caos de la primera curva, ganó la carrera y vuelve al liderato con 31 puntos.","Fuentes de la organización confirman que retiró la queja formal que había presentado ante sí mismo. Se resolvió a su favor, para sorpresa de nadie."]},
+ {tag:"Análisis · C5",cr:true,real:true,p:"CS",t:"Mitad de temporada: tres pilotos separados por dos puntos",b:["Carlos Salcido terminó segundo con vuelta rápida y se mete de lleno en la pelea: Laborin 31, Arguello 30 y Salcido 29.","Silva, con 25, se queda a 6 del líder justo cuando empieza su sanción. Con cinco carreras por delante, el campeonato no podría estar más apretado."]}
+],
+6:[
+ {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"ES",t:"Silva lo hizo otra vez: ahora se llevó a Mazato de paseo",b:["En plena sanción sin reinicios, Emir Silva provocó un choque que dejó fuera a Guillermo Mazato. Resultado: doble DNF y cero puntos para los dos.","Silva asegura que solo quería «compartir la experiencia de la sanción con un amigo». Mazato, por su parte, ya pidió que al auto de Silva le instalen claxon y luces intermitentes."]},
+ {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"GM",t:"Mazato conoce el otro lado del karma",b:["En Okayama, las repeticiones lo señalaron como el origen del caos de la salida. En Watkins Glen, el universo le cobró con intereses… vía Emir Silva.","Fuentes cercanas aseguran que Mazato vuelve a pensar en el Call of Duty: «Ahí por lo menos los choques los provoco yo»."]},
+ {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"JL",t:"La Liga GPA evalúa darle a Silva su propio carril",b:["Tras dos incidentes seguidos, la organización estudia medidas para Jeddah: un carril exclusivo, salida desde el pit lane o, de plano, que corra en otro servidor.","Mientras tanto, Arguello gana y recupera la punta con 40 puntos, uno más que Laborin, que firmó la vuelta rápida. Salcido sigue al acecho con 34."]}
+],
+7:[
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"ES",t:"A la tercera fue la vencida: Silva gana en Valencia",b:["Valencia necesitó tres intentos: dos carreras se suspendieron porque los pilotos tuvieron que atender asuntos fuera de la pista, y la tercera arrancó con un caos tal en la curva 1 que hubo que reiniciar a los 16 segundos.","Cuando por fin hubo carrera, Emir Silva hizo lo que no hacía desde Istanbul: terminar. Y de paso, ganar. En su último día de sanción sin reinicios, sin tocar a nadie y con una parada en pits a media carrera, se llevó su tercera victoria.","Vale Chisme, de Paddock Rosa, fue la única que lo vio venir: atinó al ganador y al podio completo. «Se los dije», escribió, antes de pedir aumento."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruzó primero… y aun así no ganó",b:["Saul Arguello salió de la pole y lideró casi toda la carrera. En la última vuelta recibió una sanción de 3 segundos y, aunque cruzó la meta centésimas delante de Silva, el tiempo extra lo bajó al segundo lugar.","El consuelo: sigue líder del campeonato con 47 puntos y le saca 7 a Laborin. Fuentes cercanas confirman que ya pidió por escrito que le expliquen qué fue exactamente lo que hizo."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"JL",t:"Laborin, una tarde para olvidar en Valencia",b:["José Laborin peleó por el podio en la primera vuelta, pero perdió terreno al final del giro, se llevó 3 segundos de sanción y en la última vuelta le cedió el cuarto lugar a Mazato. Terminó quinto, con un punto.","Ahora está a 7 de Arguello y Salcido lo persigue a solo uno. Don Chuy Cronómetro, que había apostado por él, declaró: «Un muro es un muro, y una mala tarde es una mala tarde»."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"GM",t:"Mazato lidera 14 segundos… y se lleva la vuelta rápida",b:["Guillermo Mazato hizo la vuelta rápida en Valencia, lideró 14 gloriosos segundos en la primera vuelta y terminó cuarto. Es su primera vuelta rápida del año y ya pidió que se la enmarquen.","Salcido también tuvo un gran día: tercero, quinto podio de la temporada y a un punto de Laborin en el campeonato."]}
+],
+8:[
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"JL",t:"Laborin gana en Road America y es el nuevo líder",b:["José Laborin tomó la punta en la primera vuelta, cuando Arguello se salió, y ya no la soltó en las cinco vueltas. Es su tercera victoria del año y la primera desde Norisring.","Con 50 puntos pasa al frente del campeonato, tres por delante de Arguello. Don Chuy Cronómetro, que apostó por él, se adueña de la Tabla de los Picks y exige que lo llamen «el profeta de Wisconsin»."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"SA",t:"Arguello: de la pole al muro",b:["Saul Arguello arrancó adelante y lideraba la primera vuelta hasta que se salió de la pista. Desde ahí todo fue cuesta abajo: tres sanciones (+3, +8 y +13 segundos), una visita a pits y, al final, el auto parado contra el muro. DNF.","Pierde la punta del campeonato, que tenía desde Watkins Glen. Vale Chisme asegura que ya lo vieron ensayando la primera curva de Ruanda en una servilleta."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"ES",t:"Silva, segundo y con la vuelta rápida: el villano se reforma",b:["Libre por fin de su sanción, Emir Silva sumó su segundo podio seguido y la vuelta rápida. Mazato le quitó el segundo lugar en la vuelta 3, pero Silva se lo recuperó en la última vuelta.","Con 43 puntos está a siete de la punta. En el paddock ya circula la teoría de que la sanción le sirvió más que cualquier entrenamiento."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"GM",t:"Seis salidas, una carrera y dos tardes opuestas",b:["Road America necesitó seis arranques: cinco reinicios antes de que por fin hubiera carrera. La organización evalúa cobrar la salida número siete.","Mazato y Salcido vivieron tardes opuestas: Mazato terminó tercero y sumó su cuarto podio del año; Salcido abandonó en la vuelta 3 y cortó una racha de tres podios seguidos."]}
+],
+9:[
+ {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"ES",t:"Silva arrasa en Ruanda y se mete en la pelea por el título",b:["Por fin una carrera con una sola salida, y Emir Silva la aprovechó: arrancó tercero, pasó a todos en el arranque y sostuvo un duelo con Laborin que tuvo seis cambios de líder en el primer minuto. Desde ahí se escapó y ganó por 10 segundos, con vuelta rápida incluida.","Es su segunda victoria en tres carreras. Con 54 puntos queda a solo tres de Laborin. Laura T., de Stereo 100.3, fue la única que lo vio venir."]},
+ {tag:"Sanción · C9",cr:true,real:true,spice:true,p:"GM",t:"Culpable: Mazato recibe 30 segundos por tocar a Arguello",b:["En la primera vuelta, Arguello y Mazato se intercambiaron el tercer lugar seis veces en poco más de medio minuto. Justo después de que Mazato lo recuperó, Arguello cayó hasta el quinto puesto y desde ahí perdió entre 11 y 12 segundos por vuelta contra el líder: el patrón de un auto tocado.","Arguello confirmó el contacto y la dirección de carrera sancionó a Mazato con 30 segundos. Con eso, Mazato baja al quinto lugar y Arguello sube al cuarto: dos puntos que lo dejan con 50, a siete de la punta.","Mazato ya anunció que apelará con un documento de 4,000 páginas que nadie en la organización piensa leer. Mientras tanto, Toño R. pide que en Sebring lo pongan a él de comisario."]},
+ {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"JL",t:"Laborin, segundo y todavía líder: Sebring decide",b:["José Laborin peleó la punta en el arranque y terminó segundo. Llega a la última fecha con 57 puntos, tres por delante de Silva y siete sobre Arguello, que sigue vivo en las matemáticas.","Salcido, tercero en Ruanda, suma 44. La final en Sebring tiene tres aspirantes y un solo trofeo."]}
+],
+10:[
+ {tag:"Campeón · C10",cr:true,real:true,spice:true,p:"SA",t:"¡Saul Arguello, campeón de la Liga GPA!",b:["Llegó a Sebring tercero, a siete puntos de la punta, y se fue con la corona. Saul Arguello ganó la gran final en 8:44.123, su tercera victoria del año, y cerró la temporada con 60 puntos, dos más que Laborin.","Es la vuelta completa: de la pole al muro en Road America, de la investigación por el toque en Ruanda a campeón en Florida. Vale Chisme, la única de Paddock Picks que apostó por él, también se lleva la tabla de los pronósticos con 14 puntos."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"JL",t:"Laborin, el muro de Sebring le quitó el título",b:["José Laborin llegó como líder y a la final solo le faltaba no equivocarse. En la segunda vuelta se estrelló, siguió con el auto tocado, sumó 8 segundos de sanción y terminó quinto, a una vuelta. Un punto.","Se queda con el subcampeonato y 58 puntos, a dos del título. Don Chuy Cronómetro, que lo daba por campeón «sin despeinarse», pidió no hacer más preguntas."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"ES",t:"Silva se sale en la vuelta 2 y se despide de la corona",b:["Emir Silva necesitaba ganar. En la segunda vuelta se salió de la pista y, aunque volvió, ya no pudo alcanzar a los del podio: cuarto, a 86 segundos y con 3 segundos de sanción.","Cierra tercero en el campeonato con 55 puntos y cuatro victorias, más que nadie en la temporada. Los dos puntos de la sanción por los choques de los intentos previos no cambiaron el resultado, pero sí el ambiente."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"CS",t:"Salcido y Mazato, el podio que nadie vio venir",b:["Hicieron falta cinco reinicios para que la final arrancara. Cuando por fin hubo carrera, Carlos Salcido terminó segundo a 1.9 segundos del campeón y Guillermo Mazato tercero, a solo una décima de él y con la vuelta rápida.","Toño R., de Toño 93.9, había puesto a los dos en su podio. «Nunca saben lo que voy a poner», recordó, «pero esta vez sí sabía»."]}
+]};
+const RX=[
+ (w,t)=>`${w} manda en ${t}`,
+ (w,t)=>`${w} conquista ${t}`,
+ (w,t)=>`Victoria de ${w} en ${t}`,
+ (w,t)=>`${w} no deja dudas en ${t}`];
+function cronica(i){
+  const r=R[i],t=PISTAS[i],fin=PILOTOS.filter(p=>num(r.pos[p])).sort((a,b)=>num(r.pos[a])-num(r.pos[b])),dnf=PILOTOS.filter(p=>!num(r.pos[p]));
+  const w=fin[0],nm=p=>NOM[p]?NOM[p].join(" "):p,sn=p=>NOM[p]?NOM[p][1]:p;
+  const b=[`${nm(w)} ganó la carrera ${i+1} en ${t.n}${t.p===t.n?"":" ("+t.p+")"}, por delante de ${sn(fin[1])} y ${sn(fin[2])}.`];
+  if(r.vr&&num(r.pos[r.vr]))b.push(`La vuelta rápida fue para ${sn(r.vr)}, que se lleva el punto extra${r.vr===w?" y redondea un día perfecto":""}.`);
+  else if(r.vr)b.push(`${sn(r.vr)} marcó la vuelta rápida, pero no terminó la carrera y se quedó sin el punto extra. Rápido, sí; constante, todavía no.`);
+  if(dnf.length)b.push(`${dnf.map(sn).join(" y ")} no ${dnf.length>1?"terminaron":"terminó"} la carrera. En el paddock ya circulan al menos tres versiones de lo que pasó.`);
+  const cum=PILOTOS.map(p=>[p,R.slice(0,i+1).reduce((a,x)=>a+pts(x,p),0)]).sort((a,b)=>b[1]-a[1]);
+  b.push(cum[0][1]===cum[1][1]?`Tras ${t.n}, ${sn(cum[0][0])} y ${sn(cum[1][0])} comparten la punta del campeonato con ${cum[0][1]} puntos.`:`Tras ${t.n}, ${sn(cum[0][0])} lidera el campeonato con ${cum[0][1]} puntos.`);
+  return {tag:`Crónica C${i+1}`,cr:true,p:w,t:RX[i%RX.length](sn(w),t.n),b};
+}
+/* ======== PADDOCK PICKS (pronósticos de la prensa, en broma) ========
+   Una lista por número de carrera. win = ganador pronosticado, pod = podio pronosticado,
+   loca = Efecto Safety Car, lok = true/false cuando ya se sabe si se cumplió (null = pendiente) */
+const REPORT={
+ LT:{n:"Laura T.",m:"Stereo 100.3",c:"#7b3fe4",ini:"LT",bio:"Más de 20 años en el medio, la mitad de ellos cubriendo carreras."},
+ CC:{n:"Don Chuy Cronómetro",m:"El Cronómetro",c:"#b8860b",ini:"CC",bio:"Treinta años en el paddock. Ninguno de ellos en este juego."},
+ VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
+ TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
+const PRONOS={
+ 7:[
+  {r:"LT",win:"SA",pod:["SA","JL","CS"],t:"En un urbano gana el que no se distrae, y Arguello llega en racha. Diez años de carreras no me dejan mentir.",loca:"Laborin repite vuelta rápida.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","SA","CS"],t:"En urbanos Laborin no perdona: ya ganó en Norisring y los muros no son lo suyo.",loca:"Nadie se sale en la primera curva.",lok:false},
+  {r:"VC",win:"ES",pod:["ES","SA","CS"],t:"Última carrera de su sanción y Silva llega con hambre. Cuando no choca, gana.",loca:"Silva y Mazato terminan y se dan la mano.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y hoy pongo a Mazato. Dejó el COD, practicó y el universo le debe una.",loca:"Mazato lidera de principio a fin.",lok:false}
+ ],
+ 8:[
+  {r:"LT",win:"SA",pod:["SA","CS","JL"],t:"En las permanentes largas manda la constancia, y Arguello no se baja del podio. Road America es su terreno.",loca:"Salcido suma su cuarto podio seguido.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Los grandes vuelven después de una mala tarde. Laborin tiene 6.4 km para olvidarse de Valencia.",loca:"Laborin recupera la punta del campeonato.",lok:true},
+  {r:"VC",win:"ES",pod:["ES","SA","GM"],t:"Ya sin sanción y con la confianza por las nubes. Le atiné en Valencia y no pienso cambiar de caballo.",loca:"Silva gana y nadie choca con nadie.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","ES","CS"],t:"Ya hizo la vuelta rápida y ya lideró, aunque fueran 14 segundos. Nunca saben lo que voy a poner: el siguiente paso es ganar.",loca:"Mazato hace la vuelta rápida y gana.",lok:false}
+ ],
+ 9:[
+  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Una victoria, un segundo lugar y una vuelta rápida en dos carreras. Cuando un piloto entra en racha, hay que subirse con él.",loca:"Arguello vuelve al podio.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El líder no se discute. Laborin ya ganó en urbano y en permanente; Ruanda es solo otra raya en la pared.",loca:"Laborin gana con más de 5 segundos de ventaja.",lok:false},
+  {r:"VC",win:"SA",pod:["SA","JL","ES"],t:"Arguello perdió la punta y está furioso. Me dicen que no ha dormido de tanto ensayar la primera curva.",loca:"Arguello y Laborin se tocan en la primera curva.",lok:false},
+  {r:"TR",win:"CS",pod:["CS","GM","JL"],t:"Nunca saben lo que voy a poner, y hoy pongo a Salcido: el único que no ha ganado en todo el año. Ya le toca.",loca:"Salcido y Mazato terminan en el podio.",lok:false}
+ ],
+ 10:[
+  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Dos victorias en tres carreras y la vuelta rápida en las dos últimas. Silva llega a Sebring en el mejor momento de su vida.",loca:"Silva gana en Sebring y se corona.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El que llega de líder a la última carrera sabe administrar. Laborin no necesita ganar; necesita no equivocarse. Y aun así va a ganar.",loca:"Laborin es campeón sin despeinarse.",lok:false},
+  {r:"VC",win:"SA",pod:["SA","ES","JL"],t:"Arguello sigue vivo en las matemáticas y furioso con lo de Ruanda. Un piloto enojado en las viejas pistas de aterrizaje de Sebring es una bomba de tiempo… o un campeón.",loca:"Mazato y Arguello aclaran lo de Ruanda en la primera curva.",lok:false},
+  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y para cerrar el año pongo a Mazato. Sin presión, sin título en juego, sin nada que perder.",loca:"Mazato gana su primera carrera del año.",lok:false}
+ ]
+};
+/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
+const AVISOS={
+ 10:[{tag:"Sanción · C10",real:true,spice:true,p:"ES",t:"Silva pierde dos puntos… en una carrera que todavía no se corre",b:["Los intentos de arrancar la final en Sebring terminaron en reinicio tras reinicio, y la dirección de carrera revisó las colisiones de esas salidas canceladas. Veredicto: Emir Silva pierde dos puntos del campeonato.","Silva baja de 54 a 52: ahora está a cinco de Laborin y apenas dos por delante de Arguello. La final pasa de duelo a pelea de tres en serio.","Es la primera sanción en la historia de la Liga GPA aplicada en una carrera que oficialmente no ha empezado. Vale Chisme asegura que Silva ya pidió que le cuenten los choques de las carreras canceladas como «prácticas libres»."]},
+ {tag:"Calendario · C10",real:true,spice:true,p:"SA",t:"Adiós, Las Vegas: la gran final se corre en Sebring",b:["La Liga GPA cambió la sede de la última carrera: el campeonato se decide en el Sebring International Raceway, en Florida, 5.85 km montados sobre las pistas de un viejo aeródromo militar, famosos por sus baches de concreto.","Con el cambio, el calendario termina con tres urbanos y siete permanentes. La organización asegura que no tuvo nada que ver con el casino; los pilotos aseguran que sí.","Laborin llega con 57 puntos, Silva con 52 y Arguello con 50. Sebring es la casa de las 12 Horas, pero aquí basta con cinco vueltas para que haya campeón."]}],
+ 7:[{tag:"Calendario · C7",real:true,spice:true,p:"ES",t:"Jeddah se cae del calendario: la Liga GPA se muda a Valencia",b:["Por cuestiones técnicas, la carrera 7 ya no se corre en Jeddah sino en el Valencia Street Circuit, en España: 5.4 km de calles, puerto y muros.","La organización niega que el cambio tenga algo que ver con los muros de Jeddah, pegados a la pista, ni con el historial reciente de cierto piloto. «Fue un tema técnico», insistió un vocero mientras escondía una lista de daños titulada «Silva, temporada 1».","El cambio no borra la sanción: Silva cumple en Valencia su segunda y última carrera sin reinicios. Mazato, por su parte, solo preguntó si en Valencia hay paella para los que abandonan en la primera vuelta.","Los reporteros de Paddock Picks mantienen sus pronósticos. Don Chuy Cronómetro asegura que «un muro es un muro, en Arabia o en España»."]}]
+};
+const PR_PTS={win:3,pod:1,loca:2};
+let prSel=null;
+function prScore(race,x){const r=REAL[race-1];if(!r)return null;
+  const top=PILOTOS.filter(p=>num(r.pos[p])&&num(r.pos[p])<=3);
+  const w=PILOTOS.find(p=>num(r.pos[p])===1);
+  const pod=x.pod.filter(p=>top.includes(p)).length;
+  return {w,okW:x.win===w,pod,okL:x.lok===true,pts:(x.win===w?PR_PTS.win:0)+pod*PR_PTS.pod+(x.lok===true?PR_PTS.loca:0),top};}
+function renderPronos(){
+  const H=window.__HEX,races=Object.keys(PRONOS).map(Number).sort((a,b)=>b-a);if(!races.length)return;
+  if(!races.includes(prSel))prSel=races[0];
+  $("#prtabs").innerHTML=races.length>1?races.map(n=>`<button type="button" data-r="${n}" aria-pressed="${n===prSel}">C${n} · ${esc(PISTAS[n-1].n)}</button>`).join(""):"";
+  const t=PISTAS[prSel-1],res=REAL[prSel-1];
+  const wReal=res&&PILOTOS.find(p=>num(res.pos[p])===1);
+  $("#prstat").innerHTML=`<span><b>Carrera ${prSel} · ${esc(t.n)}</b></span><span>${res?`Ganó <b>${NM(wReal)}</b>`:"Antes de la carrera"}</span>`;
+  const mic=`<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+  $("#prgrid").innerHTML=PRONOS[prSel].map(x=>{const R0=REPORT[x.r],s=prScore(prSel,x);
+    return `<article class="prc" style="--rc:${R0.c}"><div class="prw"><span class="prav">${R0.ini}${mic}</span><div><h3>${esc(R0.n)}</h3><small>${esc(R0.m)}</small></div><button type="button" class="prpick" data-p="${esc(x.win)}" style="--pc:${H[x.win]}" title="Ver ficha de ${FN(x.win)}"><span class="ph" style="background-image:url(../fotos/${esc(x.win)}.webp)"></span><span><span class="k">Su ganador</span><b>${NM(x.win)}</b></span></button></div>
+    <div class="prpod" aria-label="Podio pronosticado"><span class="pk">Podio</span>${x.pod.map((p,k)=>`<span data-n="${k+1}" class="${s&&s.top.includes(p)?"ok":""}" style="--pc:${H[p]}">${NM(p)}</span>`).join("")}</div>
+    <p class="prq">${esc(x.t)}</p><p class="prl"><b>Efecto Safety Car:</b> ${esc(x.loca)}</p>
+    ${s?`<div class="prres"><span class="${s.okW?"y":"n"}">${s.okW?"✓ Le atinó al ganador":"✗ Falló el ganador"}</span><span>${s.pod}/3 en el podio</span>${x.lok!=null?`<span class="${x.lok?"y":"n"}">${x.lok?"✓ Efecto Safety Car":"✗ Sin Safety Car"}</span>`:""}<span class="t">+${s.pts} pts</span></div>`:""}</article>`}).join("");
+  const tab=Object.keys(REPORT).map(k=>{let pts=0,aw=0,n=0;Object.keys(PRONOS).forEach(r=>{const x=PRONOS[r].find(y=>y.r===k);const s=x&&prScore(+r,x);if(s){pts+=s.pts;aw+=s.okW?1:0;n++;}});return {k,pts,aw,n}}).sort((a,b)=>b.pts-a.pts||b.aw-a.aw);
+  const graded=tab.some(x=>x.n);
+  $("#prtab").innerHTML=`<h3>Tabla de los Picks</h3><p>${graded?"Puntos por pronósticos acertados.":`Arranca en cuanto se corra ${esc(PISTAS[Math.min(...Object.keys(PRONOS).map(Number))-1].n)}.`}</p><ol>${tab.map((x,i)=>`<li><span>${i+1}</span><span class="prav" style="--rc:${REPORT[x.k].c}">${REPORT[x.k].ini}</span><span>${esc(REPORT[x.k].n)}</span><strong>${x.pts}</strong></li>`).join("")}</ol><p class="rl">Ganador +${PR_PTS.win} · Piloto en podio +${PR_PTS.pod} · Safety Car +${PR_PTS.loca}</p>`;
+}
+const prFit=()=>{const g=$("#prgrid");g.classList.remove("ovf");g.classList.toggle("ovf",g.scrollHeight>g.clientHeight+4)};
+window.addEventListener("resize",prFit);
+$("#prtabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){prSel=+b.dataset.r;renderPronos()}});
+$("#prgrid").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)});
+[$("#vpa"),$("#vpb")].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)}));
+
+/* ======== RESUMEN DE LA TEMPORADA 1 ======== */
+const MOMENTOS=[
+ "Laborin gana la primera carrera de la historia; Mazato lidera las dos primeras vueltas.",
+ "Arguello gana en Mónaco; los cinco pilotos visitan los muros.",
+ "Caos en la salida; Silva gana con vuelta rápida y Mazato abandona.",
+ "Silva repite con vuelta rápida; Mazato sube al podio.",
+ "Laborin gana; Silva abandona tras su maniobra en la curva 1 y es sancionado.",
+ "Arguello gana y toma la punta; Silva y Mazato chocan y abandonan.",
+ "A la tercera fue la vencida: Silva gana; Arguello cruza primero, pero una sanción lo baja al segundo.",
+ "Seis salidas; Laborin gana y recupera la punta, Arguello pasa de la pole al muro.",
+ "Silva arrasa; Mazato recibe 30 segundos por tocar a Arguello.",
+ "Cinco reinicios; Arguello gana la final y se corona por dos puntos."];
+function renderResumen(){
+  const S=window.__S;if(!S||mode!=="real")return;const H=window.__HEX;
+  const O=[...S].sort((a,b)=>b.total-a.total||b.wins-a.wins||b.sec-a.sec);
+  const top=(k)=>{const m=Math.max(...S.map(s=>s[k]));return {m,who:S.filter(s=>s[k]===m)}};
+  const nm=w=>w.map(s=>NM(s.p)).join(" y ");
+  const win=top("wins"),pod=top("pod"),vr=top("vr");
+  const winners=new Set(REAL.map(r=>PILOTOS.find(p=>num(r.pos[p])===1)).filter(Boolean));
+  let changes=0,prev=null;REAL.forEach((r,i)=>{const l=[...S].sort((a,b)=>b.cum[i+1]-a.cum[i+1])[0].p;if(prev&&l!==prev)changes++;prev=l});
+  const card=(c,b,t,e)=>`<div style="--pc:${c}"><span>${t}</span><b>${b}</b><em>${e}</em></div>`;
+  $("#rsm-k").innerHTML=card(H[O[0].p],NM(O[0].p),"Campeón",O[0].total+" puntos")
+   +card(H[O[1].p],NM(O[1].p),"Subcampeón",O[1].total+" puntos ("+(O[1].total-O[0].total)+")")
+   +card(H[win.who[0].p],win.m,"Más victorias",nm(win.who))
+   +card(H[pod.who[0].p],pod.m,"Más podios",nm(pod.who))
+   +card(H[vr.who[0].p],vr.m,"Más vueltas rápidas",nm(vr.who))
+   +card("var(--ink)",changes,"Cambios de líder",winners.size+" ganadores distintos");
+  $("#rsm-m").innerHTML=REAL.map((r,i)=>{const w=PILOTOS.find(p=>num(r.pos[p])===1);return `<li><span class="n">${i+1}</span><span class="t">${esc(PISTAS[i].n)}</span><span class="d">${esc(MOMENTOS[i]||"")}</span><span class="w" style="--pc:${H[w]}"><i></i>${NM(w)}</span></li>`}).join("");
+}
+let NEWS=[];
+function renderNews(){
+  const G=[];const nx=R.length+1;
+  if(mode==="real"&&AVISOS[nx])G.push({l:`Rumbo a la carrera ${nx} · <b>${esc(PISTAS[nx-1].n)}</b>`,it:AVISOS[nx]});
+  for(let i=R.length-1;i>=0;i--)G.push({l:`Carrera ${i+1} · <b>${esc(PISTAS[i].n)}</b>`,it:[cronica(i),...(mode==="real"&&PISTA[i+1]?PISTA[i+1]:[]),...(mode==="real"&&AVISOS[i+1]?AVISOS[i+1]:[])]});
+  G.push({l:"Más del paddock · <b>en broma</b>",it:HUMOR});
+  NEWS=G.flatMap(g=>g.it);const H=window.__HEX;
+  const tag=n=>`<span class="ntag${n.cr?" cr":""}">${esc(n.tag)}</span>`;
+  const f=NEWS[0];
+  $("#nfeat").innerHTML=`<button type="button" class="nfeat" data-n="0"><span class="np" style="--pc:${H[f.p]}"><img src="../fotos/${esc(f.p)}.webp" alt=""></span><span class="nt"><span>${tag(f)}<h3>${esc(f.t)}</h3><p>${esc(f.b.join(" "))}</p></span><span class="nmore">Leer nota →</span></span></button>`;
+  const card=(n,k)=>`<button type="button" class="ncard" data-n="${k}"><span class="av" style="--pc:${H[n.p]};background-image:url(../fotos/${esc(n.p)}.webp)"></span><span>${tag(n)}<h4>${esc(n.t)}</h4><p>${esc(n.b[0])}</p></span></button>`;
+  const SHOW=2+(mode==="real"&&AVISOS[R.length+1]?1:0);let k=0,html="";
+  G.forEach((g,gi)=>{const cards=g.it.map(n=>{const c=k?card(n,k):"";k++;return c}).join("");
+    if((gi<SHOW||window.__nmore)&&cards)html+=`<h3 class="nlab">${g.l}</h3><div class="ngc">${cards}</div>`;});
+  $("#ngroups").innerHTML=html;
+  const hid=G.slice(SHOW).reduce((a,g)=>a+g.it.length,0);
+  const mb2=$("#nmore");mb2.hidden=!hid;document.querySelector(".nlay").classList.toggle("open",!!window.__nmore);mb2.textContent=window.__nmore?"Ver menos":"Ver noticias anteriores ("+hid+")";
+  const tk=NEWS.slice(0,6).map(n=>`<span><b>${esc(n.tag)}</b>${esc(n.t)}</span>`).join("");
+  $("#tk-in").innerHTML=tk+tk;
+}
+const ndl=$("#nota");
+function nota(k){const n=NEWS[k],H=window.__HEX;if(!n)return;
+  $("#ndlg").innerHTML=`<div class="np" style="--pc:${H[n.p]}"><img src="../fotos/${esc(n.p)}.webp" alt="${FN(n.p)}"><button type="button" class="nx" data-x aria-label="Cerrar">✕</button></div><div class="nb"><span class="ntag${n.cr?" cr":""}">${esc(n.tag)}</span><h3 id="n-title">${esc(n.t)}</h3>${n.b.map(x=>`<p>${esc(x)}</p>`).join("")}<small>${n.spice?"Basada en lo que pasó en pista, con bastante sazón.":n.real?"Nota basada en lo que pasó en pista.":n.cr?"Crónica generada con los resultados de la carrera.":"Nota inventada, en broma. Cualquier parecido con la realidad es pura coincidencia… o no."}</small></div>`;
+  if(!ndl.open)ndl.showModal();}
+$("#nmore").addEventListener("click",e=>{e.stopPropagation();window.__nmore=!window.__nmore;renderNews();requestAnimationFrame(prFit)});
+$("#noticias").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b)nota(+b.dataset.n)});
+ndl.addEventListener("click",e=>{if(e.target===ndl||e.target.closest("[data-x]"))ndl.close()});
+const step=d=>{const O=window.__O;const i=O.findIndex(x=>x.p===cur);ficha(O[(i+d+O.length)%O.length].p)};
+dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.go)step(+b.dataset.go);else if("close" in b.dataset)dlg.close();else if("focus" in b.dataset){focus=focus===cur?null:cur;dlg.close();render()}});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+$("#board").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
+$("#combo").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
+$("#stats").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)ficha(r.dataset.p)});
+$("#m-real").addEventListener("click",()=>{if(REAL.length){mode="real";render()}});
+$("#m-demo").addEventListener("click",()=>{mode="demo";render()});
+const opts=PILOTOS.map(p=>`<option value="${esc(p)}">${NM(p)}</option>`).join("");
+$("#va").innerHTML=opts;$("#vb").innerHTML=opts;$("#va").value=PILOTOS[0];$("#vb").value=PILOTOS[1];
+$("#va").addEventListener("change",vs);$("#vb").addEventListener("change",vs);
+const mb=$("#modebtn");
+const syncMode=()=>{const d=document.documentElement.dataset.mode==="dark";mb.setAttribute("aria-pressed",d);mb.title=mb.ariaLabel=d?"Modo claro":"Modo oscuro";};
+mb.addEventListener("click",()=>{const r=document.documentElement,d=r.dataset.mode!=="dark";if(d)r.dataset.mode="dark";else delete r.dataset.mode;try{localStorage.setItem("gpa-modo",d?"dark":"light")}catch(e){}syncMode();drawEvo();});
+syncMode();
+const setTop=()=>{const n=document.querySelector(".nav"),t=document.querySelector(".strip");document.documentElement.style.setProperty("--top",((n?n.offsetHeight:0)+(t?t.offsetHeight:0))+"px")};
+setTop();const topRO=new ResizeObserver(setTop);topRO.observe(document.querySelector(".nav"));
+render();
+}
+</script>
+</body>
+</html>

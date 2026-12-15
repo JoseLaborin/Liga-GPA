@@ -188,11 +188,13 @@ html[data-mode=dark] .modebtn .moon{display:none}
       <li><a href="#calendario">Calendario</a></li>
       <li><a href="#estadisticas">Estadísticas</a></li>
       <li><a href="#duelos">Duelos</a></li>
+      <li><a href="#salon">Salón de la fama</a></li>
       <li><a href="#reglamento">Reglamento</a></li>
+      <li><a href="t1/">Temporada 1</a></li>
     </ul>
   </div>
 </nav>
-<div class="strip" aria-label="Última hora"><span class="tk-l">Última hora</span><div class="tk"><div class="tk-in" id="tk-in"><span>Cinco pilotos. Diez carreras. Siempre al límite.</span></div></div></div>
+<div class="strip" aria-label="Última hora"><span class="tk-l">Última hora</span><div class="tk"><div class="tk-in" id="tk-in"><span>Ocho pilotos. Cuatro equipos. Dos campeonatos.</span></div></div></div>
 <div class="fs">
 <header class="hero" id="inicio">
   <div class="pic">
@@ -201,7 +203,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
   </div>
   <div class="txt">
     <h1 class="word">Liga<br>GPA</h1>
-    <h2>Al límite en cada curva.<br>Temporada 1 en LibreCorsa.</h2>
+    <h2>Al límite en cada curva.<br>Temporada 2 en LibreCorsa.</h2>
     <div class="now" id="hero-now"></div>
     <a class="btn" href="#clasificacion">Ver clasificación</a>
   </div>
@@ -211,7 +213,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
   <div class="wrap">
     <div class="eb">
       <figure><img src="img/a-bordo.webp" alt="Vista desde atrás del monoplaza en plena carrera"><figcaption>En pista</figcaption></figure>
-      <div class="etx"><p class="lead" id="ed-t">La Liga GPA es el campeonato de carreras entre amigos del Grupo Premium Automotriz.</p><p class="sub">Cinco pilotos y diez Grandes Premios con reglamento al estilo F1, en el simulador LibreCorsa.</p><p class="big">Al límite —<span>curva tras curva.</span></p></div>
+      <div class="etx"><p class="lead" id="ed-t">La Liga GPA es el campeonato de carreras entre amigos del Grupo Premium Automotriz.</p><p class="sub">Ocho pilotos, cuatro equipos y reglamento al estilo F1, en el simulador LibreCorsa.</p><p class="big">Al límite —<span>curva tras curva.</span></p></div>
       <a class="nxc" id="nxc" href="#calendario"></a>
       <figure class="lid" id="ed-lider-f"><img id="ed-lider" src="fotos/JL.webp" alt="" style="object-position:center top"><figcaption id="ed-lider-c">Los pilotos</figcaption></figure>
     </div>
@@ -232,13 +234,17 @@ html[data-mode=dark] .modebtn .moon{display:none}
         <button id="m-demo" type="button" aria-pressed="false">Ejemplo</button>
       </div>
     </div>
-    <p class="demo" id="demo-note" hidden>Estás viendo <strong>datos de ejemplo</strong> (6 carreras inventadas) para ver cómo se llena la página. La temporada real aún no arranca.</p>
+    <p class="demo" id="demo-note" hidden>Estás viendo <strong>datos de ejemplo</strong> (6 carreras inventadas) para ver cómo se llena la página. La Temporada 2 aún no arranca.</p>
     <div class="board" id="board">
       <div class="bhead"><div style="display:flex;align-items:center;gap:14px"><div class="bflag" aria-hidden="true"></div><b>Clasificación</b></div><span id="bsub"></span></div>
       <div class="podium" id="podium"></div>
       <div class="rest" id="rest"></div>
     </div>
     <p class="hint">Toca un piloto para ver su ficha con todas sus estadísticas.</p>
+    <div class="cons" id="constructores">
+      <div class="chd"><h3>Campeonato de constructores</h3><span>Suma de los puntos de sus dos pilotos</span></div>
+      <ol class="cl" id="cons"></ol>
+    </div>
     <div class="chart">
       <h3>Puntos acumulados, carrera a carrera</h3>
       <div class="fig" id="evo"><svg id="evo-svg" role="img" aria-label="Gráfica de puntos acumulados por piloto"></svg><div class="tip" id="evo-tip"></div></div>
@@ -272,6 +278,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
 .ncard.nhide{display:none}
 .nmorebtn{display:block;margin:16px auto 0;min-height:44px;padding:0 22px;border:1px solid var(--ink);background:none;font-weight:600}
 .nmorebtn:hover{background:var(--ink);color:var(--bg)}
+.nmorebtn[hidden]{display:none}
 .nfeat,.ncard{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
 @media(hover:hover){.nfeat:hover,.ncard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.14);filter:brightness(1.03)}}
 @media(max-width:860px){.ngrid{grid-template-columns:minmax(0,1fr)}.nrow{grid-template-columns:minmax(0,1fr)}}
@@ -524,10 +531,58 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .cal li.next .tr{color:var(--red);opacity:1}
 .cal li:not(.done):not(.next) .tr{opacity:.4}
 </style>
+<style>
+.cons{margin-top:34px}
+.chd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.chd h3{font:900 clamp(22px,2.4vw,28px)/1.1 "Titillium Web",sans-serif}
+.chd span{font-size:13px;color:var(--mute)}
+.cl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.cl li{display:grid;grid-template-columns:2.4em minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px 18px;align-items:center;padding:12px 14px;background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--tc);border-radius:8px}
+.cl .cp{font:900 26px/1 "Titillium Web",sans-serif}
+.cl li:first-child .cp{color:var(--red)}
+.cl .cn b{display:block;font:700 19px/1.15 "Titillium Web",sans-serif}
+.cl .cn span{font-size:13px;color:var(--mute)}
+.cl .cd{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cl .cbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--panel)}
+.cl .cbar i{display:block;height:100%}
+.cl .cdr{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.cl .cdr button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer}
+.cl .cdr button:hover b{text-decoration:underline}
+.cl .cdr .av{width:28px;height:28px;border-radius:50%;background:var(--pc) center top/125% auto no-repeat;flex:none}
+.cl .cdr em{font-style:normal;color:var(--mute)}
+.cl .ct{text-align:right;font:900 26px/1 "Titillium Web",sans-serif;font-variant-numeric:tabular-nums}
+.cl .ct small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:3px}
+@media(max-width:640px){.cl li{grid-template-columns:2em minmax(0,1fr) auto}.cl .cd{grid-column:2/-1}.cl .ct{grid-row:1;grid-column:3}}
+.hof{background:var(--ed,#f1f0ee)}
+.hofg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.hofc{position:relative;overflow:hidden;border-radius:12px;background:var(--pc);color:#fff;min-height:250px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.hofc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.28) 1.3px,transparent 1.8px) 0 0/9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 75%);mask:linear-gradient(180deg,#000,transparent 75%)}
+.hofc::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.hofc img{position:absolute;right:-4%;bottom:0;height:96%;width:auto;max-width:none}
+.hofc>*:not(img){position:relative;z-index:1}
+.hofc .k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.hofc b{display:block;font:900 italic clamp(34px,3.6vw,46px)/.95 "Barlow Condensed","Titillium Web",sans-serif;text-transform:uppercase;margin:4px 0}
+.hofc span.d{font-size:14px;font-weight:600;max-width:62%}
+.hofc b{max-width:100%}
+.hofc.tbd{background:var(--panel);color:var(--ink);border:2px dashed var(--rule)}
+.hofc.tbd::before,.hofc.tbd::after{display:none}
+.hofc.tbd span.d{color:var(--mute)}
+.hofc .ini{position:absolute;right:16px;top:10px;font:900 64px/1 "Titillium Web",sans-serif;opacity:.25;z-index:1}
+.hofh{font:900 22px "Titillium Web",sans-serif;margin:34px 0 12px}
+.hoft{width:100%;border-collapse:collapse;font-size:15px}
+.hoft th,.hoft td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.hoft thead th{font:700 13px Inter,sans-serif;color:var(--mute);border-bottom:2px solid var(--ink)}
+.hoft td b{font:700 17px "Titillium Web",sans-serif}
+.hoft .chip{margin-right:8px}
+.hofl{display:inline-block;margin-top:22px;font-weight:700;color:var(--red)}
+@media(max-width:820px){.hofg{grid-template-columns:minmax(0,1fr)}.hofc{min-height:210px}.hofc.tbd{min-height:130px}}
+.ftrk:empty{display:none}
+.cal .tba .tn{color:var(--mute)}
+</style>
 <section class="band" id="calendario" style="background:var(--ed,#f1f0ee)">
   <div class="wrap">
     <h2>Calendario y ganadores</h2>
-    <p class="lede">Diez fechas: tres urbanas y siete permanentes, trazado completo. <span style="color:var(--vr);font-weight:700">Morado</span> = vuelta rápida.</p>
+    <p class="lede" id="cal-lede"></p>
     <ol class="cal" id="cal"></ol>
   </div>
 </section>
@@ -586,7 +641,7 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
 .dlay .duel{margin-top:0}
 .dlay .vs{margin-top:0}
 .dlay .vsout,.dlay .vsrows{max-width:none}
-@media(max-width:1120px){.dlay{grid-template-columns:minmax(0,1fr)}}
+.dlay{grid-template-columns:minmax(0,1fr)}.dlay>.scroll{height:auto}.dlay .duel{height:auto;width:100%}.dcmp{width:100%;max-width:860px;margin-inline:auto}
 </style>
 <section class="band" id="duelos">
   <div class="wrap">
@@ -604,14 +659,14 @@ html[data-mode=dark] .cal li:hover{box-shadow:0 10px 26px rgba(0,0,0,.5);filter:
   </div>
 </section>
 <style>
-.rules{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#2a2a2f;margin-top:24px;border:1px solid #2a2a2f}
+.rules{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:1px;background:#2a2a2f;margin-top:24px;border:1px solid #2a2a2f}
 .rules div{background:#141417;padding:16px 14px}
-.rules b{display:block;font:900 clamp(34px,4.5vw,56px)/1 "Titillium Web";color:#fff}
+.rules b{display:block;font:900 clamp(28px,3.4vw,46px)/1 "Titillium Web";color:#fff}
 .rules span{font-size:13px;color:#9b9ba3}
 .rules .vr b{color:#b57bff}
 .rnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px;font-size:15px;color:#d6d6db}
 .rnotes strong{display:block;font:700 17px "Titillium Web";color:#fff;margin-bottom:4px}
-@media(max-width:720px){.rules{grid-template-columns:repeat(3,minmax(0,1fr))}.rnotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.rules{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:720px){.rules{grid-template-columns:repeat(4,minmax(0,1fr))}.rnotes{grid-template-columns:minmax(0,1fr)}}
 footer{background:#0b0b0c;color:#9b9ba3;border-top:1px solid #222;padding:28px max(5vw,16px) 40px;font-size:13px}
 .ftrk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #222}
 .ftrk a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#6f6f78;text-decoration:none;font-size:11px;text-align:center;transition:color .2s}
@@ -621,15 +676,27 @@ footer{background:#0b0b0c;color:#9b9ba3;border-top:1px solid #222;padding:28px m
 @media(max-width:700px){.ftrk{grid-template-columns:repeat(5,minmax(0,1fr))}}
 footer img{height:26px;width:auto;display:block;margin-bottom:12px}
 </style>
+<section class="band hof" id="salon">
+  <div class="wrap">
+    <h2>Salón de la fama</h2>
+    <p class="lede">Los campeones de cada temporada y los récords de la Liga GPA.</p>
+    <div class="hofg" id="hofg"></div>
+    <h3 class="hofh">Campeones por temporada</h3>
+    <div class="scroll"><table class="hoft" id="hoft"></table></div>
+    <h3 class="hofh">Récords de la liga</h3>
+    <div class="scroll"><table class="hoft" id="hofr"></table></div>
+    <a class="hofl" href="t1/">Ver la Temporada 1 completa →</a>
+  </div>
+</section>
 <section class="band dark" id="reglamento">
   <div class="wrap">
     <h2>Reglamento</h2>
     <p class="lede">Así se reparten los puntos en cada Gran Premio. Cada curva cuenta.</p>
-    <div class="rules"><div><b>10</b><span>1.er lugar</span></div><div><b>7</b><span>2.º lugar</span></div><div><b>5</b><span>3.er lugar</span></div><div><b>3</b><span>4.º lugar</span></div><div><b>1</b><span>5.º lugar</span></div><div class="vr"><b>+1</b><span>Vuelta rápida</span></div></div>
+    <div class="rules" id="rules"></div>
     <div class="rnotes">
-      <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera.</div>
-      <div><strong>Abandono (DNF)</strong>No suma puntos, aunque hayas ido adelante.</div>
-      <div><strong>Desempate</strong>Gana quien tenga más victorias; si siguen igual, más segundos lugares.</div>
+      <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera dentro del top 10.</div>
+      <div><strong>Constructores</strong>Cada equipo suma los puntos de sus dos pilotos. Hay campeón de pilotos y campeón de constructores.</div>
+      <div><strong>Desempate</strong>Gana quien tenga más victorias; si siguen igual, más segundos lugares. Un DNF no suma puntos.</div>
     </div>
   </div>
 </section>
@@ -692,48 +759,37 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
 </style>
 <div id="fbar" role="status" hidden></div>
 <dialog id="ficha" aria-labelledby="f-title"><div class="fbox" id="fbox"></div></dialog>
-<footer><div class="wrap"><div class="ftrk" id="ftrk"></div><img src="img/gpa-blanco.png" alt="GPA" width="91" height="26"><strong style="color:#fff">Al límite en cada curva.</strong><br>Liga GPA · Grupo Premium Automotriz · Temporada 1 en LibreCorsa.</div></footer>
+<footer><div class="wrap"><div class="ftrk" id="ftrk"></div><img src="img/gpa-blanco.png" alt="GPA" width="91" height="26"><strong style="color:#fff">Al límite en cada curva.</strong><br>Liga GPA · Grupo Premium Automotriz · Temporada 2 en LibreCorsa. · <a href="t1/" style="color:#fff">Archivo de la Temporada 1</a></div></footer>
 
 <script>
 {
 /* ======== DATOS DE LA TEMPORADA (se actualizan desde la hoja) ======== */
-const PILOTOS=["JL","SA","ES","CS","GM"];
-const PUNTOS=[10,7,5,3,1], BONO=1;
-const PISTAS=[
- {n:"Red Bull Ring",p:"Austria",km:4.31,u:false},
- {n:"Mónaco",p:"Mónaco",km:3.31,u:true},
- {n:"Okayama",p:"Japón",km:3.71,u:false},
- {n:"Istanbul Park",p:"Turquía",km:5.32,u:false},
- {n:"Norisring",p:"Alemania",km:2.16,u:true},
- {n:"Watkins Glen",p:"Estados Unidos",km:5.46,u:false},
- {n:"Valencia",p:"España",km:5.41,u:true},
- {n:"Road America",p:"Estados Unidos",km:6.44,u:false},
- {n:"Rise Motordrome",p:"Ruanda",km:5.90,u:false},
- {n:"Sebring",p:"Estados Unidos",km:5.85,u:false}];
+const PILOTOS=["JL","MG","SA","AG","ES","JN","GM","CS"];
+/* Código de cada piloto en LibreCorsa (para seguir las carreras) */
+const LC={MG:"NYA",JN:"HUY",AG:"RUB"};
+const PUNTOS=[25,18,15,12,10,8,6,4,2,1], BONO=1, BONO_TOP=10;
+/* Equipos: n = nombre (provisional), c = color, p = pilotos */
+const EQUIPOS=[
+ {id:"TQ",n:"Equipo Turquesa",c:"#00a19b",p:["JL","MG"]},
+ {id:"PP",n:"Equipo Papaya",c:"#f07800",p:["SA","AG"]},
+ {id:"RJ",n:"Equipo Rojo",c:"#e10600",p:["ES","JN"]},
+ {id:"AZ",n:"Equipo Azul",c:"#1e41a8",p:["GM","CS"]}];
+/* Calendario: se llena cuando se anuncie. tba = por anunciar */
+const PISTAS=Array.from({length:10},()=>({n:"Por anunciar",p:"",km:0,u:null,tba:true}));
 /* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
-const SANC=[{p:"ES",pts:-2,tras:9,t:"Colisiones en los intentos de Sebring"}];
+const SANC=[];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
- {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"ES"},
- {pos:{JL:3,SA:1,ES:4,CS:2,GM:5},vr:"CS"},
- {pos:{JL:3,SA:2,ES:1,CS:4,GM:"DNF"},vr:"ES"},
- {pos:{JL:5,SA:2,ES:1,CS:4,GM:3},vr:"ES"},
- {pos:{JL:1,SA:4,ES:"DNF",CS:2,GM:3},vr:"CS"},
- {pos:{JL:2,SA:1,ES:"DNF",CS:3,GM:"DNF"},vr:"JL"},
- {pos:{JL:5,SA:2,ES:1,CS:3,GM:4},vr:"GM"},
- {pos:{JL:1,SA:"DNF",ES:2,CS:"DNF",GM:3},vr:"ES"},
- {pos:{JL:2,SA:4,ES:1,CS:3,GM:5},vr:"ES"},
- {pos:{JL:5,SA:1,ES:4,CS:2,GM:3},vr:"GM"}
 ];
 /* ===================================================================== */
 const DEMO=[
- {pos:{JL:2,SA:1,ES:3,CS:5,GM:4},vr:"SA"},
- {pos:{JL:1,SA:3,ES:2,CS:"DNF",GM:4},vr:"ES"},
- {pos:{JL:4,SA:2,ES:1,CS:3,GM:5},vr:"JL"},
- {pos:{JL:1,SA:"DNF",ES:2,CS:4,GM:3},vr:"JL"},
- {pos:{JL:3,SA:1,ES:4,CS:2,GM:5},vr:"SA"},
- {pos:{JL:2,SA:1,ES:3,CS:5,GM:4},vr:"ES"}];
-const NOM={JL:["José","Laborin"],SA:["Saul","Arguello"],ES:["Emir","Silva"],CS:["Carlos","Salcido"],GM:["Guillermo","Mazato"]};
+ {pos:{JL:2,MG:1,SA:3,AG:5,ES:6,JN:4,GM:7,CS:"DNF"},vr:"AG"},
+ {pos:{JL:4,MG:5,SA:2,AG:1,ES:6,JN:7,GM:3,CS:"DNF"},vr:"MG"},
+ {pos:{JL:8,MG:4,SA:3,AG:6,ES:7,JN:5,GM:1,CS:2},vr:"GM"},
+ {pos:{JL:"DNF",MG:6,SA:2,AG:1,ES:3,JN:5,GM:4,CS:7},vr:"SA"},
+ {pos:{JL:4,MG:1,SA:6,AG:"DNF",ES:2,JN:7,GM:3,CS:5},vr:"GM"},
+ {pos:{JL:6,MG:2,SA:5,AG:1,ES:7,JN:3,GM:"DNF",CS:4},vr:"SA"}];
+const NOM={JL:["José","Laborin"],MG:["Moisés","Gracia"],SA:["Saul","Arguello"],AG:["Alan","Gutiérrez"],ES:["Emir","Silva"],JN:["Javier","Nájera"],CS:["Carlos","Salcido"],GM:["Guillermo","Mazato"]};
 const NM=p=>esc(NOM[p]?NOM[p][1]:p), FN=p=>esc(NOM[p]?NOM[p].join(" "):p);
 const stripes=(cols)=>cols.map((c,i)=>`<rect y="${i*100/cols.length}" width="600" height="${100/cols.length+.5}" fill="${c}"/>`).join("");
 const fsvg=b=>`<svg class="fl" viewBox="0 0 600 100" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${b}</svg>`;
@@ -763,12 +819,17 @@ const FLAG={
  "España":fsvg(stripes(["#aa151b","#f1bf00","#f1bf00","#aa151b"])),
  "Ruanda":fsvg('<rect width="600" height="100" fill="#00a1de"/><rect y="50" width="600" height="25" fill="#fad201"/><rect y="75" width="600" height="25" fill="#20603d"/><circle cx="270" cy="24" r="13" fill="#e5be01"/>')
 };
-const COL={JL:"var(--c4)",SA:"var(--c3)",ES:"var(--c1)",CS:"var(--c6)",GM:"var(--c2)"};
+/* Color por piloto: el del equipo; el segundo piloto lleva un tono más claro */
+const TINT={JL:"#00a19b",MG:"#3cc4b8",SA:"#f07800",AG:"#ffa23a",ES:"#e10600",JN:"#ff5a4c",GM:"#1e41a8",CS:"#5b84ff"};
+const COL=TINT;
+const EQ=p=>EQUIPOS.find(e=>e.p.includes(p));
+/* Orden de salida cuando hay empate total (pretemporada): campeón primero, luego la Temporada 1 */
+const PRE=["SA","JL","ES","CS","GM","AG","MG","JN"],pre=p=>{const i=PRE.indexOf(p);return i<0?99:i};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let mode=REAL.length?"real":"demo", focus=null, R=[];
+let mode="real", focus=null, R=[];
 const num=v=>{const n=Number(v);return Number.isInteger(n)&&n>=1&&n<=PUNTOS.length?n:null};
-const pts=(r,p)=>{const n=num(r.pos[p]);return n?PUNTOS[n-1]+(r.vr===p?BONO:0):0};
+const pts=(r,p)=>{const n=num(r.pos[p]);return n?PUNTOS[n-1]+(r.vr===p&&n<=BONO_TOP?BONO:0):0};
 const ahead=(r,a,b)=>{const x=num(r.pos[a]),y=num(r.pos[b]);if(x&&y)return x<y;if(x&&!y)return true;return false};
 
 function compute(){
@@ -778,7 +839,7 @@ function compute(){
     const fin=res.map(num).filter(Boolean);
     const cum=[0];R.forEach((r,i)=>{let v=cum[cum.length-1]+pts(r,p);if(mode==="real")SANC.filter(x=>x.p===p&&x.tras===i+1).forEach(x=>v+=x.pts);cum.push(v)});
     const wins=fin.filter(n=>n===1).length, sec=fin.filter(n=>n===2).length;
-    const vr=R.filter(r=>r.vr===p&&num(r.pos[p])).length;
+    const vr=R.filter(r=>r.vr===p&&num(r.pos[p])&&num(r.pos[p])<=BONO_TOP).length;
     const avg=t=>{const rs=R.map((r,i)=>[r,i]).filter(([r,i])=>PISTAS[i].u===t);return rs.length?rs.reduce((a,[r])=>a+pts(r,p),0)/rs.length:null};
     return {p,res,cum,total:cum[cum.length-1],wins,sec,pod:fin.filter(n=>n<=3).length,vr,dnf:res.length-fin.length,
       avgPos:fin.length?fin.reduce((a,b)=>a+b,0)/fin.length:null,best:fin.length?Math.min(...fin):null,
@@ -786,28 +847,29 @@ function compute(){
       winPts:wins*PUNTOS[0],vrPts:vr*BONO};
   });
   S.forEach(s=>s.restPts=s.total-s.winPts-s.vrPts);
-  const order=[...S].sort((a,b)=>b.total-a.total||b.wins-a.wins||b.sec-a.sec);
+  const order=[...S].sort((a,b)=>b.total-a.total||b.wins-a.wins||b.sec-a.sec||pre(a.p)-pre(b.p));
   return {S,order};
 }
 
 function render(){
   const {S,order}=compute();
   $("#m-real").setAttribute("aria-pressed",mode==="real");$("#m-demo").setAttribute("aria-pressed",mode==="demo");
-  $("#m-real").disabled=!REAL.length;$("#m-real").title=REAL.length?"":"Aún no hay carreras corridas";
+
   $("#demo-note").hidden=mode!=="demo";
   const done=R.length, L=order[0], second=order[1];
-  if(!done){$("#headline").innerHTML="Arranca la temporada: <b>todos en cero</b>";}
+  if(!done){$("#headline").innerHTML="Temporada 2: <b>todos en cero</b>";}
   else if(done===PISTAS.length){const d=L.total-second.total;$("#headline").innerHTML=NM(L.p)+", <b>campeón</b>"+(d?" por "+d+" "+(d===1?"punto":"puntos"):"");}
   else{const d=L.total-second.total;$("#headline").innerHTML=d?NM(L.p)+" lidera por <b>"+d+" "+(d===1?"punto":"puntos")+"</b>":NM(L.p)+" y "+NM(second.p)+", <b>empatados a "+L.total+"</b>";}
   const nx=PISTAS[done];
-  $("#meta").textContent=(done?"Después de "+done+" de "+PISTAS.length+" carreras":"0 de "+PISTAS.length+" carreras")+(nx?" · Próxima: "+nx.n+(nx.u?" (urbano)":""):" · Temporada terminada");
+  $("#meta").textContent=(done?"Después de "+done+" de "+PISTAS.length+" carreras":"0 de "+PISTAS.length+" carreras")+(nx?(nx.tba?" · Calendario por anunciar":" · Próxima: "+nx.n+(nx.u?" (urbano)":"")):" · Temporada terminada");
   const dim=p=>focus&&focus!==p?" dim":"";
-  window.__HEX=null;const HEX={JL:"#00a19b",SA:"#f07800",ES:"#e10600",CS:"#5b6577",GM:"#1e41a8"};
+  const HEX=TINT;
   window.__HEX=HEX;
-  $("#ftrk").innerHTML=PISTAS.map((t,i)=>`<a href="#calendario" class="${i===done?"on":""}" title="${esc(t.n)}">${trkSvg(t.n,"",1.6)}<span>${i+1} · ${esc(t.n)}</span></a>`).join("");
-  {const c=$("#nxc");if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
+  $("#ftrk").innerHTML=PISTAS.every(t=>t.tba)?"":PISTAS.map((t,i)=>`<a href="#calendario" class="${i===done?"on":""}" title="${esc(t.n)}">${trkSvg(t.n,"",1.6)}<span>${i+1} · ${esc(t.n)}</span></a>`).join("");
+  {const c=$("#nxc");if(nx&&nx.tba){c.innerHTML=`<span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>Por anunciar</span><span class="d">La sede se anuncia pronto</span><span class="go">Ver calendario →</span>`;}
+   else if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
    else{c.innerHTML=`<span class="k">Temporada terminada</span><span class="t">${NM(L.p)}, campeón</span><span class="d">${L.total} puntos</span><span class="go">Ver calendario →</span>`;}}
-  $("#hero-now").textContent=nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
+  $("#hero-now").textContent=nx&&nx.tba?"Temporada 2 · Calendario por anunciar":nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
   if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
   else{$("#ed-lider-c").textContent="Los pilotos";}
   $("#bsub").textContent=done?"Después de "+done+" de "+PISTAS.length+" carreras":"Antes de la primera carrera";
@@ -826,13 +888,22 @@ function render(){
     if(r){const by=PILOTOS.filter(p=>num(r.pos[p])).sort((a,b)=>num(r.pos[a])-num(r.pos[b]));
       pod=by.slice(0,3).map((p,k)=>`<span><em>${k+1}.º</em><span class="chip" style="background:${COL[p]}"></span>${NM(p)}</span>`).join("")+(r.vr?`<span class="vr${num(r.pos[r.vr])?"":" nop"}" title="${num(r.pos[r.vr])?"Vuelta rápida":"Vuelta rápida sin punto: no terminó la carrera"}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/></svg><em>VR</em>${NM(r.vr)}</span>`:"");}
     else pod=i===done?`<span class="nx">Próxima carrera</span>`:`<span class="wait">Por correr</span>`;
+    if(t.tba)return `<li class="tba${i===done?" next":""}"><span class="rn">${i+1}</span><span class="tr"></span><div><div class="tn">Por anunciar</div><div class="td">Sede por confirmar</div></div><div class="pod">${r?pod:`<span class="wait">Por correr</span>`}</div></li>`;
     return `<li class="${r?"done":i===done?"next":""}">${FLAG[t.p]||""}<span class="rn">${i+1}</span><span class="tr">${trkSvg(t.n,"",1.8)}</span><div><div class="tn">${esc(t.n)}${t.u?'<span class="tag u">Urbano</span>':'<span class="tag">Permanente</span>'}</div><div class="td">${esc(t.p)} · ${t.km.toFixed(2)} km</div></div><div class="pod">${pod}</div></li>`}).join("");
+  {const u=PISTAS.filter(t=>t.u===true).length,pe=PISTAS.filter(t=>t.u===false).length,tb=PISTAS.filter(t=>t.tba).length;
+   $("#cal-lede").innerHTML=(tb===PISTAS.length?PISTAS.length+" fechas. Las sedes se anuncian pronto.":PISTAS.length+" fechas: "+u+" urbanas y "+pe+" permanentes"+(tb?", "+tb+" por anunciar":"")+".")+' <span style="color:var(--vr);font-weight:700">Morado</span> = vuelta rápida.';}
+  $("#rules").innerHTML=PUNTOS.map((v,i)=>`<div><b>${v}</b><span>${i+1}.º lugar</span></div>`).join("")+`<div class="vr"><b>+${BONO}</b><span>Vuelta rápida</span></div>`;
+  /* constructores */
+  const TS=EQUIPOS.map(e=>{const ps=e.p.map(p=>S.find(s=>s.p===p));return {e,ps,total:ps.reduce((a,s)=>a+s.total,0),wins:ps.reduce((a,s)=>a+s.wins,0),sec:ps.reduce((a,s)=>a+s.sec,0),pod:ps.reduce((a,s)=>a+s.pod,0)}}).sort((a,b)=>b.total-a.total||b.wins-a.wins||b.sec-a.sec||Math.min(...a.e.p.map(pre))-Math.min(...b.e.p.map(pre)));
+  const tmax=Math.max(1,TS[0].total);
+  $("#cons").innerHTML=TS.map((t,i)=>`<li style="--tc:${t.e.c}"><span class="cp">${i+1}</span><span class="cn"><b>${esc(t.e.n)}</b><span>${t.wins} ${t.wins===1?"victoria":"victorias"} · ${t.pod} ${t.pod===1?"podio":"podios"}</span></span><span class="cd"><span class="cbar">${t.ps.map(s=>`<i style="width:${s.total/tmax*100}%;background:${HEX[s.p]}"></i>`).join("")}</span><span class="cdr">${t.ps.map(s=>`<button type="button" data-p="${esc(s.p)}"><span class="av" style="--pc:${HEX[s.p]};background-image:url(fotos/${esc(s.p)}.webp)"></span><b>${NM(s.p)}</b><em>${s.total} pts</em></button>`).join("")}</span></span><span class="ct">${t.total}<small>pts</small></span></li>`).join("");
+  window.__TS=TS;
   const D={};PILOTOS.forEach(a=>{D[a]={};PILOTOS.forEach(b=>D[a][b]=R.filter(r=>ahead(r,a,b)).length)});
   $("#duel").innerHTML=`<thead><tr><th></th>${order.map(s=>`<th data-c="${s.p}" class="${focus&&focus!==s.p?"dimc":""}">${NM(s.p)}</th>`).join("")}</tr></thead><tbody>`+order.map(a=>`<tr class="${dim(a.p)}"><th data-r="${a.p}"><span class="chip" style="background:${COL[a.p]}"></span>${NM(a.p)}</th>${order.map(b=>a.p===b.p?`<td class="self" data-r="${a.p}" data-c="${b.p}"></td>`:`<td data-r="${a.p}" data-c="${b.p}" class="${D[a.p][b.p]>D[b.p][a.p]?"win":""}" title="${NM(a.p)} terminó delante de ${NM(b.p)} ${D[a.p][b.p]} ${D[a.p][b.p]===1?"vez":"veces"}"><b>${D[a.p][b.p]}</b> – ${D[b.p][a.p]}</td>`).join("")}</tr>`).join("")+"</tbody>";
   const fb=$("#fbar");
   if(focus){fb.hidden=false;fb.innerHTML=`<span class="av" style="--pc:${HEX[focus]};background-image:url(fotos/${esc(focus)}.webp)"></span><span><i class="fl">Resaltando a </i><b>${NM(focus)}</b></span><button type="button" id="fbar-x" aria-label="Quitar resaltado">✕ Quitar<i class="fl"> resaltado</i></button>`;}
   else{fb.hidden=true;fb.innerHTML="";}
-  window.__D=D;window.__S=S;window.__O=order;vs();drawEvo();renderNews();renderPronos();requestAnimationFrame(prFit);
+  window.__D=D;window.__S=S;window.__O=order;vs();drawEvo();renderNews();renderPronos();renderHof();requestAnimationFrame(prFit);
 }
 
 function vs(){
@@ -860,7 +931,7 @@ function drawEvo(){
   const step=maxY<=40?10:20;
   for(let v=0;v<=maxY;v+=step)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
   for(let i=1;i<=n;i++)if(!narrow||i%2===1||i===n)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="${i===R.length+1?"var(--red)":""}">C${i}</text>`;
-  if(R.length<n)g+=`<rect x="${x(R.length)}" y="${m.t}" width="${x(n)-x(R.length)}" height="${ih}" fill="var(--panel)"/><text x="${(x(R.length)+x(n))/2}" y="${m.t+ih/2}" text-anchor="middle">${R.length?"Por correr":"La temporada arranca en Red Bull Ring"}</text>`;
+  if(R.length<n)g+=`<rect x="${x(R.length)}" y="${m.t}" width="${x(n)-x(R.length)}" height="${ih}" fill="var(--panel)"/><text x="${(x(R.length)+x(n))/2}" y="${m.t+ih/2}" text-anchor="middle">${R.length?"Por correr":PISTAS[0].tba?"La Temporada 2 arranca pronto":"La temporada arranca en "+esc(PISTAS[0].n)}</text>`;
   const order=[...S].sort((a,b)=>a.total-b.total);
   const labs=[];[...S].sort((a,b)=>b.total-a.total).forEach(s=>{let ly=y(s.total);labs.forEach(o=>{if(Math.abs(o-ly)<16)ly=o+16});labs.push(ly);s._ly=ly});
   order.forEach(s=>{
@@ -898,84 +969,27 @@ function ficha(p){
   const strip=PISTAS.map((t,i)=>{const r=R[i];if(!r)return `<div class="${i===done?"":"nx"}" title="${esc(t.n)}"><em>C${i+1}</em><b>·</b><i>${i===done?"Próx.":""}</i></div>`;
     const n=num(r.pos[p]),pt=pts(r,p),vr=r.vr===p&&n;
     return `<div class="${n===1?"w":n&&n<=3?"p3":!n?"dnf":""}" title="${esc(t.n)}"><em>C${i+1}</em><b>${n?n+"º":"DNF"}</b><i>${pt?"+"+pt:""}${vr?' <span style="color:var(--vr);font-weight:700">★</span>':""}</i></div>`}).join("");
-  $("#fbox").innerHTML=`<div class="fhero" style="--pc:${HX}"><span class="fp">${rank}<small>º</small></span><img src="fotos/${esc(p)}.webp" alt="${FN(p)}"><div class="fn2"><b style="--len:${len}">${NM(p)}</b><span>${FN(p)} · ${esc(p)}</span></div></div>
+  $("#fbox").innerHTML=`<div class="fhero" style="--pc:${HX}"><span class="fp">${rank}<small>º</small></span><img src="fotos/${esc(p)}.webp" alt="${FN(p)}"><div class="fn2"><b style="--len:${len}">${NM(p)}</b><span>${FN(p)} · ${esc(EQ(p)?EQ(p).n:p)}</span></div></div>
   <div class="fbody" style="--pc:${HX}"><div class="fnav"><div><button type="button" data-go="-1" aria-label="Piloto anterior">‹</button><button type="button" data-go="1" aria-label="Piloto siguiente">›</button></div><button type="button" data-close aria-label="Cerrar">✕</button></div>
   <p class="fsum" id="f-title"><b>${s.total} puntos</b> · ${gap}</p>
   <div class="fk"><div><strong>${s.wins}</strong><span>Victorias</span></div><div><strong>${s.pod}</strong><span>Podios</span></div><div><strong>${s.vr}</strong><span>Vueltas rápidas</span></div><div><strong>${s.dnf}</strong><span>DNF</span></div>
   <div><strong>${f1(s.avgPos)}</strong><span>Posición promedio</span></div><div><strong>${s.best?s.best+"º":"—"}</strong><span>Mejor resultado</span></div><div><strong>${f1(s.urb)}</strong><span>Pts por carrera urbana</span></div><div><strong>${f1(s.per)}</strong><span>Pts por carrera permanente</span></div></div>
   <h3 class="fh">Carrera por carrera</h3><div class="fr">${strip}</div>
-  <h3 class="fh">Su monoplaza</h3><div class="fcar"><img src="img/autos/${esc(p)}.webp" alt="Monoplaza de ${FN(p)}"></div>
+  <h3 class="fh">Su monoplaza${EQ(p)?" · "+esc(EQ(p).n)+", con "+NM(EQ(p).p.find(q=>q!==p)):""}</h3><div class="fcar"><img src="img/autos/${esc(p)}.webp" alt="Monoplaza de ${FN(p)}"></div>
   <h3 class="fh">Duelos</h3><div class="fduel"><div><span class="hint" style="margin:0">Le gana más seguido a</span><strong>${best?NM(best[0])+" · "+best[1]+"–"+best[2]:"—"}</strong></div><div><span class="hint" style="margin:0">Su rival más duro</span><strong>${worst?NM(worst[0])+" · "+worst[2]+"–"+worst[1]:"—"}</strong></div></div>
   <button type="button" class="fhl" data-focus>${focus===p?"Quitar resaltado":"Resaltar en la página"}</button></div>`;
   if(!dlg.open)dlg.showModal();
 }
 /* ======== NOTICIAS INVENTADAS (en broma) ======== */
 const HUMOR=[
- {tag:"Exclusiva",p:"CS",t:"Salcido llega con traje de NASCAR y una duda: ¿por qué hay curvas a la derecha?",b:["Fuentes cercanas al garaje aseguran que Carlos Salcido pasó la primera práctica buscando el óvalo.","«En mi otra categoría solo se gira a la izquierda», habría dicho por radio. Su ingeniero le mandó el mapa del circuito; él pidió uno de Daytona."]},
- {tag:"Polémica",p:"GM",t:"Mazato jura que el «MAX» de su traje significa «máximo esfuerzo»",b:["Guillermo Mazato se presentó al shakedown con un traje que dice MAX en el pecho.","Ante las preguntas de la prensa, explicó que es una filosofía de vida y no un préstamo. Nadie le creyó, pero nadie se atrevió a decírselo."]},
- {tag:"Estrategia",p:"ES",t:"Silva presenta plan A, B, C y D para Mónaco",b:["Emir Silva llegó a la junta de pilotos con una estrategia de cuatro escenarios para Mónaco.","Cuando le preguntaron para qué tantos planes en una carrera corta, respondió: «Para confundir a los rivales». Hasta ahora solo ha confundido a su propio equipo."]},
- {tag:"Rumor",p:"SA",t:"Arguello asegura que el papaya es más aerodinámico",b:["Saul Arguello sostiene que su color naranja reduce el arrastre y, sobre todo, «se ve mejor en los espejos de los demás».","Los ingenieros no lo confirman, pero tampoco lo descartan: dicen que prefieren no discutir con alguien tan seguro de sí mismo."]},
- {tag:"Reglamento",p:"JL",t:"Laborin propone 5 segundos de castigo para quien diga «fue lag»",b:["José Laborin, piloto y organizador, presentó una moción para sancionar la excusa más usada del campeonato.","La medida se votará en la próxima junta. Salcido ya votó en contra, por si acaso."]},
- {tag:"Técnica",p:"ES",t:"Comisión revisa cómo Silva maneja con el casco bajo el brazo",b:["En su foto oficial, Emir Silva aparece sonriente y con el casco bajo el brazo.","La comisión técnica investiga si así corre también. Silva no lo niega: «La visibilidad es increíble»."]},
- {tag:"Mercado",p:"GM",t:"La Liga GPA busca piloto de reserva",b:["Requisitos: internet estable, no culpar al volante y aceptar que Mazato le explique su filosofía del «MAX».","Interesados, pasar al garaje. Se valora experiencia en curvas a la derecha."]}
-];
-/* ======== NOTAS DE PISTA (pasó de verdad) ======== */
-const PISTA={
-1:[
- {tag:"Desde la pista · C1",cr:true,real:true,p:"GM",t:"Mazato lideró las dos primeras vueltas en Red Bull Ring",b:["Guillermo Mazato se adueñó de la punta en el arranque y la defendió durante dos vueltas completas.","Al final cruzó la meta en tercer lugar, pero ya sabe lo que se siente ir adelante. Dice que, por fin, el «MAX» de su traje tuvo sentido."]},
- {tag:"Desde la pista · C1",cr:true,real:true,p:"SA",t:"Arguello se pasa en la curva 1… y sobrevive",b:["Saul Arguello se fue largo en la primera curva y visitó la zona de escape antes de que la carrera terminara de acomodarse.","Logró reincorporarse sin daños mayores en el auto y rescató un cuarto lugar. Los ingenieros confirman: el papaya también es resistente."]},
- {tag:"Desde la pista · C1",cr:true,real:true,p:"ES",t:"Silva se encuentra con el muro, pero ya está listo para Mónaco",b:["Emir Silva se salió de pista y terminó contra el muro, en el mismo día en que había marcado la vuelta más rápida de la carrera.","El piloto se encuentra bien y, en sus propias palabras, listo para seguir rumbiando. Mónaco, con muros en cada curva, ya lo está esperando."]}
-],
-2:[
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"JL",t:"Muros 5, Liga GPA 0: Mónaco no perdonó a nadie",b:["En la carrera 2, los cinco pilotos de la Liga GPA tuvieron al menos un encuentro cercano con los muros del Principado. Ni uno solo se salvó.","Los guardarraíles ya pidieron un lugar en el podio: aseguran que fueron los que más contacto tuvieron con los autos en toda la tarde.","José Laborin, piloto y organizador, evalúa forrar el circuito con almohadas para la próxima visita. Lo único que lo detiene es el presupuesto… y que él también se dio su llegue."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"SA",t:"Arguello gana en Mónaco y jura que los muros «se le acercaron solos»",b:["Saul Arguello se llevó su primera victoria de la temporada en el circuito más estrecho del calendario, y no precisamente sin rozar nada.","«Yo iba en mi línea; el muro fue el que se movió», declaró al bajarse del auto. Los comisarios revisaron el video y no lograron demostrar lo contrario."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"CS",t:"Salcido, segundo y vuelta rápida: «En NASCAR los muros son para recargarse»",b:["Carlos Salcido firmó la vuelta más rápida de Mónaco, terminó segundo y quedó empatado en puntos con el líder.","Sobre sus visitas a los guardarraíles, explicó que en su otra categoría recargarse en el muro es técnica avanzada. En Mónaco, al parecer, también funciona."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"ES",t:"Silva ya lleva dos de dos… contra los muros",b:["Emir Silva mantiene su racha: también tuvo su cita con el muro en Mónaco. La diferencia es que esta vez sí cruzó la meta, en cuarto lugar, y sumó sus primeros 3 puntos.","Su equipo lo considera un avance: «Antes chocaba y abandonaba; ahora choca y termina». El muro de Okayama ya fue notificado."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"GM",t:"Mazato termina quinto y pide pagar el muro en cómodas mensualidades",b:["Guillermo Mazato cerró la carrera en quinto lugar, después de que el muro del Principado le cobrara la cuenta completa.","Ya negocia con la organización pagar los daños a meses sin intereses. Mientras tanto, el «MAX» de su traje sigue significando «máximo esfuerzo»… para enderezar la suspensión."]}
-],
-3:[
- {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"ES",t:"Por fin, Silva: victoria y vuelta rápida en Okayama",b:["Después de abandonar en Red Bull Ring y de un romance intenso con los muros de Mónaco, Emir Silva por fin terminó una carrera a su manera: ganando y con la vuelta más rápida. Once puntos de un solo golpe.","Pasó de 3 a 14 puntos y ya está a solo 6 del liderato. El muro de Okayama se quedó esperándolo con los brazos abiertos."]},
- {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"SA",t:"Caos en la salida: toda la parrilla corrió con el auto lastimado",b:["Un altercado en el arranque dejó a todos los autos con daños. Nadie se rindió: cuatro de cinco llegaron a la meta con alerones chuecos y suspensiones de dudosa procedencia.","Los ingenieros calificaron la tarde como una demostración de habilidad «heroica… y muy cara». En la tabla, Arguello y Laborin quedan empatados a 20 puntos, y Arguello manda por el desempate."]},
- {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"GM",t:"Mazato, señalado por el caos de la salida, se va con DNF",b:["Las repeticiones apuntan a Guillermo Mazato como el origen del altercado del arranque. El karma no tardó en cobrar: abandono y cero puntos.","Mazato asegura que solo «intentaba ganar la primera curva con máximo esfuerzo». Los comisarios le sugieren que, de ahora en adelante, el «MAX» de su traje signifique «mínimo contacto»."]}
-],
-4:[
- {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"GM",t:"Mazato deja el Call of Duty, se pone a practicar… y sube al podio",b:["Guillermo Mazato cambió las partidas de COD por horas de práctica en LibreCorsa, y se notó: tercer lugar en Istanbul Park, una carrera después de su DNF en Okayama.","Fuentes cercanas aseguran que el único disparo de la tarde fue su salida. Sus rivales, preocupados, ya le mandaron invitación para volver al COD cuanto antes."]},
- {tag:"Análisis · C4",cr:true,real:true,p:"ES",t:"Silva, imparable: segunda victoria seguida con vuelta rápida",b:["Emir Silva repitió la fórmula de Okayama: victoria y vuelta rápida en Istanbul Park. Son 22 puntos en dos carreras.","El piloto que abandonó en la primera fecha ya es segundo del campeonato, a solo 2 puntos del líder. Los muros, por cierto, lo extrañan."]},
- {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"JL",t:"Laborin, quinto, presenta una queja formal… ante sí mismo",b:["Saul Arguello sumó otro segundo lugar y estira su ventaja: 27 puntos, 2 más que Silva.","José Laborin terminó quinto y cayó al tercer puesto. Como organizador de la liga ya presentó una queja formal; el único problema es que tiene que resolverla él mismo."]}
-],
-5:[
- {tag:"Sanción · C5",cr:true,real:true,spice:true,p:"ES",t:"Torpedo de Silva en la curva 1: dos carreras sin reinicios",b:["Emir Silva llegó a Norisring con dos victorias seguidas y se fue con un DNF: su maniobra en la primera curva desató el caos y condicionó toda la carrera.","La dirección de carrera lo sancionó con dos carreras sin reinicios. Traducción: en Watkins Glen y Jeddah, si se equivoca, se aguanta. Los muros de Jeddah ya ensayan su mejor sonrisa."]},
- {tag:"Desde la pista · C5",cr:true,real:true,spice:true,p:"JL",t:"Laborin gana en Norisring, recupera la punta y retira su queja formal",b:["José Laborin sobrevivió al caos de la primera curva, ganó la carrera y vuelve al liderato con 31 puntos.","Fuentes de la organización confirman que retiró la queja formal que había presentado ante sí mismo. Se resolvió a su favor, para sorpresa de nadie."]},
- {tag:"Análisis · C5",cr:true,real:true,p:"CS",t:"Mitad de temporada: tres pilotos separados por dos puntos",b:["Carlos Salcido terminó segundo con vuelta rápida y se mete de lleno en la pelea: Laborin 31, Arguello 30 y Salcido 29.","Silva, con 25, se queda a 6 del líder justo cuando empieza su sanción. Con cinco carreras por delante, el campeonato no podría estar más apretado."]}
-],
-6:[
- {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"ES",t:"Silva lo hizo otra vez: ahora se llevó a Mazato de paseo",b:["En plena sanción sin reinicios, Emir Silva provocó un choque que dejó fuera a Guillermo Mazato. Resultado: doble DNF y cero puntos para los dos.","Silva asegura que solo quería «compartir la experiencia de la sanción con un amigo». Mazato, por su parte, ya pidió que al auto de Silva le instalen claxon y luces intermitentes."]},
- {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"GM",t:"Mazato conoce el otro lado del karma",b:["En Okayama, las repeticiones lo señalaron como el origen del caos de la salida. En Watkins Glen, el universo le cobró con intereses… vía Emir Silva.","Fuentes cercanas aseguran que Mazato vuelve a pensar en el Call of Duty: «Ahí por lo menos los choques los provoco yo»."]},
- {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"JL",t:"La Liga GPA evalúa darle a Silva su propio carril",b:["Tras dos incidentes seguidos, la organización estudia medidas para Jeddah: un carril exclusivo, salida desde el pit lane o, de plano, que corra en otro servidor.","Mientras tanto, Arguello gana y recupera la punta con 40 puntos, uno más que Laborin, que firmó la vuelta rápida. Salcido sigue al acecho con 34."]}
-],
-7:[
- {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"ES",t:"A la tercera fue la vencida: Silva gana en Valencia",b:["Valencia necesitó tres intentos: dos carreras se suspendieron porque los pilotos tuvieron que atender asuntos fuera de la pista, y la tercera arrancó con un caos tal en la curva 1 que hubo que reiniciar a los 16 segundos.","Cuando por fin hubo carrera, Emir Silva hizo lo que no hacía desde Istanbul: terminar. Y de paso, ganar. En su último día de sanción sin reinicios, sin tocar a nadie y con una parada en pits a media carrera, se llevó su tercera victoria.","Vale Chisme, de Paddock Rosa, fue la única que lo vio venir: atinó al ganador y al podio completo. «Se los dije», escribió, antes de pedir aumento."]},
- {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruzó primero… y aun así no ganó",b:["Saul Arguello salió de la pole y lideró casi toda la carrera. En la última vuelta recibió una sanción de 3 segundos y, aunque cruzó la meta centésimas delante de Silva, el tiempo extra lo bajó al segundo lugar.","El consuelo: sigue líder del campeonato con 47 puntos y le saca 7 a Laborin. Fuentes cercanas confirman que ya pidió por escrito que le expliquen qué fue exactamente lo que hizo."]},
- {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"JL",t:"Laborin, una tarde para olvidar en Valencia",b:["José Laborin peleó por el podio en la primera vuelta, pero perdió terreno al final del giro, se llevó 3 segundos de sanción y en la última vuelta le cedió el cuarto lugar a Mazato. Terminó quinto, con un punto.","Ahora está a 7 de Arguello y Salcido lo persigue a solo uno. Don Chuy Cronómetro, que había apostado por él, declaró: «Un muro es un muro, y una mala tarde es una mala tarde»."]},
- {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"GM",t:"Mazato lidera 14 segundos… y se lleva la vuelta rápida",b:["Guillermo Mazato hizo la vuelta rápida en Valencia, lideró 14 gloriosos segundos en la primera vuelta y terminó cuarto. Es su primera vuelta rápida del año y ya pidió que se la enmarquen.","Salcido también tuvo un gran día: tercero, quinto podio de la temporada y a un punto de Laborin en el campeonato."]}
-],
-8:[
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"JL",t:"Laborin gana en Road America y es el nuevo líder",b:["José Laborin tomó la punta en la primera vuelta, cuando Arguello se salió, y ya no la soltó en las cinco vueltas. Es su tercera victoria del año y la primera desde Norisring.","Con 50 puntos pasa al frente del campeonato, tres por delante de Arguello. Don Chuy Cronómetro, que apostó por él, se adueña de la Tabla de los Picks y exige que lo llamen «el profeta de Wisconsin»."]},
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"SA",t:"Arguello: de la pole al muro",b:["Saul Arguello arrancó adelante y lideraba la primera vuelta hasta que se salió de la pista. Desde ahí todo fue cuesta abajo: tres sanciones (+3, +8 y +13 segundos), una visita a pits y, al final, el auto parado contra el muro. DNF.","Pierde la punta del campeonato, que tenía desde Watkins Glen. Vale Chisme asegura que ya lo vieron ensayando la primera curva de Ruanda en una servilleta."]},
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"ES",t:"Silva, segundo y con la vuelta rápida: el villano se reforma",b:["Libre por fin de su sanción, Emir Silva sumó su segundo podio seguido y la vuelta rápida. Mazato le quitó el segundo lugar en la vuelta 3, pero Silva se lo recuperó en la última vuelta.","Con 43 puntos está a siete de la punta. En el paddock ya circula la teoría de que la sanción le sirvió más que cualquier entrenamiento."]},
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"GM",t:"Seis salidas, una carrera y dos tardes opuestas",b:["Road America necesitó seis arranques: cinco reinicios antes de que por fin hubiera carrera. La organización evalúa cobrar la salida número siete.","Mazato y Salcido vivieron tardes opuestas: Mazato terminó tercero y sumó su cuarto podio del año; Salcido abandonó en la vuelta 3 y cortó una racha de tres podios seguidos."]}
-],
-9:[
- {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"ES",t:"Silva arrasa en Ruanda y se mete en la pelea por el título",b:["Por fin una carrera con una sola salida, y Emir Silva la aprovechó: arrancó tercero, pasó a todos en el arranque y sostuvo un duelo con Laborin que tuvo seis cambios de líder en el primer minuto. Desde ahí se escapó y ganó por 10 segundos, con vuelta rápida incluida.","Es su segunda victoria en tres carreras. Con 54 puntos queda a solo tres de Laborin. Laura T., de Stereo 100.3, fue la única que lo vio venir."]},
- {tag:"Sanción · C9",cr:true,real:true,spice:true,p:"GM",t:"Culpable: Mazato recibe 30 segundos por tocar a Arguello",b:["En la primera vuelta, Arguello y Mazato se intercambiaron el tercer lugar seis veces en poco más de medio minuto. Justo después de que Mazato lo recuperó, Arguello cayó hasta el quinto puesto y desde ahí perdió entre 11 y 12 segundos por vuelta contra el líder: el patrón de un auto tocado.","Arguello confirmó el contacto y la dirección de carrera sancionó a Mazato con 30 segundos. Con eso, Mazato baja al quinto lugar y Arguello sube al cuarto: dos puntos que lo dejan con 50, a siete de la punta.","Mazato ya anunció que apelará con un documento de 4,000 páginas que nadie en la organización piensa leer. Mientras tanto, Toño R. pide que en Sebring lo pongan a él de comisario."]},
- {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"JL",t:"Laborin, segundo y todavía líder: Sebring decide",b:["José Laborin peleó la punta en el arranque y terminó segundo. Llega a la última fecha con 57 puntos, tres por delante de Silva y siete sobre Arguello, que sigue vivo en las matemáticas.","Salcido, tercero en Ruanda, suma 44. La final en Sebring tiene tres aspirantes y un solo trofeo."]}
-],
-10:[
- {tag:"Campeón · C10",cr:true,real:true,spice:true,p:"SA",t:"¡Saul Arguello, campeón de la Liga GPA!",b:["Llegó a Sebring tercero, a siete puntos de la punta, y se fue con la corona. Saul Arguello ganó la gran final en 8:44.123, su tercera victoria del año, y cerró la temporada con 60 puntos, dos más que Laborin.","Es la vuelta completa: de la pole al muro en Road America, de la investigación por el toque en Ruanda a campeón en Florida. Vale Chisme, la única de Paddock Picks que apostó por él, también se lleva la tabla de los pronósticos con 14 puntos."]},
- {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"JL",t:"Laborin, el muro de Sebring le quitó el título",b:["José Laborin llegó como líder y a la final solo le faltaba no equivocarse. En la segunda vuelta se estrelló, siguió con el auto tocado, sumó 8 segundos de sanción y terminó quinto, a una vuelta. Un punto.","Se queda con el subcampeonato y 58 puntos, a dos del título. Don Chuy Cronómetro, que lo daba por campeón «sin despeinarse», pidió no hacer más preguntas."]},
- {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"ES",t:"Silva se sale en la vuelta 2 y se despide de la corona",b:["Emir Silva necesitaba ganar. En la segunda vuelta se salió de la pista y, aunque volvió, ya no pudo alcanzar a los del podio: cuarto, a 86 segundos y con 3 segundos de sanción.","Cierra tercero en el campeonato con 55 puntos y cuatro victorias, más que nadie en la temporada. Los dos puntos de la sanción por los choques de los intentos previos no cambiaron el resultado, pero sí el ambiente."]},
- {tag:"Desde la pista · C10",cr:true,real:true,spice:true,p:"CS",t:"Salcido y Mazato, el podio que nadie vio venir",b:["Hicieron falta cinco reinicios para que la final arrancara. Cuando por fin hubo carrera, Carlos Salcido terminó segundo a 1.9 segundos del campeón y Guillermo Mazato tercero, a solo una décima de él y con la vuelta rápida.","Toño R., de Toño 93.9, había puesto a los dos en su podio. «Nunca saben lo que voy a poner», recordó, «pero esta vez sí sabía»."]}
-]};
+ {tag:"Garaje",p:"GM",t:"Mazato y Salcido estrenan garaje compartido… y ya discuten la música",b:["El Equipo Azul junta al piloto del «MAX» con el de NASCAR. La primera reunión técnica duró dos horas: diez minutos de estrategia y el resto peleando por la playlist del garaje.","Salcido propone country para las vueltas a la izquierda; Mazato, cualquier cosa con bajos para «máximo esfuerzo». El ingeniero pidió audífonos."]},
+ {tag:"Mercado",p:"AG",t:"Gutiérrez llega al equipo del campeón: «No vengo a cargar maletas»",b:["Alan Gutiérrez es el nuevo compañero de Saul Arguello, el campeón de la Temporada 1. En el paddock ya le preguntan si va a ser escudero.","Su respuesta: que el número 1 es de Arguello, pero el auto es el mismo para los dos. Arguello sonrió y pidió revisar el contrato."]},
+ {tag:"Bienvenida",p:"JN",t:"Silva le da a Nájera el tour de los muros de la liga",b:["Emir Silva recibió a Javier Nájera en el Equipo Rojo con un recorrido especial: los muros que más visitó en la Temporada 1.","«Así sabes dónde no ir», le explicó. Nájera tomó nota y, por si acaso, ya pidió que su auto tenga defensa reforzada."]},
+ {tag:"Reglamento",p:"MG",t:"Gracia descubre que su compañero también organiza la liga",b:["Moisés Gracia firmó con el Equipo Turquesa y luego se enteró de que José Laborin, su compañero, también es quien organiza el campeonato.","Laborin jura que no habrá órdenes de equipo «salvo que sean muy necesarias». Gracia ya guardó la frase en capturas de pantalla."]},
+ {tag:"Exclusiva",p:"CS",t:"Salcido sigue con la misma duda: ¿por qué hay curvas a la derecha?",b:["Ni una temporada completa le quitó a Carlos Salcido la costumbre de buscar el óvalo en cada circuito.","Ahora con compañero de equipo, pidió que Mazato le avise por radio cuando venga una curva a la derecha. Mazato aceptó a cambio de la playlist."]}
+];/* ======== NOTAS DE PISTA (pasó de verdad) ======== */
+/* Una lista por número de carrera; se llena conforme se corre la temporada */
+const PISTA={};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
  (w,t)=>`${w} conquista ${t}`,
@@ -1001,38 +1015,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
- 7:[
-  {r:"LT",win:"SA",pod:["SA","JL","CS"],t:"En un urbano gana el que no se distrae, y Arguello llega en racha. Diez años de carreras no me dejan mentir.",loca:"Laborin repite vuelta rápida.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","SA","CS"],t:"En urbanos Laborin no perdona: ya ganó en Norisring y los muros no son lo suyo.",loca:"Nadie se sale en la primera curva.",lok:false},
-  {r:"VC",win:"ES",pod:["ES","SA","CS"],t:"Última carrera de su sanción y Silva llega con hambre. Cuando no choca, gana.",loca:"Silva y Mazato terminan y se dan la mano.",lok:false},
-  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y hoy pongo a Mazato. Dejó el COD, practicó y el universo le debe una.",loca:"Mazato lidera de principio a fin.",lok:false}
- ],
- 8:[
-  {r:"LT",win:"SA",pod:["SA","CS","JL"],t:"En las permanentes largas manda la constancia, y Arguello no se baja del podio. Road America es su terreno.",loca:"Salcido suma su cuarto podio seguido.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Los grandes vuelven después de una mala tarde. Laborin tiene 6.4 km para olvidarse de Valencia.",loca:"Laborin recupera la punta del campeonato.",lok:true},
-  {r:"VC",win:"ES",pod:["ES","SA","GM"],t:"Ya sin sanción y con la confianza por las nubes. Le atiné en Valencia y no pienso cambiar de caballo.",loca:"Silva gana y nadie choca con nadie.",lok:false},
-  {r:"TR",win:"GM",pod:["GM","ES","CS"],t:"Ya hizo la vuelta rápida y ya lideró, aunque fueran 14 segundos. Nunca saben lo que voy a poner: el siguiente paso es ganar.",loca:"Mazato hace la vuelta rápida y gana.",lok:false}
- ],
- 9:[
-  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Una victoria, un segundo lugar y una vuelta rápida en dos carreras. Cuando un piloto entra en racha, hay que subirse con él.",loca:"Arguello vuelve al podio.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El líder no se discute. Laborin ya ganó en urbano y en permanente; Ruanda es solo otra raya en la pared.",loca:"Laborin gana con más de 5 segundos de ventaja.",lok:false},
-  {r:"VC",win:"SA",pod:["SA","JL","ES"],t:"Arguello perdió la punta y está furioso. Me dicen que no ha dormido de tanto ensayar la primera curva.",loca:"Arguello y Laborin se tocan en la primera curva.",lok:false},
-  {r:"TR",win:"CS",pod:["CS","GM","JL"],t:"Nunca saben lo que voy a poner, y hoy pongo a Salcido: el único que no ha ganado en todo el año. Ya le toca.",loca:"Salcido y Mazato terminan en el podio.",lok:false}
- ],
- 10:[
-  {r:"LT",win:"ES",pod:["ES","JL","SA"],t:"Dos victorias en tres carreras y la vuelta rápida en las dos últimas. Silva llega a Sebring en el mejor momento de su vida.",loca:"Silva gana en Sebring y se corona.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","ES","SA"],t:"El que llega de líder a la última carrera sabe administrar. Laborin no necesita ganar; necesita no equivocarse. Y aun así va a ganar.",loca:"Laborin es campeón sin despeinarse.",lok:false},
-  {r:"VC",win:"SA",pod:["SA","ES","JL"],t:"Arguello sigue vivo en las matemáticas y furioso con lo de Ruanda. Un piloto enojado en las viejas pistas de aterrizaje de Sebring es una bomba de tiempo… o un campeón.",loca:"Mazato y Arguello aclaran lo de Ruanda en la primera curva.",lok:false},
-  {r:"TR",win:"GM",pod:["GM","CS","ES"],t:"Nunca saben lo que voy a poner, y para cerrar el año pongo a Mazato. Sin presión, sin título en juego, sin nada que perder.",loca:"Mazato gana su primera carrera del año.",lok:false}
+ 1:[
+  {r:"LT",win:"SA",pod:["SA","ES","JL"],t:"El campeón llega con el número 1 y ahora con un equipo detrás. En el arranque de temporada manda la experiencia.",loca:"Un debutante sube al podio en su primera carrera.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Laborin perdió el título por dos puntos y eso no se olvida. Con el nuevo reparto de puntos, cada error pesa el doble.",loca:"El Equipo Turquesa hace el 1-2.",lok:null},
+  {r:"VC",win:"ES",pod:["ES","JN","GM"],t:"Campeona de los Picks y no pienso soltar mi corona. Silva ganó más carreras que nadie y ahora tiene compañero para cubrirle la espalda.",loca:"Silva y Nájera terminan juntos en el podio.",lok:null},
+  {r:"TR",win:"CS",pod:["CS","GM","AG"],t:"Nunca saben lo que voy a poner, y abro el año con Salcido. Ya me dio un podio en Sebring y el Equipo Azul llega con hambre.",loca:"Los ocho pilotos terminan la carrera.",lok:null}
  ]
-};
-/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
+};/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
 const AVISOS={
- 10:[{tag:"Sanción · C10",real:true,spice:true,p:"ES",t:"Silva pierde dos puntos… en una carrera que todavía no se corre",b:["Los intentos de arrancar la final en Sebring terminaron en reinicio tras reinicio, y la dirección de carrera revisó las colisiones de esas salidas canceladas. Veredicto: Emir Silva pierde dos puntos del campeonato.","Silva baja de 54 a 52: ahora está a cinco de Laborin y apenas dos por delante de Arguello. La final pasa de duelo a pelea de tres en serio.","Es la primera sanción en la historia de la Liga GPA aplicada en una carrera que oficialmente no ha empezado. Vale Chisme asegura que Silva ya pidió que le cuenten los choques de las carreras canceladas como «prácticas libres»."]},
- {tag:"Calendario · C10",real:true,spice:true,p:"SA",t:"Adiós, Las Vegas: la gran final se corre en Sebring",b:["La Liga GPA cambió la sede de la última carrera: el campeonato se decide en el Sebring International Raceway, en Florida, 5.85 km montados sobre las pistas de un viejo aeródromo militar, famosos por sus baches de concreto.","Con el cambio, el calendario termina con tres urbanos y siete permanentes. La organización asegura que no tuvo nada que ver con el casino; los pilotos aseguran que sí.","Laborin llega con 57 puntos, Silva con 52 y Arguello con 50. Sebring es la casa de las 12 Horas, pero aquí basta con cinco vueltas para que haya campeón."]}],
- 7:[{tag:"Calendario · C7",real:true,spice:true,p:"ES",t:"Jeddah se cae del calendario: la Liga GPA se muda a Valencia",b:["Por cuestiones técnicas, la carrera 7 ya no se corre en Jeddah sino en el Valencia Street Circuit, en España: 5.4 km de calles, puerto y muros.","La organización niega que el cambio tenga algo que ver con los muros de Jeddah, pegados a la pista, ni con el historial reciente de cierto piloto. «Fue un tema técnico», insistió un vocero mientras escondía una lista de daños titulada «Silva, temporada 1».","El cambio no borra la sanción: Silva cumple en Valencia su segunda y última carrera sin reinicios. Mazato, por su parte, solo preguntó si en Valencia hay paella para los que abandonan en la primera vuelta.","Los reporteros de Paddock Picks mantienen sus pronósticos. Don Chuy Cronómetro asegura que «un muro es un muro, en Arabia o en España»."]}]
-};
-const PR_PTS={win:3,pod:1,loca:2};
+ 1:[{tag:"Pretemporada",real:true,p:"SA",t:"Arranca la Temporada 2: ocho pilotos, cuatro equipos y dos coronas",b:["La Liga GPA vuelve más grande. Después de una Temporada 1 que se decidió por dos puntos en Sebring, el campeonato pasa de cinco a ocho pilotos y estrena formato por equipos.","Ahora hay dos títulos en juego: el de pilotos y el de constructores, que suma los puntos de los dos pilotos de cada equipo.","El reparto de puntos también cambia al estilo F1: 25, 18, 15, 12, 10, 8, 6, 4, 2 y 1 para los diez primeros, más un punto por la vuelta rápida si ese piloto termina en el top 10.","Saul Arguello defiende la corona; Laborin, Silva, Salcido y Mazato llegan con cuentas pendientes."]},
+ {tag:"Fichajes",real:true,p:"MG",t:"Bienvenidos Gracia, Nájera y Gutiérrez",b:["Tres pilotos nuevos llegan a la parrilla. Moisés Gracia corre con José Laborin en el Equipo Turquesa; Javier Nájera, con Emir Silva en el Equipo Rojo, y Alan Gutiérrez, con el campeón Saul Arguello en el Equipo Papaya.","Carlos Salcido y Guillermo Mazato forman el Equipo Azul, el único con los dos pilotos de la Temporada 1.","Los nombres y colores de los equipos todavía pueden cambiar antes de la primera carrera. El calendario se anuncia pronto."]}]
+};const PR_PTS={win:3,pod:1,loca:2};
 let prSel=null;
 function prScore(race,x){const r=REAL[race-1];if(!r)return null;
   const top=PILOTOS.filter(p=>num(r.pos[p])&&num(r.pos[p])<=3);
@@ -1042,10 +1035,10 @@ function prScore(race,x){const r=REAL[race-1];if(!r)return null;
 function renderPronos(){
   const H=window.__HEX,races=Object.keys(PRONOS).map(Number).sort((a,b)=>b-a);if(!races.length)return;
   if(!races.includes(prSel))prSel=races[0];
-  $("#prtabs").innerHTML=races.length>1?races.map(n=>`<button type="button" data-r="${n}" aria-pressed="${n===prSel}">C${n} · ${esc(PISTAS[n-1].n)}</button>`).join(""):"";
+  $("#prtabs").innerHTML=races.length>1?races.map(n=>`<button type="button" data-r="${n}" aria-pressed="${n===prSel}">C${n}${PISTAS[n-1].tba?"":" · "+esc(PISTAS[n-1].n)}</button>`).join(""):"";
   const t=PISTAS[prSel-1],res=REAL[prSel-1];
   const wReal=res&&PILOTOS.find(p=>num(res.pos[p])===1);
-  $("#prstat").innerHTML=`<span><b>Carrera ${prSel} · ${esc(t.n)}</b></span><span>${res?`Ganó <b>${NM(wReal)}</b>`:"Antes de la carrera"}</span>`;
+  $("#prstat").innerHTML=`<span><b>Carrera ${prSel}${t.tba?"":" · "+esc(t.n)}</b></span><span>${res?`Ganó <b>${NM(wReal)}</b>`:"Antes de la carrera"}</span>`;
   const mic=`<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
   $("#prgrid").innerHTML=PRONOS[prSel].map(x=>{const R0=REPORT[x.r],s=prScore(prSel,x);
     return `<article class="prc" style="--rc:${R0.c}"><div class="prw"><span class="prav">${R0.ini}${mic}</span><div><h3>${esc(R0.n)}</h3><small>${esc(R0.m)}</small></div><button type="button" class="prpick" data-p="${esc(x.win)}" style="--pc:${H[x.win]}" title="Ver ficha de ${FN(x.win)}"><span class="ph" style="background-image:url(fotos/${esc(x.win)}.webp)"></span><span><span class="k">Su ganador</span><b>${NM(x.win)}</b></span></button></div>
@@ -1054,17 +1047,38 @@ function renderPronos(){
     ${s?`<div class="prres"><span class="${s.okW?"y":"n"}">${s.okW?"✓ Le atinó al ganador":"✗ Falló el ganador"}</span><span>${s.pod}/3 en el podio</span>${x.lok!=null?`<span class="${x.lok?"y":"n"}">${x.lok?"✓ Efecto Safety Car":"✗ Sin Safety Car"}</span>`:""}<span class="t">+${s.pts} pts</span></div>`:""}</article>`}).join("");
   const tab=Object.keys(REPORT).map(k=>{let pts=0,aw=0,n=0;Object.keys(PRONOS).forEach(r=>{const x=PRONOS[r].find(y=>y.r===k);const s=x&&prScore(+r,x);if(s){pts+=s.pts;aw+=s.okW?1:0;n++;}});return {k,pts,aw,n}}).sort((a,b)=>b.pts-a.pts||b.aw-a.aw);
   const graded=tab.some(x=>x.n);
-  $("#prtab").innerHTML=`<h3>Tabla de los Picks</h3><p>${graded?"Puntos por pronósticos acertados.":`Arranca en cuanto se corra ${esc(PISTAS[Math.min(...Object.keys(PRONOS).map(Number))-1].n)}.`}</p><ol>${tab.map((x,i)=>`<li><span>${i+1}</span><span class="prav" style="--rc:${REPORT[x.k].c}">${REPORT[x.k].ini}</span><span>${esc(REPORT[x.k].n)}</span><strong>${x.pts}</strong></li>`).join("")}</ol><p class="rl">Ganador +${PR_PTS.win} · Piloto en podio +${PR_PTS.pod} · Safety Car +${PR_PTS.loca}</p>`;
+  $("#prtab").innerHTML=`<h3>Tabla de los Picks</h3><p>${graded?"Puntos por pronósticos acertados.":(()=>{const t0=PISTAS[Math.min(...Object.keys(PRONOS).map(Number))-1];return t0.tba?"Arranca con la primera carrera de la Temporada 2.":`Arranca en cuanto se corra ${esc(t0.n)}.`})()}</p><ol>${tab.map((x,i)=>`<li><span>${i+1}</span><span class="prav" style="--rc:${REPORT[x.k].c}">${REPORT[x.k].ini}</span><span>${esc(REPORT[x.k].n)}</span><strong>${x.pts}</strong></li>`).join("")}</ol><p class="rl">Ganador +${PR_PTS.win} · Piloto en podio +${PR_PTS.pod} · Safety Car +${PR_PTS.loca}</p>`;
 }
 const prFit=()=>{const g=$("#prgrid");g.classList.remove("ovf");g.classList.toggle("ovf",g.scrollHeight>g.clientHeight+4)};
 window.addEventListener("resize",prFit);
 $("#prtabs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){prSel=+b.dataset.r;renderPronos()}});
 $("#prgrid").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)});
 [$("#vpa"),$("#vpb")].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)}));
+/* ======== SALÓN DE LA FAMA ======== */
+const HOF=[
+ {t:1,pil:{p:"SA",pts:60,d:"3 victorias · por 2 puntos sobre Laborin"},cons:null,picks:{n:"Vale Chisme",m:"Paddock Rosa",pts:14,c:"#d63384",ini:"VC"}}];
+const RECORDS=[
+ ["Más victorias en una temporada","ES","4","Temporada 1"],
+ ["Más puntos en una temporada","SA","60","Temporada 1 (sistema 10-7-5-3-1)"],
+ ["Más podios en una temporada","JL","7","Temporada 1, empatado con Salcido"],
+ ["Más vueltas rápidas en una temporada","ES","4","Temporada 1"],
+ ["Primera victoria de la historia","JL","Red Bull Ring","Temporada 1, carrera 1"]];
+function renderHof(){
+  const H=window.__HEX,cur=HOF.length+1,last=HOF[HOF.length-1];
+  const ph=p=>`<img src="fotos/${esc(p)}.webp" alt="">`;
+  const ex=$("#hoft");if(!ex)return;
+  $("#hofg").innerHTML=`<div class="hofc" style="--pc:${H[last.pil.p]}">${ph(last.pil.p)}<span class="k">Campeón de pilotos · T${last.t}</span><b>${NM(last.pil.p)}</b><span class="d">${last.pil.pts} puntos · ${esc(last.pil.d)}</span></div>`
+   +`<div class="hofc tbd"><span class="k">Campeón de constructores</span><b>T${cur}</b><span class="d">Se corona por primera vez en la Temporada ${cur}</span></div>`
+   +`<div class="hofc" style="--pc:${last.picks.c}"><span class="ini">${esc(last.picks.ini)}</span><span class="k">Campeona de Paddock Picks · T${last.t}</span><b>${esc(last.picks.n)}</b><span class="d">${esc(last.picks.m)} · ${last.picks.pts} puntos</span></div>`;
+  $("#hoft").innerHTML=`<thead><tr><th>Temporada</th><th>Pilotos</th><th>Constructores</th><th>Paddock Picks</th></tr></thead><tbody>`
+   +HOF.map(h=>`<tr><td><b>T${h.t}</b></td><td><span class="chip" style="background:${H[h.pil.p]}"></span><b>${FN(h.pil.p)}</b> · ${h.pil.pts} pts</td><td>${h.cons?esc(h.cons):"—"}</td><td>${esc(h.picks.n)} · ${h.picks.pts} pts</td></tr>`).join("")
+   +`<tr><td><b>T${cur}</b></td><td colspan="3" style="color:var(--mute)">En juego</td></tr></tbody>`;
+  $("#hofr").innerHTML=`<thead><tr><th>Récord</th><th>Piloto</th><th>Marca</th><th>Cuándo</th></tr></thead><tbody>`+RECORDS.map(([r,p,v,w])=>`<tr><td>${esc(r)}</td><td><span class="chip" style="background:${H[p]}"></span><b>${NM(p)}</b></td><td class="num"><b>${esc(v)}</b></td><td>${esc(w)}</td></tr>`).join("")+`</tbody>`;
+}
 let NEWS=[];
 function renderNews(){
   const G=[];const nx=R.length+1;
-  if(mode==="real"&&AVISOS[nx])G.push({l:`Rumbo a la carrera ${nx} · <b>${esc(PISTAS[nx-1].n)}</b>`,it:AVISOS[nx]});
+  if(mode==="real"&&AVISOS[nx])G.push({l:PISTAS[nx-1].tba?(nx===1?"Pretemporada · <b>Temporada 2</b>":`Rumbo a la carrera ${nx}`):`Rumbo a la carrera ${nx} · <b>${esc(PISTAS[nx-1].n)}</b>`,it:AVISOS[nx]});
   for(let i=R.length-1;i>=0;i--)G.push({l:`Carrera ${i+1} · <b>${esc(PISTAS[i].n)}</b>`,it:[cronica(i),...(mode==="real"&&PISTA[i+1]?PISTA[i+1]:[]),...(mode==="real"&&AVISOS[i+1]?AVISOS[i+1]:[])]});
   G.push({l:"Más del paddock · <b>en broma</b>",it:HUMOR});
   NEWS=G.flatMap(g=>g.it);const H=window.__HEX;
@@ -1093,9 +1107,10 @@ dlg.addEventListener("click",e=>{if(e.target===dlg){dlg.close();return}const b=e
   if(b.dataset.go)step(+b.dataset.go);else if("close" in b.dataset)dlg.close();else if("focus" in b.dataset){focus=focus===cur?null:cur;dlg.close();render()}});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 $("#board").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
+$("#cons").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
 $("#combo").addEventListener("click",e=>{const r=e.target.closest("[data-p]");if(r)ficha(r.dataset.p)});
 $("#stats").addEventListener("click",e=>{const r=e.target.closest("tr[data-p]");if(r)ficha(r.dataset.p)});
-$("#m-real").addEventListener("click",()=>{if(REAL.length){mode="real";render()}});
+$("#m-real").addEventListener("click",()=>{mode="real";render()});
 $("#m-demo").addEventListener("click",()=>{mode="demo";render()});
 const opts=PILOTOS.map(p=>`<option value="${esc(p)}">${NM(p)}</option>`).join("");
 $("#va").innerHTML=opts;$("#vb").innerHTML=opts;$("#va").value=PILOTOS[0];$("#vb").value=PILOTOS[1];
