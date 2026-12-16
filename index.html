@@ -785,7 +785,8 @@ const SANC=[];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
  {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS"},
- {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG"}
+ {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG"},
+ {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1016,6 +1017,13 @@ const PISTA={
  {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"ES",t:"Silva, descalificado por límites de pista en Mónaco",b:["El ganador de Chang duró dos vueltas: dirección de carrera lo descalificó por límites de pista y se fue del Principado sin puntos.","Silva cae al quinto lugar con 25 puntos. Macrohard se salva gracias a Nájera, segundo en la carrera, y sigue al frente de constructores con 55."]},
  {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"SA",t:"Arguello: de último a quinto… y otros 5 segundos",b:["Saul Arguello arrancó octavo, remontó tres lugares y cruzó quinto, aunque otra vez con sanción: 5 segundos más a su colección. Esta vez no le costó posiciones.","Laborin también recibió 5 segundos y aun así conservó el tercer lugar. Ya van 20 segundos de sanciones en dos carreras para los pilotos de la Temporada 1."]},
  {tag:"Desde la pista · C2",cr:true,real:true,p:"MG",t:"Gracia firma la vuelta más rápida… y se queda sin el punto",b:["Moisés Gracia marcó 1:22.688, la mejor vuelta de la carrera, pero terminó sexto y el punto extra solo cuenta para el top 4.","Mazato no completó ni una vuelta: daños terminales y abandono. Salcido, cuarto, sostiene a Los Caballeros con 41 puntos."]}
+],
+3:[
+ {tag:"Desde la pista · C3",cr:true,real:true,p:"GM",t:"Mazato gana por primera vez: pole, victoria y vuelta rápida en Sachsenring",b:["Guillermo Mazato arrancó primero, nunca soltó la punta y ganó con 14.9 segundos de ventaja. Además marcó la vuelta más rápida, 1:05.120: 26 puntos de un solo golpe.","Es su primera victoria en la Liga GPA, una carrera después de abandonar en Mónaco sin completar una vuelta. Por fin, el «MAX» del traje significó máximo puntaje."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,p:"AG",t:"Gutiérrez suma otro segundo lugar y se escapa en el campeonato",b:["Alan Gutiérrez salió tercero y terminó segundo. Con 51 puntos, ya le saca 11 a Laborin, su perseguidor más cercano.","Mao Zedong toma la punta de constructores con 77 puntos; Los Caballeros quedan segundos con 73."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,p:"MG",t:"Gracia, de sexto a su primer podio",b:["Moisés Gracia arrancó sexto, ganó tres lugares y subió al podio por primera vez en la liga.","Laborin, su compañero en Optura, salió último y remontó hasta el quinto lugar: ya es segundo en el campeonato con 40 puntos."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"SA",t:"Arguello completa tres de tres: otra carrera, otros 5 segundos",b:["Saul Arguello salió séptimo, cruzó cuarto y, como ya es costumbre, con sanción incluida: 5 segundos que esta vez no le costaron el lugar.","Ya suma 20 segundos de sanciones en tres carreras. En el paddock dicen que el director de carrera ya se aprendió su número de memoria."]},
+ {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"ES",t:"Pesadilla de Macrohard en Sachsenring",b:["Nájera arrancó cuarto y terminó sexto; Silva salió quinto y cerró la carrera en el último lugar.","Macrohard cae del primero al cuarto lugar en constructores. Salcido también tuvo una tarde difícil: salió segundo y terminó séptimo."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1045,11 +1053,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 4:[
+  {r:"LT",win:"AG",pod:["AG","GM","JL"],t:"Dos segundos lugares y una victoria: Gutiérrez es el piloto más regular de la temporada. En los 5.25 km de Virginia no hay espacio para errores.",loca:"Mao Zedong mete a sus dos pilotos en el podio.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","AG","MG"],t:"Laborin salió último en Sachsenring y terminó quinto. Con una salida normal, el cronómetro dice que pelea la victoria.",loca:"El ganador remonta al menos tres lugares desde su salida.",lok:null},
+  {r:"VC",win:"GM",pod:["GM","CS","AG"],t:"Primer triunfo de Mazato y el chisme en Los Caballeros es que Salcido ya pidió el mismo setup. Yo me subo a la racha.",loca:"Los Caballeros hacen el 1-2.",lok:null},
+  {r:"TR",win:"MG",pod:["MG","SA","ES"],t:"Gracia ya subió al podio. Nunca saben lo que voy a poner: ahora va por la victoria.",loca:"Silva termina en el top 4.",lok:null}
+ ],
  3:[
-  {r:"LT",win:"AG",pod:["AG","CS","JN"],t:"Gutiérrez ganó en Mónaco sin una sola sanción. Cuando un novato aprende tan rápido, no hay que soltarlo.",loca:"Gutiérrez repite podio.",lok:null},
-  {r:"CC",win:"CS",pod:["CS","JL","AG"],t:"Los números no mienten: Salcido lleva un segundo y un cuarto, y nadie suma tan parejo. En Sachsenring premia la constancia.",loca:"Ningún piloto recibe sanción.",lok:null},
-  {r:"VC",win:"JN",pod:["JN","AG","CS"],t:"Nájera salió de la pole y fue segundo; el chisme dice que ya le sacó ventaja a su compañero en el garaje de Macrohard.",loca:"Nájera termina por delante de Silva.",lok:null},
-  {r:"TR",win:"ES",pod:["ES","SA","GM"],t:"Silva ganó en Chang y lo descalificaron en Mónaco. Nunca saben lo que voy a poner, y él tampoco sabe lo que va a hacer.",loca:"Silva gana y se lleva la vuelta rápida.",lok:null}
+  {r:"LT",win:"AG",pod:["AG","CS","JN"],t:"Gutiérrez ganó en Mónaco sin una sola sanción. Cuando un novato aprende tan rápido, no hay que soltarlo.",loca:"Gutiérrez repite podio.",lok:true},
+  {r:"CC",win:"CS",pod:["CS","JL","AG"],t:"Los números no mienten: Salcido lleva un segundo y un cuarto, y nadie suma tan parejo. En Sachsenring premia la constancia.",loca:"Ningún piloto recibe sanción.",lok:false},
+  {r:"VC",win:"JN",pod:["JN","AG","CS"],t:"Nájera salió de la pole y fue segundo; el chisme dice que ya le sacó ventaja a su compañero en el garaje de Macrohard.",loca:"Nájera termina por delante de Silva.",lok:true},
+  {r:"TR",win:"ES",pod:["ES","SA","GM"],t:"Silva ganó en Chang y lo descalificaron en Mónaco. Nunca saben lo que voy a poner, y él tampoco sabe lo que va a hacer.",loca:"Silva gana y se lleva la vuelta rápida.",lok:false}
  ],
  2:[
   {r:"LT",win:"CS",pod:["CS","ES","JL"],t:"Salcido salió de Chang con 19 puntos y la vuelta rápida. En Mónaco casi no se rebasa, y él ya sabe lo que es subir al podio en el Principado.",loca:"Arguello termina la carrera sin sanciones.",lok:false},
