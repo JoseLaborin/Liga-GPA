@@ -786,7 +786,8 @@ const SANC=[];
 const REAL=[
  {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS"},
  {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG"},
- {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM"}
+ {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM"},
+ {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1024,6 +1025,13 @@ const PISTA={
  {tag:"Desde la pista · C3",cr:true,real:true,p:"MG",t:"Gracia, de sexto a su primer podio",b:["Moisés Gracia arrancó sexto, ganó tres lugares y subió al podio por primera vez en la liga.","Laborin, su compañero en Optura, salió último y remontó hasta el quinto lugar: ya es segundo en el campeonato con 40 puntos."]},
  {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"SA",t:"Arguello completa tres de tres: otra carrera, otros 5 segundos",b:["Saul Arguello salió séptimo, cruzó cuarto y, como ya es costumbre, con sanción incluida: 5 segundos que esta vez no le costaron el lugar.","Ya suma 20 segundos de sanciones en tres carreras. En el paddock dicen que el director de carrera ya se aprendió su número de memoria."]},
  {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"ES",t:"Pesadilla de Macrohard en Sachsenring",b:["Nájera arrancó cuarto y terminó sexto; Silva salió quinto y cerró la carrera en el último lugar.","Macrohard cae del primero al cuarto lugar en constructores. Salcido también tuvo una tarde difícil: salió segundo y terminó séptimo."]}
+],
+4:[
+ {tag:"Desde la pista · C4",cr:true,real:true,p:"GM",t:"Mazato, dos de dos: gana en Virginia y es nuevo líder",b:["Guillermo Mazato salió segundo, le quitó la punta a Silva en la segunda vuelta y ganó con 14.9 segundos de ventaja. Otra vez con vuelta rápida: 26 puntos por segunda carrera seguida.","Con 62 puntos, Mazato pasa a liderar el campeonato, tres por delante de Gutiérrez y cuatro sobre Laborin."]},
+ {tag:"Desde la pista · C4",cr:true,real:true,p:"JL",t:"Doblete de Optura en el podio",b:["José Laborin terminó segundo y Moisés Gracia tercero: los dos pilotos de Optura subieron juntos al podio por primera vez.","Laborin queda a cuatro puntos del liderato y Optura sube al segundo lugar de constructores con 102 puntos."]},
+ {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruza segundo… y otra vez 10 segundos",b:["Saul Arguello rodó segundo casi toda la carrera y así cruzó la meta. Pero la sanción llegó otra vez: 10 segundos por un choque en la primera curva de la primera vuelta. Terminó séptimo.","Cuatro carreras, cuatro sanciones: ya suma 30 segundos. Mao Zedong cae al tercer lugar de constructores."]},
+ {tag:"Desde la pista · C4",cr:true,real:true,p:"CS",t:"A la tercera fue la vencida en Virginia",b:["La carrera tuvo que arrancar tres veces: en los dos primeros intentos, Salcido quedó fuera en la primera vuelta y se reinició.","En el intento bueno terminó cuarto. Con la victoria de Mazato, Los Caballeros lideran constructores con 111 puntos."]},
+ {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"ES",t:"Silva, de la pole al último lugar",b:["Emir Silva arrancó primero y peleó la punta con Mazato en la primera vuelta, pero se fue cayendo hasta terminar octavo, a 49 segundos.","Lleva tres carreras seguidas entre la descalificación y el último lugar. Macrohard es último en constructores con 81 puntos."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1053,11 +1061,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 5:[
+  {r:"LT",win:"GM",pod:["GM","JL","AG"],t:"Dos victorias seguidas y dos vueltas rápidas. En las 22 curvas de Valencia, Mazato llega como el piloto del momento.",loca:"Mazato hace su tercera vuelta rápida seguida.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","GM","MG"],t:"Laborin está a cuatro puntos del liderato y suma podios sin errores. En un urbano, la precisión vale más que la velocidad.",loca:"Laborin sale de Valencia como líder del campeonato.",lok:null},
+  {r:"VC",win:"GM",pod:["GM","CS","JL"],t:"Le atiné a Mazato y no me bajo de la racha. Los Caballeros mandan en constructores y el chisme dice que ya encargaron otro trofeo.",loca:"Arguello termina una carrera sin sanción.",lok:null},
+  {r:"TR",win:"ES",pod:["ES","JN","SA"],t:"Silva lleva tres carreras al fondo. Nunca saben lo que voy a poner: Valencia es urbano y ahí ganó en la Temporada 1.",loca:"Macrohard suma más puntos que cualquier otro equipo.",lok:null}
+ ],
  4:[
-  {r:"LT",win:"AG",pod:["AG","GM","JL"],t:"Dos segundos lugares y una victoria: Gutiérrez es el piloto más regular de la temporada. En los 5.25 km de Virginia no hay espacio para errores.",loca:"Mao Zedong mete a sus dos pilotos en el podio.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","AG","MG"],t:"Laborin salió último en Sachsenring y terminó quinto. Con una salida normal, el cronómetro dice que pelea la victoria.",loca:"El ganador remonta al menos tres lugares desde su salida.",lok:null},
-  {r:"VC",win:"GM",pod:["GM","CS","AG"],t:"Primer triunfo de Mazato y el chisme en Los Caballeros es que Salcido ya pidió el mismo setup. Yo me subo a la racha.",loca:"Los Caballeros hacen el 1-2.",lok:null},
-  {r:"TR",win:"MG",pod:["MG","SA","ES"],t:"Gracia ya subió al podio. Nunca saben lo que voy a poner: ahora va por la victoria.",loca:"Silva termina en el top 4.",lok:null}
+  {r:"LT",win:"AG",pod:["AG","GM","JL"],t:"Dos segundos lugares y una victoria: Gutiérrez es el piloto más regular de la temporada. En los 5.25 km de Virginia no hay espacio para errores.",loca:"Mao Zedong mete a sus dos pilotos en el podio.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","AG","MG"],t:"Laborin salió último en Sachsenring y terminó quinto. Con una salida normal, el cronómetro dice que pelea la victoria.",loca:"El ganador remonta al menos tres lugares desde su salida.",lok:false},
+  {r:"VC",win:"GM",pod:["GM","CS","AG"],t:"Primer triunfo de Mazato y el chisme en Los Caballeros es que Salcido ya pidió el mismo setup. Yo me subo a la racha.",loca:"Los Caballeros hacen el 1-2.",lok:false},
+  {r:"TR",win:"MG",pod:["MG","SA","ES"],t:"Gracia ya subió al podio. Nunca saben lo que voy a poner: ahora va por la victoria.",loca:"Silva termina en el top 4.",lok:false}
  ],
  3:[
   {r:"LT",win:"AG",pod:["AG","CS","JN"],t:"Gutiérrez ganó en Mónaco sin una sola sanción. Cuando un novato aprende tan rápido, no hay que soltarlo.",loca:"Gutiérrez repite podio.",lok:true},
