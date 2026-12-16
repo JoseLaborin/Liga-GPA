@@ -784,6 +784,7 @@ const PISTAS=[
 const SANC=[];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
+ {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1001,7 +1002,13 @@ const HUMOR=[
  {tag:"Exclusiva",p:"CS",t:"Salcido sigue con la misma duda: ¿por qué hay curvas a la derecha?",b:["Ni una temporada completa le quitó a Carlos Salcido la costumbre de buscar el óvalo en cada circuito.","Ahora con compañero de equipo, pidió que Mazato le avise por radio cuando venga una curva a la derecha. Mazato aceptó a cambio de la playlist."]}
 ];/* ======== NOTAS DE PISTA (pasó de verdad) ======== */
 /* Una lista por número de carrera; se llena conforme se corre la temporada */
-const PISTA={};
+const PISTA={
+1:[
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"ES",t:"Silva abre la Temporada 2 ganando de punta a punta en Chang",b:["Emir Silva arrancó tercero en una parrilla sorteada, tomó la punta en el primer sector y no la soltó en las cinco vueltas. Cruzó la meta con 2.9 segundos de ventaja sobre Salcido.","Con su compañero Nájera en cuarto, Macrohard sale de Tailandia como líder de constructores con 37 puntos."]},
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"CS",t:"Salcido, de sexto a segundo y con la vuelta rápida",b:["Carlos Salcido salió sexto y en el primer sector ya era tercero. En la segunda vuelta se metió al segundo lugar y ahí se quedó hasta la bandera.","Además marcó la vuelta más rápida: 19 puntos para él y 29 para Los Caballeros, que arrancan segundos en constructores."]},
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"SA",t:"Arguello cruza cuarto, pero 10 segundos lo mandan al octavo",b:["El campeón peleó el segundo lugar con Laborin y Salcido en la primera vuelta y cruzó la meta en cuarto. Dirección de carrera le sumó 10 segundos y cayó al último lugar de la clasificación.","La transmisión no mostró el motivo de la sanción. Arguello se lleva 4 puntos y Mao Zedong arranca último en constructores."]},
+ {tag:"Desde la pista · C1",cr:true,real:true,p:"JN",t:"Nájera, de la pole al cuarto lugar en su debut",b:["El sorteo le dio a Javier Nájera la pole en su primera carrera. Perdió la punta en la arrancada, pero sostuvo el ritmo toda la tarde y terminó cuarto con 12 puntos.","Gutiérrez fue sexto en su estreno, después de que Mazato lo rebasara en la última vuelta, y Gracia cerró séptimo."]}
+]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
  (w,t)=>`${w} conquista ${t}`,
@@ -1027,11 +1034,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 2:[
+  {r:"LT",win:"CS",pod:["CS","ES","JL"],t:"Salcido salió de Chang con 19 puntos y la vuelta rápida. En Mónaco casi no se rebasa, y él ya sabe lo que es subir al podio en el Principado.",loca:"Arguello termina la carrera sin sanciones.",lok:null},
+  {r:"CC",win:"JL",pod:["JL","ES","CS"],t:"Mónaco es de cronómetro y paciencia. Laborin fue tercero en Chang sin un solo error, y en el urbano más lento del año la regularidad paga.",loca:"El ganador arranca desde la pole.",lok:null},
+  {r:"VC",win:"ES",pod:["ES","CS","JN"],t:"Le atiné a Silva en Chang y no lo suelto. Macrohard ya manda en constructores y dicen que Silva ya se aprendió de memoria los muros del Principado.",loca:"Macrohard vuelve a meter a sus dos pilotos en el top 4.",lok:null},
+  {r:"TR",win:"SA",pod:["SA","GM","MG"],t:"Arguello terminó octavo y sancionado. ¿Y qué? Ganó en Mónaco la temporada pasada. Nunca saben lo que voy a poner.",loca:"Gracia termina por delante de su compañero Laborin.",lok:null}
+ ],
  1:[
-  {r:"LT",win:"SA",pod:["SA","ES","JL"],t:"El campeón llega con el número 1 y ahora con un equipo detrás. En el arranque de temporada manda la experiencia.",loca:"Un debutante sube al podio en su primera carrera.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Laborin perdió el título por dos puntos y eso no se olvida. Con el nuevo reparto de puntos, cada error pesa el doble.",loca:"Optura hace el 1-2 en Chang.",lok:null},
-  {r:"VC",win:"ES",pod:["ES","JN","GM"],t:"Campeona de los Picks y no pienso soltar mi corona. Silva ganó más carreras que nadie y ahora tiene compañero para cubrirle la espalda.",loca:"Silva y Nájera terminan juntos en el podio.",lok:null},
-  {r:"TR",win:"CS",pod:["CS","GM","AG"],t:"Nunca saben lo que voy a poner, y abro el año con Salcido. Ya me dio un podio en Sebring y Los Caballeros llegan con hambre.",loca:"Los ocho pilotos terminan la carrera.",lok:null}
+  {r:"LT",win:"SA",pod:["SA","ES","JL"],t:"El campeón llega con el número 1 y ahora con un equipo detrás. En el arranque de temporada manda la experiencia.",loca:"Un debutante sube al podio en su primera carrera.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Laborin perdió el título por dos puntos y eso no se olvida. Con el nuevo reparto de puntos, cada error pesa el doble.",loca:"Optura hace el 1-2 en Chang.",lok:false},
+  {r:"VC",win:"ES",pod:["ES","JN","GM"],t:"Campeona de los Picks y no pienso soltar mi corona. Silva ganó más carreras que nadie y ahora tiene compañero para cubrirle la espalda.",loca:"Silva y Nájera terminan juntos en el podio.",lok:false},
+  {r:"TR",win:"CS",pod:["CS","GM","AG"],t:"Nunca saben lo que voy a poner, y abro el año con Salcido. Ya me dio un podio en Sebring y Los Caballeros llegan con hambre.",loca:"Los ocho pilotos terminan la carrera.",lok:true}
  ]
 };/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
 const AVISOS={
