@@ -836,7 +836,8 @@ const REAL=[
  {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS",vt:null},
  {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG",vt:"1:22.688"},
  {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM",vt:"1:05.120"},
- {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null}
+ {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null},
+ {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1081,6 +1082,12 @@ const PISTA={
  {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruza segundo… y otra vez 10 segundos",b:["Saul Arguello rodó segundo casi toda la carrera y así cruzó la meta. Pero la sanción llegó otra vez: 10 segundos por un choque en la primera curva de la primera vuelta. Terminó séptimo.","Cuatro carreras, cuatro sanciones: ya suma 30 segundos. Mao Zedong cae al tercer lugar de constructores."]},
  {tag:"Desde la pista · C4",cr:true,real:true,p:"CS",t:"A la tercera fue la vencida en Virginia",b:["La carrera tuvo que arrancar tres veces: en los dos primeros intentos, Salcido quedó fuera en la primera vuelta y se reinició.","En el intento bueno terminó cuarto. Con la victoria de Mazato, Los Caballeros lideran constructores con 111 puntos."]},
  {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"ES",t:"Silva, de la pole al último lugar",b:["Emir Silva arrancó primero y peleó la punta con Mazato en la primera vuelta, pero se fue cayendo hasta terminar octavo, a 49 segundos.","Lleva tres carreras seguidas entre la descalificación y el último lugar. Macrohard es último en constructores con 81 puntos."]}
+],
+5:[
+ {tag:"Desde la pista · C5",cr:true,real:true,p:"SA",t:"Arguello gana en Valencia… y esta vez sin sanción",b:["Saul Arguello salió séptimo, remontó seis lugares y ganó por apenas 0.280 segundos sobre Salcido. Después de cuatro carreras seguidas con sanción, esta vez dirección de carrera no le sumó nada.","Es su primera victoria de la Temporada 2: sube al sexto lugar con 57 puntos y empuja a Mao Zedong al segundo lugar de constructores."]},
+ {tag:"Desde la pista · C5",cr:true,real:true,spice:true,p:"JL",t:"Laborin, de la pole al último lugar",b:["José Laborin arrancó primero, pero terminó octavo con una sanción de 10 segundos.","Se queda con 4 puntos y cae al quinto lugar del campeonato, a ocho del líder."]},
+ {tag:"Desde la pista · C5",cr:true,real:true,p:"CS",t:"Final de foto: cinco autos en dos segundos y medio",b:["Salcido cruzó a 0.280 del ganador, Nájera a 1.187, Silva a 1.399 (con 5 segundos de sanción incluidos) y Gracia a 2.428.","Salcido queda a tres puntos de su compañero Mazato, que sigue líder con 70 aunque terminó sexto. Los Caballeros suman 137 en constructores."]},
+ {tag:"Desde la pista · C5",cr:true,real:true,p:"MG",t:"Gracia, otra vuelta rápida sin premio",b:["Moisés Gracia marcó 1:47.138, la vuelta más rápida de Valencia, pero terminó quinto y otra vez se quedó sin el punto extra, que solo cuenta para el top 4.","Ya son dos vueltas rápidas para Gracia en la temporada, las dos fuera de los puntos de bono. La carrera, además, tuvo varios reinicios antes de la salida buena."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1110,11 +1117,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 6:[
+  {r:"LT",win:"SA",pod:["SA","CS","GM"],t:"Arguello por fin ganó sin sanción. Cuando el campeón se suelta, no hay quien lo pare.",loca:"Arguello repite victoria.",lok:null},
+  {r:"CC",win:"CS",pod:["CS","JN","GM"],t:"Salcido terminó a 0.280 de la victoria y está a tres del liderato. Los números dicen que su primera victoria está cerca.",loca:"Los cinco primeros terminan separados por menos de 3 segundos.",lok:null},
+  {r:"VC",win:"JN",pod:["JN","CS","SA"],t:"Nájera nunca ha terminado fuera del top 6 y ya lleva dos podios. El chisme en Macrohard es que ya es el piloto número uno.",loca:"Nájera termina por delante de Mazato.",lok:null},
+  {r:"TR",win:"JL",pod:["JL","MG","ES"],t:"Laborin salió de la pole y terminó último. Nunca saben lo que voy a poner: en Grobnik se desquita.",loca:"Optura mete a sus dos pilotos en el top 3.",lok:null}
+ ],
  5:[
-  {r:"LT",win:"GM",pod:["GM","JL","AG"],t:"Dos victorias seguidas y dos vueltas rápidas. En las 22 curvas de Valencia, Mazato llega como el piloto del momento.",loca:"Mazato hace su tercera vuelta rápida seguida.",lok:null},
-  {r:"CC",win:"JL",pod:["JL","GM","MG"],t:"Laborin está a cuatro puntos del liderato y suma podios sin errores. En un urbano, la precisión vale más que la velocidad.",loca:"Laborin sale de Valencia como líder del campeonato.",lok:null},
-  {r:"VC",win:"GM",pod:["GM","CS","JL"],t:"Le atiné a Mazato y no me bajo de la racha. Los Caballeros mandan en constructores y el chisme dice que ya encargaron otro trofeo.",loca:"Arguello termina una carrera sin sanción.",lok:null},
-  {r:"TR",win:"ES",pod:["ES","JN","SA"],t:"Silva lleva tres carreras al fondo. Nunca saben lo que voy a poner: Valencia es urbano y ahí ganó en la Temporada 1.",loca:"Macrohard suma más puntos que cualquier otro equipo.",lok:null}
+  {r:"LT",win:"GM",pod:["GM","JL","AG"],t:"Dos victorias seguidas y dos vueltas rápidas. En las 22 curvas de Valencia, Mazato llega como el piloto del momento.",loca:"Mazato hace su tercera vuelta rápida seguida.",lok:false},
+  {r:"CC",win:"JL",pod:["JL","GM","MG"],t:"Laborin está a cuatro puntos del liderato y suma podios sin errores. En un urbano, la precisión vale más que la velocidad.",loca:"Laborin sale de Valencia como líder del campeonato.",lok:false},
+  {r:"VC",win:"GM",pod:["GM","CS","JL"],t:"Le atiné a Mazato y no me bajo de la racha. Los Caballeros mandan en constructores y el chisme dice que ya encargaron otro trofeo.",loca:"Arguello termina una carrera sin sanción.",lok:true},
+  {r:"TR",win:"ES",pod:["ES","JN","SA"],t:"Silva lleva tres carreras al fondo. Nunca saben lo que voy a poner: Valencia es urbano y ahí ganó en la Temporada 1.",loca:"Macrohard suma más puntos que cualquier otro equipo.",lok:false}
  ],
  4:[
   {r:"LT",win:"AG",pod:["AG","GM","JL"],t:"Dos segundos lugares y una victoria: Gutiérrez es el piloto más regular de la temporada. En los 5.25 km de Virginia no hay espacio para errores.",loca:"Mao Zedong mete a sus dos pilotos en el podio.",lok:false},
