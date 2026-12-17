@@ -830,7 +830,7 @@ const PISTAS=[
  {n:"Las Vegas",p:"Estados Unidos",km:6.17,u:true},
  {n:"Qiddiya",p:"Arabia Saudita",km:8.16,u:false}];
 /* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
-const SANC=[];
+const SANC=[{p:"SA",pts:-1,tras:5,t:"Decisión de los directivos después de Valencia"}];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
  {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS",vt:null},
@@ -1087,7 +1087,8 @@ const PISTA={
  {tag:"Desde la pista · C5",cr:true,real:true,p:"SA",t:"Arguello gana en Valencia… y esta vez sin sanción",b:["Saul Arguello salió séptimo, remontó seis lugares y ganó por apenas 0.280 segundos sobre Salcido. Después de cuatro carreras seguidas con sanción, esta vez dirección de carrera no le sumó nada.","Es su primera victoria de la Temporada 2: sube al sexto lugar con 57 puntos y empuja a Mao Zedong al segundo lugar de constructores."]},
  {tag:"Desde la pista · C5",cr:true,real:true,spice:true,p:"JL",t:"Laborin, de la pole al último lugar",b:["José Laborin arrancó primero, pero terminó octavo con una sanción de 10 segundos.","Se queda con 4 puntos y cae al quinto lugar del campeonato, a ocho del líder."]},
  {tag:"Desde la pista · C5",cr:true,real:true,p:"CS",t:"Final de foto: cinco autos en dos segundos y medio",b:["Salcido cruzó a 0.280 del ganador, Nájera a 1.187, Silva a 1.399 (con 5 segundos de sanción incluidos) y Gracia a 2.428.","Salcido queda a tres puntos de su compañero Mazato, que sigue líder con 70 aunque terminó sexto. Los Caballeros suman 137 en constructores."]},
- {tag:"Desde la pista · C5",cr:true,real:true,p:"MG",t:"Gracia, otra vuelta rápida sin premio",b:["Moisés Gracia marcó 1:47.138, la vuelta más rápida de Valencia, pero terminó quinto y otra vez se quedó sin el punto extra, que solo cuenta para el top 4.","Ya son dos vueltas rápidas para Gracia en la temporada, las dos fuera de los puntos de bono. La carrera, además, tuvo varios reinicios antes de la salida buena."]}
+ {tag:"Desde la pista · C5",cr:true,real:true,p:"MG",t:"Gracia, otra vuelta rápida sin premio",b:["Moisés Gracia marcó 1:47.138, la vuelta más rápida de Valencia, pero terminó quinto y otra vez se quedó sin el punto extra, que solo cuenta para el top 4.","Ya son dos vueltas rápidas para Gracia en la temporada, las dos fuera de los puntos de bono. La carrera, además, tuvo varios reinicios antes de la salida buena."]},
+ {tag:"Polémica · C5",cr:true,real:true,spice:true,p:"SA",t:"Los directivos le quitan un punto a Arguello",b:["Ni la victoria en Valencia le duró completa a Saul Arguello: los directivos de la liga decidieron restarle un punto en el campeonato. Se queda con 56.","Arguello tiene su propia versión: asegura que el castigo no tiene nada que ver con la pista, sino con un comentario que dejó en una publicación de la hija de uno de los directivos. La directiva no ha querido opinar."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
