@@ -830,14 +830,15 @@ const PISTAS=[
  {n:"Las Vegas",p:"Estados Unidos",km:6.17,u:true},
  {n:"Qiddiya",p:"Arabia Saudita",km:8.16,u:false}];
 /* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
-const SANC=[{p:"SA",pts:-1,tras:5,t:"Decisión de los directivos después de Valencia"},{p:"SA",pts:-2,tras:5,t:"Sanciones en la primera vuelta de los intentos de Grobnik"}];
+const SANC=[{p:"SA",pts:-1,tras:5,t:"Decisión de los directivos después de Valencia"},{p:"SA",pts:-2,tras:5,t:"Sanciones en la primera vuelta de los intentos de Grobnik"},{p:"JL",pts:-1,tras:6,t:"Provocar un accidente en la curva 3 de la primera vuelta en Grobnik"}];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
  {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS",vt:null},
  {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG",vt:"1:22.688"},
  {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM",vt:"1:05.120"},
  {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null},
- {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"}
+ {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"},
+ {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1089,6 +1090,14 @@ const PISTA={
  {tag:"Desde la pista · C5",cr:true,real:true,p:"CS",t:"Final de foto: cinco autos en dos segundos y medio",b:["Salcido cruzó a 0.280 del ganador, Nájera a 1.187, Silva a 1.399 (con 5 segundos de sanción incluidos) y Gracia a 2.428.","Salcido queda a tres puntos de su compañero Mazato, que sigue líder con 70 aunque terminó sexto. Los Caballeros suman 137 en constructores."]},
  {tag:"Desde la pista · C5",cr:true,real:true,p:"MG",t:"Gracia, otra vuelta rápida sin premio",b:["Moisés Gracia marcó 1:47.138, la vuelta más rápida de Valencia, pero terminó quinto y otra vez se quedó sin el punto extra, que solo cuenta para el top 4.","Ya son dos vueltas rápidas para Gracia en la temporada, las dos fuera de los puntos de bono. La carrera, además, tuvo varios reinicios antes de la salida buena."]},
  {tag:"Polémica · C5",cr:true,real:true,spice:true,p:"SA",t:"Los directivos le quitan un punto a Arguello",b:["Ni la victoria en Valencia le duró completa a Saul Arguello: los directivos de la liga decidieron restarle un punto en el campeonato. Se queda con 56.","Arguello tiene su propia versión: asegura que el castigo no tiene nada que ver con la pista, sino con un comentario que dejó en una publicación de la hija de uno de los directivos. La directiva no ha querido opinar."]}
+],
+6:[
+ {tag:"Desde la pista · C6",cr:true,real:true,p:"JL",t:"Laborin gana en Grobnik y es nuevo líder del campeonato",b:["José Laborin ganó en Grobnik su primera carrera de la Temporada 2. Incluso con el punto que le quitaron, suma 24 y pasa a liderar el campeonato con 86, uno por delante de Salcido.","Gracia terminó tercero: Optura metió a sus dos pilotos en el podio y sube a 155 en constructores."]},
+ {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"JL",t:"Laborin, sancionado con un punto por el accidente de la curva 3",b:["Dirección de carrera le restó un punto a Laborin por provocar un accidente en la curva 3 de la primera vuelta.","En la misma carrera, Nájera y Gutiérrez no terminaron: Macrohard y Mao Zedong se quedaron sin puntos de uno de sus pilotos."]},
+ {tag:"Desde la pista · C6",cr:true,real:true,p:"CS",t:"Salcido, segundo otra vez y a un punto del liderato",b:["Carlos Salcido sumó su tercer segundo lugar de la temporada y se queda a un punto de Laborin.","Con Mazato quinto, Los Caballeros siguen al frente de constructores con 165 puntos."]},
+ {tag:"Desde la pista · C6",cr:true,real:true,p:"ES",t:"Silva marca la vuelta rápida… y se queda sin el punto",b:["Emir Silva firmó la vuelta más rápida de Grobnik, 1:09.2, pero terminó sexto y el punto extra solo cuenta para el top 4.","Él y Arguello corrieron sin derecho a reinicio y los dos terminaron la carrera: Arguello fue cuarto."]},
+ {tag:"Comunicado",real:true,p:"JL",t:"Grobnik se pospone",b:["La carrera 6 en Grobnik se pospuso por falta de preparativos, después de varias salidas canceladas en la primera vuelta.","Se correrá en una nueva fecha. El campeonato sigue como quedó después de Valencia."]},
+ {tag:"Sanción",real:true,spice:true,p:"SA",t:"Arguello pierde 2 puntos más; él y Silva, sin reinicio en la próxima carrera",b:["Dirección de carrera le restó otros 2 puntos a Saul Arguello por sus incidentes en la primera vuelta de los intentos de Grobnik. Con el punto que ya le habían quitado los directivos, se queda con 54.","Además, Arguello y Emir Silva no tendrán derecho a reinicio en la siguiente competición: si se salen o chocan, la carrera sigue sin ellos."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1105,7 +1114,7 @@ function cronica(i){
   const dsq=dnf.filter(p=>r.pos[p]==="DSQ"),ab=dnf.filter(p=>r.pos[p]!=="DSQ");
   if(ab.length)b.push(`${ab.map(sn).join(" y ")} no ${ab.length>1?"terminaron":"terminó"} la carrera.`);
   if(dsq.length)b.push(`${dsq.map(sn).join(" y ")} ${dsq.length>1?"fueron descalificados":"fue descalificado"}.`);
-  const cum=PILOTOS.map(p=>[p,R.slice(0,i+1).reduce((a,x)=>a+pts(x,p),0)]).sort((a,b)=>b[1]-a[1]);
+  const cum=PILOTOS.map(p=>[p,R.slice(0,i+1).reduce((a,x)=>a+pts(x,p),0)+(mode==="real"?SANC.filter(x=>x.p===p&&x.tras<=i+1).reduce((a,x)=>a+x.pts,0):0)]).sort((a,b)=>b[1]-a[1]);
   b.push(cum[0][1]===cum[1][1]?`Tras ${t.n}, ${sn(cum[0][0])} y ${sn(cum[1][0])} comparten la punta del campeonato con ${cum[0][1]} puntos.`:`Tras ${t.n}, ${sn(cum[0][0])} lidera el campeonato con ${cum[0][1]} puntos.`);
   return {tag:`Crónica C${i+1}`,cr:true,p:w,t:RX[i%RX.length](sn(w),t.n),b};
 }
@@ -1118,11 +1127,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 7:[
+  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Laborin ganó y es líder. En Barbagallo, el circuito más corto del calendario, la presión de defender el liderato pesa más que nunca.",loca:"Laborin termina sin sanción.",lok:null},
+  {r:"CC",win:"CS",pod:["CS","JL","GM"],t:"Salcido lleva tres segundos lugares y está a un punto del liderato. Los números dicen que su victoria tiene que llegar.",loca:"Salcido gana su primera carrera.",lok:null},
+  {r:"VC",win:"MG",pod:["MG","JL","CS"],t:"Gracia ya lleva tres podios y dos vueltas rápidas. El chisme en Optura es que ya no quiere ser el segundo piloto.",loca:"Gracia por fin se lleva el punto de vuelta rápida.",lok:null},
+  {r:"TR",win:"AG",pod:["AG","JN","ES"],t:"Gutiérrez y Nájera no terminaron en Grobnik. Nunca saben lo que voy a poner: en Australia regresan.",loca:"Mao Zedong y Macrohard suman 20 puntos o más cada uno.",lok:null}
+ ],
  6:[
-  {r:"LT",win:"SA",pod:["SA","CS","GM"],t:"Arguello por fin ganó sin sanción. Cuando el campeón se suelta, no hay quien lo pare.",loca:"Arguello repite victoria.",lok:null},
+  {r:"LT",win:"SA",pod:["SA","CS","GM"],t:"Arguello por fin ganó sin sanción. Cuando el campeón se suelta, no hay quien lo pare.",loca:"Arguello repite victoria.",lok:false},
   {r:"CC",win:"CS",pod:["CS","JN","GM"],t:"Salcido terminó a 0.280 de la victoria y está a tres del liderato. Los números dicen que su primera victoria está cerca.",loca:"Los cinco primeros terminan separados por menos de 3 segundos.",lok:null},
-  {r:"VC",win:"JN",pod:["JN","CS","SA"],t:"Nájera nunca ha terminado fuera del top 6 y ya lleva dos podios. El chisme en Macrohard es que ya es el piloto número uno.",loca:"Nájera termina por delante de Mazato.",lok:null},
-  {r:"TR",win:"JL",pod:["JL","MG","ES"],t:"Laborin salió de la pole y terminó último. Nunca saben lo que voy a poner: en Grobnik se desquita.",loca:"Optura mete a sus dos pilotos en el top 3.",lok:null}
+  {r:"VC",win:"JN",pod:["JN","CS","SA"],t:"Nájera nunca ha terminado fuera del top 6 y ya lleva dos podios. El chisme en Macrohard es que ya es el piloto número uno.",loca:"Nájera termina por delante de Mazato.",lok:false},
+  {r:"TR",win:"JL",pod:["JL","MG","ES"],t:"Laborin salió de la pole y terminó último. Nunca saben lo que voy a poner: en Grobnik se desquita.",loca:"Optura mete a sus dos pilotos en el top 3.",lok:true}
  ],
  5:[
   {r:"LT",win:"GM",pod:["GM","JL","AG"],t:"Dos victorias seguidas y dos vueltas rápidas. En las 22 curvas de Valencia, Mazato llega como el piloto del momento.",loca:"Mazato hace su tercera vuelta rápida seguida.",lok:false},
@@ -1158,9 +1173,7 @@ const PRONOS={
 const AVISOS={
  1:[{tag:"Pretemporada",real:true,p:"SA",t:"Arranca la Temporada 2: ocho pilotos, cuatro equipos y dos coronas",b:["La Liga GPA vuelve más grande. Después de una Temporada 1 que se decidió por dos puntos en Sebring, el campeonato pasa de cinco a ocho pilotos y estrena formato por equipos.","Ahora hay dos títulos en juego: el de pilotos y el de constructores, que suma los puntos de los dos pilotos de cada equipo.","El reparto de puntos también cambia al estilo F1: 25, 18, 15, 12, 10, 8, 6 y 4 del primero al octavo, más un punto por la vuelta rápida si ese piloto termina en el top 4.","Saul Arguello defiende la corona; Laborin, Silva, Salcido y Mazato llegan con cuentas pendientes."]},
 {tag:"Fichajes",real:true,p:"MG",t:"Bienvenidos Gracia, Nájera y Gutiérrez",b:["Tres pilotos nuevos llegan a la parrilla. Moisés Gracia corre con José Laborin en Optura; Javier Nájera, con Emir Silva en Macrohard, y Alan Gutiérrez, con el campeón Saul Arguello en Mao Zedong.","Carlos Salcido y Guillermo Mazato forman Los Caballeros, el único equipo con los dos pilotos de la Temporada 1. Salcido ya se puso los colores de su compañero.","Cada pareja comparte color y monoplaza: el título de constructores se pelea en equipo."]},
- {tag:"Calendario",real:true,p:"ES",t:"Chang abre la Temporada 2 y Qiddiya la cierra",b:["La Liga GPA presentó el calendario: diez fechas, cuatro urbanas y seis permanentes, todas con trazado completo.","Arranca en Chang, Tailandia, y sigue por Mónaco, Sachsenring, Virginia, Valencia, Grobnik, Barbagallo, Norisring y Las Vegas. La gran final será en Qiddiya, Arabia Saudita: 8.16 km, el circuito más largo de la historia de la liga.","Siete sedes son nuevas: Mónaco, Valencia y Norisring repiten, y Las Vegas por fin tendrá su carrera después de quedarse fuera de la Temporada 1. Silva ya pidió el mapa de los muros de cada una."]}],
- 6:[{tag:"Comunicado",real:true,p:"JL",t:"Grobnik se pospone",b:["La carrera 6 en Grobnik se pospuso por falta de preparativos, después de varias salidas canceladas en la primera vuelta.","Se correrá en una nueva fecha. El campeonato sigue como quedó después de Valencia."]},
- {tag:"Sanción",real:true,spice:true,p:"SA",t:"Arguello pierde 2 puntos más; él y Silva, sin reinicio en la próxima carrera",b:["Dirección de carrera le restó otros 2 puntos a Saul Arguello por sus incidentes en la primera vuelta de los intentos de Grobnik. Con el punto que ya le habían quitado los directivos, se queda con 54.","Además, Arguello y Emir Silva no tendrán derecho a reinicio en la siguiente competición: si se salen o chocan, la carrera sigue sin ellos."]}]
+ {tag:"Calendario",real:true,p:"ES",t:"Chang abre la Temporada 2 y Qiddiya la cierra",b:["La Liga GPA presentó el calendario: diez fechas, cuatro urbanas y seis permanentes, todas con trazado completo.","Arranca en Chang, Tailandia, y sigue por Mónaco, Sachsenring, Virginia, Valencia, Grobnik, Barbagallo, Norisring y Las Vegas. La gran final será en Qiddiya, Arabia Saudita: 8.16 km, el circuito más largo de la historia de la liga.","Siete sedes son nuevas: Mónaco, Valencia y Norisring repiten, y Las Vegas por fin tendrá su carrera después de quedarse fuera de la Temporada 1. Silva ya pidió el mapa de los muros de cada una."]}]
 };const PR_PTS={win:3,pod:1,loca:2};
 let prSel=null;
 function prScore(race,x){const r=REAL[race-1];if(!r)return null;
