@@ -841,7 +841,8 @@ const REAL=[
  {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"},
  {pos:{JL:2,MG:7,SA:8,AG:3,ES:1,JN:5,GM:4,CS:6},vr:"ES",vt:"0:44.325"},
  {pos:{JL:1,MG:6,SA:2,AG:8,ES:7,JN:5,GM:3,CS:4},vr:"GM",vt:"0:43.832"},
- {pos:{JL:3,MG:6,SA:7,AG:5,ES:1,JN:8,GM:4,CS:2},vr:"ES",vt:"1:45.905"}
+ {pos:{JL:3,MG:6,SA:7,AG:5,ES:1,JN:8,GM:4,CS:2},vr:"ES",vt:"1:45.905"},
+ {pos:{JL:3,MG:5,SA:1,AG:4,ES:7,JN:2,GM:"DNF",CS:6},vr:"JN",vt:"2:26.021"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1120,6 +1121,12 @@ const PISTA={
  {tag:"Desde la pista · C9",cr:true,real:true,p:"JL",t:"Revocan la sanción a Laborin: sube al tercer lugar",b:["Laborin cruzó la meta con 5 segundos de sanción que lo dejaban sexto, pero el equipo de análisis post carrera la revocó: determinó que el accidente no se pudo evitar. Sin esos 5 segundos queda tercero.","Con 144 puntos, llega a Qiddiya con 21 de ventaja sobre Salcido: le basta con terminar entre los siete primeros para ser campeón."]},
  {tag:"Desde la pista · C9",cr:true,real:true,p:"CS",t:"Salcido, segundo; Los Caballeros mantienen la punta en constructores",b:["Carlos Salcido terminó segundo y sigue como el único que todavía puede alcanzar a Laborin. Mazato fue cuarto.","Los Caballeros suman 243 puntos y llegan a la final con 8 de ventaja sobre Optura."]},
  {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"SA",t:"Arguello, de segundo a séptimo con otros 5 segundos",b:["Saul Arguello arrancó segundo, pero terminó séptimo con una nueva sanción de 5 segundos. Ya suma 40 segundos de sanciones de tiempo en la temporada.","Nájera también tuvo una tarde difícil: salió cuarto y terminó último, a casi un minuto."]}
+],
+10:[
+ {tag:"Desde la pista · C10",cr:true,real:true,p:"JL",t:"¡José Laborin, campeón de la Temporada 2!",b:["José Laborin terminó tercero en Qiddiya y se coronó campeón con 159 puntos, 28 por delante de Salcido.","Cerró la temporada con dos victorias, en Grobnik y Norisring, y ocho podios en diez carreras: nadie subió al podio tantas veces en una temporada de la Liga GPA."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,p:"MG",t:"Optura, primer campeón de constructores de la historia",b:["Optura llegó a la final ocho puntos detrás de Los Caballeros y la ganó: Laborin fue tercero, Gracia quinto, y Mazato abandonó por daños terminales.","El equipo de Laborin y Gracia termina con 260 puntos, nueve más que Los Caballeros (251)."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,p:"SA",t:"Arguello gana la gran final",b:["Saul Arguello salió sexto y ganó en Qiddiya por 1.3 segundos sobre Nájera. Es su segunda victoria de la temporada.","Con 25 puntos más, sube al cuarto lugar del campeonato y Mao Zedong cierra tercero en constructores."]},
+ {tag:"Desde la pista · C10",cr:true,real:true,p:"JN",t:"Nájera cierra con segundo lugar y vuelta rápida",b:["Javier Nájera terminó segundo y marcó la vuelta más rápida de la final, 2:26.021: 19 puntos para despedir la temporada.","Silva, que salió segundo, terminó séptimo con 5 segundos de sanción. Salcido fue sexto y se queda con el subcampeonato."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1137,7 +1144,7 @@ function cronica(i){
   if(ab.length)b.push(`${ab.map(sn).join(" y ")} no ${ab.length>1?"terminaron":"terminó"} la carrera.`);
   if(dsq.length)b.push(`${dsq.map(sn).join(" y ")} ${dsq.length>1?"fueron descalificados":"fue descalificado"}.`);
   const cum=PILOTOS.map(p=>[p,R.slice(0,i+1).reduce((a,x)=>a+pts(x,p),0)+(mode==="real"?SANC.filter(x=>x.p===p&&x.tras<=i+1).reduce((a,x)=>a+x.pts,0):0)]).sort((a,b)=>b[1]-a[1]);
-  b.push(cum[0][1]===cum[1][1]?`Tras ${t.n}, ${sn(cum[0][0])} y ${sn(cum[1][0])} comparten la punta del campeonato con ${cum[0][1]} puntos.`:`Tras ${t.n}, ${sn(cum[0][0])} lidera el campeonato con ${cum[0][1]} puntos.`);
+  b.push(cum[0][1]===cum[1][1]?`Tras ${t.n}, ${sn(cum[0][0])} y ${sn(cum[1][0])} comparten la punta del campeonato con ${cum[0][1]} puntos.`:(i===PISTAS.length-1?`Con el resultado, ${sn(cum[0][0])} se corona campeón con ${cum[0][1]} puntos.`:`Tras ${t.n}, ${sn(cum[0][0])} lidera el campeonato con ${cum[0][1]} puntos.`));
   return {tag:`Crónica C${i+1}`,cr:true,p:w,t:RX[i%RX.length](sn(w),t.n),b};
 }
 /* ======== PADDOCK PICKS (pronósticos de la prensa, en broma) ========
@@ -1150,10 +1157,10 @@ const REPORT={
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
  10:[
-  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Le basta con terminar séptimo, pero Laborin no viene a cuidar el campeonato: viene a cerrar la temporada ganando.",loca:"Laborin se corona campeón.",lok:null},
-  {r:"CC",win:"ES",pod:["ES","CS","JL"],t:"Silva ganó dos de las últimas tres con vuelta rápida. En los 8.16 km de Qiddiya, el ritmo manda.",loca:"Silva gana y se lleva la vuelta rápida.",lok:null},
-  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido necesita ganar y que Laborin se quede fuera de los siete primeros. Yo creo en los milagros… y en Los Caballeros campeones de constructores.",loca:"Los Caballeros ganan el título de constructores.",lok:null},
-  {r:"TR",win:"MG",pod:["MG","AG","SA"],t:"Gracia todavía no gana. Nunca saben lo que voy a poner: cierra la temporada con su primera victoria.",loca:"Gracia termina por delante de Laborin.",lok:null}
+  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Le basta con terminar séptimo, pero Laborin no viene a cuidar el campeonato: viene a cerrar la temporada ganando.",loca:"Laborin se corona campeón.",lok:true},
+  {r:"CC",win:"ES",pod:["ES","CS","JL"],t:"Silva ganó dos de las últimas tres con vuelta rápida. En los 8.16 km de Qiddiya, el ritmo manda.",loca:"Silva gana y se lleva la vuelta rápida.",lok:false},
+  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido necesita ganar y que Laborin se quede fuera de los siete primeros. Yo creo en los milagros… y en Los Caballeros campeones de constructores.",loca:"Los Caballeros ganan el título de constructores.",lok:false},
+  {r:"TR",win:"MG",pod:["MG","AG","SA"],t:"Gracia todavía no gana. Nunca saben lo que voy a poner: cierra la temporada con su primera victoria.",loca:"Gracia termina por delante de Laborin.",lok:false}
  ],
  9:[
   {r:"LT",win:"JL",pod:["JL","GM","CS"],t:"Dos victorias en tres carreras: Laborin está imparable. En Las Vegas puede dejar el campeonato casi decidido.",loca:"Laborin llega a Qiddiya con más de 26 puntos de ventaja.",lok:false},
@@ -1245,11 +1252,12 @@ $("#prgrid").addEventListener("click",e=>{const b=e.target.closest("[data-p]");i
 [$("#vpa"),$("#vpb")].forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)ficha(b.dataset.p)}));
 /* ======== SALÓN DE LA FAMA ======== */
 const HOF=[
- {t:1,pil:{p:"SA",pts:60,d:"3 victorias · por 2 puntos sobre Laborin"},cons:null,picks:{n:"Vale Chisme",m:"Paddock Rosa",pts:14,c:"#d63384",ini:"VC"}}];
+ {t:1,pil:{p:"SA",pts:60,d:"3 victorias · por 2 puntos sobre Laborin"},cons:null,picks:{n:"Vale Chisme",m:"Paddock Rosa",pts:14,c:"#d63384",ini:"VC"}},
+ {t:2,pil:{p:"JL",pts:159,d:"2 victorias · 8 podios · por 28 puntos sobre Salcido"},cons:"Optura · 260 pts",consT:{n:"Optura",pts:260,p:["JL","MG"],c:"#00a19b",d:"9 puntos sobre Los Caballeros"},picks:{n:"Vale Chisme",m:"Paddock Rosa",pts:24,c:"#d63384",ini:"VC"}}];
 const RECORDS=[
  ["Más victorias en una temporada","ES","4","Temporada 1"],
- ["Más puntos en una temporada","SA","60","Temporada 1"],
- ["Más podios en una temporada","JL","7","Temporada 1, empatado con Salcido"],
+ ["Más puntos en una temporada","JL","159","Temporada 2"],
+ ["Más podios en una temporada","JL","8","Temporada 2"],
  ["Más vueltas rápidas en una temporada","ES","4","Temporada 1"],
  ["Primera victoria de la historia","JL","Red Bull Ring","Temporada 1, carrera 1"]];
 function renderHof(){
@@ -1257,11 +1265,11 @@ function renderHof(){
   const ph=p=>`<img src="fotos/${esc(p)}.webp" alt="">`;
   const ex=$("#hoft");if(!ex)return;
   $("#hofg").innerHTML=`<div class="hofc" style="--pc:${H[last.pil.p]}">${ph(last.pil.p)}<span class="k">Campeón de pilotos · T${last.t}</span><b>${NM(last.pil.p)}</b><span class="d">${last.pil.pts} puntos · ${esc(last.pil.d)}</span></div>`
-   +`<div class="hofc tbd"><span class="k">Campeón de constructores</span><b>T${cur}</b><span class="d">Se corona por primera vez en la Temporada ${cur}</span></div>`
-   +`<div class="hofc" style="--pc:${last.picks.c}"><span class="ini">${esc(last.picks.ini)}</span><span class="k">Campeona de Paddock Picks · T${last.t}</span><b>${esc(last.picks.n)}</b><span class="d">${esc(last.picks.m)} · ${last.picks.pts} puntos</span></div>`;
+   +(last.consT?`<div class="hofc" style="--pc:${last.consT.c}">${ph(last.consT.p[1])}<span class="k">Campeón de constructores · T${last.t}</span><b>${esc(last.consT.n)}</b><span class="d">${last.consT.pts} puntos · ${last.consT.p.map(NM).join(" y ")} · ${esc(last.consT.d)}</span></div>`:`<div class="hofc tbd"><span class="k">Campeón de constructores</span><b>T${cur}</b><span class="d">Se corona por primera vez en la Temporada ${cur}</span></div>`)
+   +`<div class="hofc" style="--pc:${last.picks.c}"><span class="ini">${esc(last.picks.ini)}</span><span class="k">Campeona de Paddock Picks · T${HOF.filter(h=>h.picks.n===last.picks.n).map(h=>h.t).join(" y T")}</span><b>${esc(last.picks.n)}</b><span class="d">${esc(last.picks.m)} · ${last.picks.pts} puntos</span></div>`;
   $("#hoft").innerHTML=`<thead><tr><th>Temporada</th><th>Pilotos</th><th>Constructores</th><th>Paddock Picks</th></tr></thead><tbody>`
    +HOF.map(h=>`<tr><td><b>T${h.t}</b></td><td><span class="chip" style="background:${H[h.pil.p]}"></span><b>${FN(h.pil.p)}</b> · ${h.pil.pts} pts</td><td>${h.cons?esc(h.cons):"—"}</td><td>${esc(h.picks.n)} · ${h.picks.pts} pts</td></tr>`).join("")
-   +`<tr><td><b>T${cur}</b></td><td colspan="3" style="color:var(--mute)">En juego</td></tr></tbody>`;
+   +(R.length<PISTAS.length?`<tr><td><b>T${cur}</b></td><td colspan="3" style="color:var(--mute)">En juego</td></tr>`:"")+`</tbody>`;
   $("#hofr").innerHTML=`<thead><tr><th>Récord</th><th>Piloto</th><th>Marca</th><th>Cuándo</th></tr></thead><tbody>`+RECORDS.map(([r,p,v,w])=>`<tr><td>${esc(r)}</td><td><span class="chip" style="background:${H[p]}"></span><b>${NM(p)}</b></td><td class="num"><b>${esc(v)}</b></td><td>${esc(w)}</td></tr>`).join("")+`</tbody>`;
 }
 /* ======== MAPA DE VUELTAS RÁPIDAS ========
