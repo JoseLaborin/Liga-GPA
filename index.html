@@ -203,7 +203,7 @@ html[data-mode=dark] .modebtn .moon{display:none}
   </div>
   <div class="txt">
     <h1 class="word">Liga<br>GPA</h1>
-    <h2>Al límite en cada curva.<br>Temporada 2 en LibreCorsa.</h2>
+    <h2>Al límite en cada curva.<br>Temporada 3 en LibreCorsa.</h2>
     <div class="now" id="hero-now"></div>
     <a class="btn" href="#clasificacion">Ver clasificación</a>
   </div>
@@ -672,6 +672,7 @@ button.mc:hover{border-color:var(--pc);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .mleg i.nx{background:var(--bg);border:2px solid var(--mute);width:8px;height:8px}
 .mleg i.t{background:var(--vr);border-radius:2px}
 @media(max-width:1100px){.mcs,.mapw .ln{display:none}.mlist{display:grid}.mapw{margin-top:12px}}
+.mlist.empty{display:grid}
 @media(max-width:700px){.mapw .pin{r:16px;stroke-width:5}.mapw .land{stroke-width:6}}
 </style>
 <section class="band" id="mapa">
@@ -728,7 +729,7 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
     <div class="scroll"><table class="hoft" id="hoft"></table></div>
     <h3 class="hofh">Récords de la liga</h3>
     <div class="scroll"><table class="hoft" id="hofr"></table></div>
-    <a class="hofl" href="t1/index.html" target="_blank" rel="noopener">Ver la Temporada 1 completa →</a>
+    <a class="hofl" href="t1/index.html" target="_blank" rel="noopener">Ver la Temporada 1 completa →</a> &nbsp; <a class="hofl" href="t2/index.html" target="_blank" rel="noopener">Ver la Temporada 2 completa →</a>
   </div>
 </section>
 <section class="band dark" id="reglamento">
@@ -740,6 +741,9 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
       <div><strong>Vuelta rápida</strong>El punto extra solo cuenta si terminas la carrera dentro del top 4.</div>
       <div><strong>Constructores</strong>Cada equipo suma los puntos de sus dos pilotos. Hay campeón de pilotos y campeón de constructores.</div>
       <div><strong>Desempate</strong>Gana quien tenga más victorias; si siguen igual, más segundos lugares. Un DNF no suma puntos.</div>
+      <div><strong>VAR</strong>Un choque se revisa en la misma vuelta en que ocurre. Después de la carrera, el VAR solo evalúa revocar sanciones o sancionar una acción. Si el causante le provocó un DNF a otro piloto, la sanción es de tiempo, no de puntos, con un mínimo de +3 s.</div>
+      <div><strong>Reinicios</strong>Un piloto solo puede pedir reinicio antes de que el primer lugar cruce a la vuelta 3.</div>
+      <div><strong>Línea de trazado</strong>En las últimas tres carreras se desactiva la línea de trazado que da el juego.</div>
     </div>
   </div>
 </section>
@@ -802,7 +806,7 @@ footer img{height:26px;width:auto;display:block;margin-bottom:12px}
 </style>
 <div id="fbar" role="status" hidden></div>
 <dialog id="ficha" aria-labelledby="f-title"><div class="fbox" id="fbox"></div></dialog>
-<footer><div class="wrap"><div class="ftrk" id="ftrk"></div><img src="img/gpa-blanco.png" alt="GPA" width="91" height="26"><strong style="color:#fff">Al límite en cada curva.</strong><br>Liga GPA · Grupo Premium Automotriz · Temporada 2 en LibreCorsa. · <a href="t1/" style="color:#fff">Archivo de la Temporada 1</a></div></footer>
+<footer><div class="wrap"><div class="ftrk" id="ftrk"></div><img src="img/gpa-blanco.png" alt="GPA" width="91" height="26"><strong style="color:#fff">Al límite en cada curva.</strong><br>Liga GPA · Grupo Premium Automotriz · Temporada 3 en LibreCorsa. · Archivo: <a href="t1/" style="color:#fff">Temporada 1</a> · <a href="t2/" style="color:#fff">Temporada 2</a></div></footer>
 
 <script>
 {
@@ -817,32 +821,12 @@ const EQUIPOS=[
  {id:"MZ",n:"Mao Zedong",c:"#f07800",p:["SA","AG"]},
  {id:"MH",n:"Macrohard",c:"#e10600",p:["ES","JN"]},
  {id:"LC",n:"Los Caballeros",c:"#1e41a8",p:["GM","CS"]}];
-/* Calendario de la Temporada 2: 4 urbanos y 6 permanentes, trazado completo */
-const PISTAS=[
- {n:"Chang",p:"Tailandia",km:4.57,u:false},
- {n:"Mónaco",p:"Mónaco",km:3.31,u:true},
- {n:"Sachsenring",p:"Alemania",km:3.66,u:false},
- {n:"Virginia International Raceway",p:"Estados Unidos",km:5.25,u:false},
- {n:"Valencia",p:"España",km:5.41,u:true},
- {n:"Grobnik",p:"Croacia",km:4.17,u:false},
- {n:"Barbagallo",p:"Australia",km:2.39,u:false},
- {n:"Norisring",p:"Alemania",km:2.16,u:true},
- {n:"Las Vegas",p:"Estados Unidos",km:6.17,u:true},
- {n:"Qiddiya",p:"Arabia Saudita",km:8.16,u:false}];
+/* Calendario de la Temporada 3: se llena cuando se anuncie. tba = por anunciar */
+const PISTAS=Array.from({length:10},()=>({n:"Por anunciar",p:"",km:0,u:null,tba:true}));
 /* Sanciones de puntos fuera de una carrera: se aplican después de la carrera "tras" */
-const SANC=[{p:"SA",pts:-1,tras:5,t:"Decisión de los directivos después de Valencia"},{p:"SA",pts:-2,tras:5,t:"Sanciones en la primera vuelta de los intentos de Grobnik"},{p:"JL",pts:-1,tras:6,t:"Provocar un accidente en la curva 3 de la primera vuelta en Grobnik"}];
+const SANC=[];
 /* Una entrada por carrera corrida: pos = posición de cada piloto ("DNF" si no terminó), vr = quién hizo la vuelta rápida */
 const REAL=[
- {pos:{JL:3,MG:7,SA:8,AG:6,ES:1,JN:4,GM:5,CS:2},vr:"CS",vt:null},
- {pos:{JL:3,MG:6,SA:5,AG:1,ES:"DSQ",JN:2,GM:"DNF",CS:4},vr:"MG",vt:"1:22.688"},
- {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM",vt:"1:05.120"},
- {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null},
- {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"},
- {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"},
- {pos:{JL:2,MG:7,SA:8,AG:3,ES:1,JN:5,GM:4,CS:6},vr:"ES",vt:"0:44.325"},
- {pos:{JL:1,MG:6,SA:2,AG:8,ES:7,JN:5,GM:3,CS:4},vr:"GM",vt:"0:43.832"},
- {pos:{JL:3,MG:6,SA:7,AG:5,ES:1,JN:8,GM:4,CS:2},vr:"ES",vt:"1:45.905"},
- {pos:{JL:3,MG:5,SA:1,AG:4,ES:7,JN:2,GM:"DNF",CS:6},vr:"JN",vt:"2:26.021"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -896,7 +880,7 @@ const TINT={JL:"#00a19b",MG:"#00a19b",SA:"#f07800",AG:"#f07800",ES:"#e10600",JN:
 const COL=TINT;
 const EQ=p=>EQUIPOS.find(e=>e.p.includes(p));
 /* Orden de salida cuando hay empate total (pretemporada): campeón primero, luego la Temporada 1 */
-const PRE=["SA","JL","ES","CS","GM","AG","MG","JN"],pre=p=>{const i=PRE.indexOf(p);return i<0?99:i};
+const PRE=["JL","CS","GM","SA","ES","AG","JN","MG"],pre=p=>{const i=PRE.indexOf(p);return i<0?99:i};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let mode="real", focus=null, R=[];
@@ -927,7 +911,7 @@ function render(){
   const {S,order}=compute();
 
   const done=R.length, L=order[0], second=order[1];
-  if(!done){$("#headline").innerHTML="Temporada 2: <b>todos en cero</b>";}
+  if(!done){$("#headline").innerHTML="Temporada 3: <b>todos en cero</b>";}
   else if(done===PISTAS.length){const d=L.total-second.total;$("#headline").innerHTML=NM(L.p)+", <b>campeón</b>"+(d?" por "+d+" "+(d===1?"punto":"puntos"):"");}
   else{const d=L.total-second.total;$("#headline").innerHTML=d?NM(L.p)+" lidera por <b>"+d+" "+(d===1?"punto":"puntos")+"</b>":NM(L.p)+" y "+NM(second.p)+", <b>empatados a "+L.total+"</b>";}
   const nx=PISTAS[done];
@@ -939,7 +923,7 @@ function render(){
   {const c=$("#nxc");if(nx&&nx.tba){c.innerHTML=`<span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>Por anunciar</span><span class="d">La sede se anuncia pronto</span><span class="go">Ver calendario →</span>`;}
    else if(nx){c.innerHTML=`${FLAG[nx.p]||""}<span class="ntr">${trkSvg(nx.n,"",2)}</span><span class="k">${done?"Próxima carrera":"Primera carrera"} · ${done+1} de ${PISTAS.length}</span><span class="t"><em>${done+1}</em>${esc(nx.n)}</span><span class="d">${esc(nx.p)} · ${nx.km.toFixed(2)} km · ${nx.u?"Urbano":"Permanente"}</span><span class="go">Ver calendario →</span>`;}
    else{c.innerHTML=`<span class="k">Temporada terminada</span><span class="t">${NM(L.p)}, campeón</span><span class="d">${L.total} puntos</span><span class="go">Ver calendario →</span>`;}}
-  $("#hero-now").textContent=nx&&nx.tba?"Temporada 2 · Calendario por anunciar":nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
+  $("#hero-now").textContent=nx&&nx.tba?"Temporada 3 · Calendario por anunciar":nx?(done?"Carrera "+(done+1)+" de "+PISTAS.length+": ":"Primera carrera: ")+nx.n+", "+nx.p:"Temporada terminada";
   if(done){$("#ed-lider-f").style.setProperty("--pc",HEX[L.p]);const li=$("#ed-lider");li.src="fotos/"+L.p+".webp";li.alt="Foto de "+(NOM[L.p]?NOM[L.p].join(" "):L.p);$("#ed-lider-c").innerHTML=(done===PISTAS.length?"Campeón · ":"Líder · ")+L.total+" pts<b>"+NM(L.p)+"</b>";}
   else{$("#ed-lider-c").textContent="Los pilotos";}
   $("#bsub").textContent=done?"Después de "+done+" de "+PISTAS.length+" carreras":"Antes de la primera carrera";
@@ -1053,81 +1037,11 @@ function ficha(p){
 /* ======== NOTICIAS INVENTADAS (en broma) ======== */
 const HUMOR=[
  {tag:"Garaje",p:"GM",t:"Mazato y Salcido estrenan garaje compartido… y ya discuten la música",b:["Los Caballeros juntan al piloto del «MAX» con el de NASCAR. La primera reunión técnica duró dos horas: diez minutos de estrategia y el resto peleando por la playlist del garaje.","Salcido propone country para las vueltas a la izquierda; Mazato, cualquier cosa con bajos para «máximo esfuerzo». El ingeniero pidió audífonos."]},
- {tag:"Mercado",p:"AG",t:"Gutiérrez llega a Mao Zedong, el equipo del campeón: «No vengo a cargar maletas»",b:["Alan Gutiérrez es el nuevo compañero de Saul Arguello, el campeón de la Temporada 1. En el paddock ya le preguntan si va a ser escudero.","Su respuesta: que el número 1 es de Arguello, pero el auto es el mismo para los dos. Arguello sonrió y pidió revisar el contrato."]},
- {tag:"Bienvenida",p:"JN",t:"Silva le da a Nájera el tour de los muros de la liga",b:["Emir Silva recibió a Javier Nájera en Macrohard con un recorrido especial: los muros que más visitó en la Temporada 1.","«Así sabes dónde no ir», le explicó. Nájera tomó nota y, por si acaso, ya pidió que su auto tenga defensa reforzada."]},
- {tag:"Reglamento",p:"MG",t:"Gracia descubre que su compañero también organiza la liga",b:["Moisés Gracia firmó con Optura y luego se enteró de que José Laborin, su compañero, también es quien organiza el campeonato.","Laborin jura que no habrá órdenes de equipo «salvo que sean muy necesarias». Gracia ya guardó la frase en capturas de pantalla."]},
- {tag:"Uniforme",p:"CS",t:"Salcido estrena traje de Los Caballeros… y también dice MAX",b:["Carlos Salcido se presentó con el traje nuevo de su equipo, idéntico al de Guillermo Mazato, con todo y el «MAX» en el pecho.","Mazato asegura que ahora sí queda claro que significa «máximo esfuerzo», porque son dos. Salcido solo pidió que le agreguen una flecha que apunte a la izquierda."]},
  {tag:"Exclusiva",p:"CS",t:"Salcido sigue con la misma duda: ¿por qué hay curvas a la derecha?",b:["Ni una temporada completa le quitó a Carlos Salcido la costumbre de buscar el óvalo en cada circuito.","Ahora con compañero de equipo, pidió que Mazato le avise por radio cuando venga una curva a la derecha. Mazato aceptó a cambio de la playlist."]}
 ];/* ======== NOTAS DE PISTA (pasó de verdad) ======== */
 /* Una lista por número de carrera; se llena conforme se corre la temporada */
-const PISTA={
-1:[
- {tag:"Desde la pista · C1",cr:true,real:true,p:"ES",t:"Silva abre la Temporada 2 ganando de punta a punta en Chang",b:["Emir Silva arrancó tercero en una parrilla sorteada, tomó la punta en el primer sector y no la soltó en las cinco vueltas. Cruzó la meta con 2.9 segundos de ventaja sobre Salcido.","Con su compañero Nájera en cuarto, Macrohard sale de Tailandia como líder de constructores con 37 puntos."]},
- {tag:"Desde la pista · C1",cr:true,real:true,p:"CS",t:"Salcido, de sexto a segundo y con la vuelta rápida",b:["Carlos Salcido salió sexto y en el primer sector ya era tercero. En la segunda vuelta se metió al segundo lugar y ahí se quedó hasta la bandera.","Además marcó la vuelta más rápida: 19 puntos para él y 29 para Los Caballeros, que arrancan segundos en constructores."]},
- {tag:"Desde la pista · C1",cr:true,real:true,p:"SA",t:"Arguello cruza cuarto, pero 10 segundos lo mandan al octavo",b:["El campeón peleó el segundo lugar con Laborin y Salcido en la primera vuelta y cruzó la meta en cuarto. Dirección de carrera le sumó 10 segundos y cayó al último lugar de la clasificación.","La transmisión no mostró el motivo de la sanción. Arguello se lleva 4 puntos y Mao Zedong arranca último en constructores."]},
- {tag:"Polémica · C1",cr:true,real:true,spice:true,p:"SA",t:"Saul acusa que le robaron con esos 10 segundos",b:["Saul Arguello no se quedó callado después de Chang. El campeón cruzó la meta en cuarto, terminó octavo por una sanción de 10 segundos y asegura que le robaron la carrera. Entre muchas cosas, comparó la sanción con los robos más grandes que se le ocurrieron.","Según Arguello, la sanción no tuvo nada que ver con cómo manejó: alega que el director de carrera simplemente no lo quiere porque «cotorrea bien sarra».","Dirección de carrera no ha respondido. Mientras tanto, Mao Zedong arranca último en constructores y el campeón llega a Mónaco, donde ganó en la Temporada 1, con ganas de cobrárselas."]},
- {tag:"Desde la pista · C1",cr:true,real:true,p:"JN",t:"Nájera, de la pole al cuarto lugar en su debut",b:["El sorteo le dio a Javier Nájera la pole en su primera carrera. Perdió la punta en la arrancada, pero sostuvo el ritmo toda la tarde y terminó cuarto con 12 puntos.","Gutiérrez fue sexto en su estreno, después de que Mazato lo rebasara en la última vuelta, y Gracia cerró séptimo."]}
-],
-2:[
- {tag:"Desde la pista · C2",cr:true,real:true,p:"AG",t:"Gutiérrez gana en Mónaco en apenas su segunda carrera",b:["Alan Gutiérrez salió cuarto, ganó tres lugares y cruzó la meta con 9 segundos de ventaja sobre Nájera, que había arrancado desde la pole. Marcó 7:14.922 en las cinco vueltas.","Con 33 puntos, el debutante de Chang ya es líder del campeonato, dos por delante de Salcido. Y lo hizo con el auto de Mao Zedong, el equipo del hombre que dice que le robaron."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"ES",t:"Silva, descalificado por límites de pista en Mónaco",b:["El ganador de Chang duró dos vueltas: dirección de carrera lo descalificó por límites de pista y se fue del Principado sin puntos.","Silva cae al quinto lugar con 25 puntos. Macrohard se salva gracias a Nájera, segundo en la carrera, y sigue al frente de constructores con 55."]},
- {tag:"Desde la pista · C2",cr:true,real:true,spice:true,p:"SA",t:"Arguello: de último a quinto… y otros 5 segundos",b:["Saul Arguello arrancó octavo, remontó tres lugares y cruzó quinto, aunque otra vez con sanción: 5 segundos más a su colección. Esta vez no le costó posiciones.","Laborin también recibió 5 segundos y aun así conservó el tercer lugar. Ya van 20 segundos de sanciones en dos carreras para los pilotos de la Temporada 1."]},
- {tag:"Desde la pista · C2",cr:true,real:true,p:"MG",t:"Gracia firma la vuelta más rápida… y se queda sin el punto",b:["Moisés Gracia marcó 1:22.688, la mejor vuelta de la carrera, pero terminó sexto y el punto extra solo cuenta para el top 4.","Mazato no completó ni una vuelta: daños terminales y abandono. Salcido, cuarto, sostiene a Los Caballeros con 41 puntos."]}
-],
-3:[
- {tag:"Desde la pista · C3",cr:true,real:true,p:"GM",t:"Mazato gana por primera vez: pole, victoria y vuelta rápida en Sachsenring",b:["Guillermo Mazato arrancó primero, nunca soltó la punta y ganó con 14.9 segundos de ventaja. Además marcó la vuelta más rápida, 1:05.120: 26 puntos de un solo golpe.","Es su primera victoria en la Liga GPA, una carrera después de abandonar en Mónaco sin completar una vuelta. Por fin, el «MAX» del traje significó máximo puntaje."]},
- {tag:"Desde la pista · C3",cr:true,real:true,p:"AG",t:"Gutiérrez suma otro segundo lugar y se escapa en el campeonato",b:["Alan Gutiérrez salió tercero y terminó segundo. Con 51 puntos, ya le saca 11 a Laborin, su perseguidor más cercano.","Mao Zedong toma la punta de constructores con 77 puntos; Los Caballeros quedan segundos con 73."]},
- {tag:"Desde la pista · C3",cr:true,real:true,p:"MG",t:"Gracia, de sexto a su primer podio",b:["Moisés Gracia arrancó sexto, ganó tres lugares y subió al podio por primera vez en la liga.","Laborin, su compañero en Optura, salió último y remontó hasta el quinto lugar: ya es segundo en el campeonato con 40 puntos."]},
- {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"SA",t:"Arguello completa tres de tres: otra carrera, otros 5 segundos",b:["Saul Arguello salió séptimo, cruzó cuarto y, como ya es costumbre, con sanción incluida: 5 segundos que esta vez no le costaron el lugar.","Ya suma 20 segundos de sanciones en tres carreras. En el paddock dicen que el director de carrera ya se aprendió su número de memoria."]},
- {tag:"Desde la pista · C3",cr:true,real:true,spice:true,p:"ES",t:"Pesadilla de Macrohard en Sachsenring",b:["Nájera arrancó cuarto y terminó sexto; Silva salió quinto y cerró la carrera en el último lugar.","Macrohard cae del primero al cuarto lugar en constructores. Salcido también tuvo una tarde difícil: salió segundo y terminó séptimo."]}
-],
-4:[
- {tag:"Desde la pista · C4",cr:true,real:true,p:"GM",t:"Mazato, dos de dos: gana en Virginia y es nuevo líder",b:["Guillermo Mazato salió segundo, le quitó la punta a Silva en la segunda vuelta y ganó con 14.9 segundos de ventaja. Otra vez con vuelta rápida: 26 puntos por segunda carrera seguida.","Con 62 puntos, Mazato pasa a liderar el campeonato, tres por delante de Gutiérrez y cuatro sobre Laborin."]},
- {tag:"Desde la pista · C4",cr:true,real:true,p:"JL",t:"Doblete de Optura en el podio",b:["José Laborin terminó segundo y Moisés Gracia tercero: los dos pilotos de Optura subieron juntos al podio por primera vez.","Laborin queda a cuatro puntos del liderato y Optura sube al segundo lugar de constructores con 102 puntos."]},
- {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"SA",t:"Arguello cruza segundo… y otra vez 10 segundos",b:["Saul Arguello rodó segundo casi toda la carrera y así cruzó la meta. Pero la sanción llegó otra vez: 10 segundos por un choque en la primera curva de la primera vuelta. Terminó séptimo.","Cuatro carreras, cuatro sanciones: ya suma 30 segundos. Mao Zedong cae al tercer lugar de constructores."]},
- {tag:"Desde la pista · C4",cr:true,real:true,p:"CS",t:"A la tercera fue la vencida en Virginia",b:["La carrera tuvo que arrancar tres veces: en los dos primeros intentos, Salcido quedó fuera en la primera vuelta y se reinició.","En el intento bueno terminó cuarto. Con la victoria de Mazato, Los Caballeros lideran constructores con 111 puntos."]},
- {tag:"Desde la pista · C4",cr:true,real:true,spice:true,p:"ES",t:"Silva, de la pole al último lugar",b:["Emir Silva arrancó primero y peleó la punta con Mazato en la primera vuelta, pero se fue cayendo hasta terminar octavo, a 49 segundos.","Lleva tres carreras seguidas entre la descalificación y el último lugar. Macrohard es último en constructores con 81 puntos."]}
-],
-5:[
- {tag:"Desde la pista · C5",cr:true,real:true,p:"SA",t:"Arguello gana en Valencia… y esta vez sin sanción",b:["Saul Arguello salió séptimo, remontó seis lugares y ganó por apenas 0.280 segundos sobre Salcido. Después de cuatro carreras seguidas con sanción, esta vez dirección de carrera no le sumó nada.","Es su primera victoria de la Temporada 2: sube al sexto lugar con 57 puntos y empuja a Mao Zedong al segundo lugar de constructores."]},
- {tag:"Desde la pista · C5",cr:true,real:true,spice:true,p:"JL",t:"Laborin, de la pole al último lugar",b:["José Laborin arrancó primero, pero terminó octavo con una sanción de 10 segundos.","Se queda con 4 puntos y cae al quinto lugar del campeonato, a ocho del líder."]},
- {tag:"Desde la pista · C5",cr:true,real:true,p:"CS",t:"Final de foto: cinco autos en dos segundos y medio",b:["Salcido cruzó a 0.280 del ganador, Nájera a 1.187, Silva a 1.399 (con 5 segundos de sanción incluidos) y Gracia a 2.428.","Salcido queda a tres puntos de su compañero Mazato, que sigue líder con 70 aunque terminó sexto. Los Caballeros suman 137 en constructores."]},
- {tag:"Desde la pista · C5",cr:true,real:true,p:"MG",t:"Gracia, otra vuelta rápida sin premio",b:["Moisés Gracia marcó 1:47.138, la vuelta más rápida de Valencia, pero terminó quinto y otra vez se quedó sin el punto extra, que solo cuenta para el top 4.","Ya son dos vueltas rápidas para Gracia en la temporada, las dos fuera de los puntos de bono. La carrera, además, tuvo varios reinicios antes de la salida buena."]},
- {tag:"Polémica · C5",cr:true,real:true,spice:true,p:"SA",t:"Los directivos le quitan un punto a Arguello",b:["Ni la victoria en Valencia le duró completa a Saul Arguello: los directivos de la liga decidieron restarle un punto en el campeonato. Se queda con 56.","Arguello tiene su propia versión: asegura que el castigo no tiene nada que ver con la pista, sino con un comentario que dejó en una publicación de la hija de uno de los directivos. La directiva no ha querido opinar."]}
-],
-6:[
- {tag:"Desde la pista · C6",cr:true,real:true,p:"JL",t:"Laborin gana en Grobnik y es nuevo líder del campeonato",b:["José Laborin ganó en Grobnik su primera carrera de la Temporada 2. Incluso con el punto que le quitaron, suma 24 y pasa a liderar el campeonato con 86, uno por delante de Salcido.","Gracia terminó tercero: Optura metió a sus dos pilotos en el podio y sube a 155 en constructores."]},
- {tag:"Desde la pista · C6",cr:true,real:true,spice:true,p:"JL",t:"Laborin, sancionado con un punto por el accidente de la curva 3",b:["Dirección de carrera le restó un punto a Laborin por provocar un accidente en la curva 3 de la primera vuelta.","En la misma carrera, Nájera y Gutiérrez no terminaron: Macrohard y Mao Zedong se quedaron sin puntos de uno de sus pilotos."]},
- {tag:"Desde la pista · C6",cr:true,real:true,p:"CS",t:"Salcido, segundo otra vez y a un punto del liderato",b:["Carlos Salcido sumó su tercer segundo lugar de la temporada y se queda a un punto de Laborin.","Con Mazato quinto, Los Caballeros siguen al frente de constructores con 165 puntos."]},
- {tag:"Desde la pista · C6",cr:true,real:true,p:"ES",t:"Silva marca la vuelta rápida… y se queda sin el punto",b:["Emir Silva firmó la vuelta más rápida de Grobnik, 1:09.2, pero terminó sexto y el punto extra solo cuenta para el top 4.","Él y Arguello corrieron sin derecho a reinicio y los dos terminaron la carrera: Arguello fue cuarto."]},
- {tag:"Comunicado",real:true,p:"JL",t:"Grobnik se pospone",b:["La carrera 6 en Grobnik se pospuso por falta de preparativos, después de varias salidas canceladas en la primera vuelta.","Se correrá en una nueva fecha. El campeonato sigue como quedó después de Valencia."]},
- {tag:"Sanción",real:true,spice:true,p:"SA",t:"Arguello pierde 2 puntos más; él y Silva, sin reinicio en la próxima carrera",b:["Dirección de carrera le restó otros 2 puntos a Saul Arguello por sus incidentes en la primera vuelta de los intentos de Grobnik. Con el punto que ya le habían quitado los directivos, se queda con 54.","Además, Arguello y Emir Silva no tendrán derecho a reinicio en la siguiente competición: si se salen o chocan, la carrera sigue sin ellos."]}
-],
-7:[
- {tag:"Desde la pista · C7",cr:true,real:true,p:"ES",t:"Silva gana en Barbagallo con vuelta rápida",b:["Emir Silva salió tercero, tomó la punta en la arrancada y no la soltó: ganó por un segundo sobre Laborin y marcó la vuelta más rápida, 0:44.325. Son 26 puntos y su segunda victoria de la temporada.","Macrohard sube al tercer lugar de constructores con 152 puntos, dos por delante de Mao Zedong."]},
- {tag:"Desde la pista · C7",cr:true,real:true,p:"JL",t:"Laborin, segundo por un segundo, amplía su ventaja",b:["José Laborin terminó a un segundo de Silva y suma 104 puntos. Ya le saca 11 a Salcido, que fue sexto.","Gutiérrez volvió al podio en tercero y Mazato fue cuarto, a tres segundos del ganador. Los siete primeros llegaron en menos de siete segundos."]},
- {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Advertencia para Silva por un contacto con Arguello",b:["Hubo contacto entre Silva y Arguello, pero dirección de carrera determinó que no fue decisivo y solo le dio una advertencia a Silva.","Arguello salió desde la pole y terminó último, a 41 segundos. Mao Zedong cae al cuarto lugar de constructores."]},
- {tag:"Desde la pista · C7",cr:true,real:true,p:"GM",t:"Barbagallo necesitó cinco salidas",b:["La carrera se reinició cuatro veces antes de la salida buena: en los intentos anteriores, la punta pasó por Laborin, Salcido, Silva y Arguello.","En el intento válido, Arguello arrancó primero, con Gutiérrez y Silva detrás."]}
-],
-8:[
- {tag:"Desde la pista · C8",cr:true,real:true,p:"JL",t:"Laborin gana en Norisring saliendo desde el último lugar",b:["José Laborin arrancó octavo, remontó siete lugares y ganó con 3.6 segundos de ventaja. Es su segunda victoria de la temporada.","Con 129 puntos, le saca 21 a Mazato cuando quedan dos carreras."]},
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"SA",t:"Arguello, segundo… con otros 5 segundos",b:["Saul Arguello salió cuarto, llegó a tomar la punta y terminó segundo. Dirección de carrera le sumó 5 segundos, pero esta vez no le costaron el lugar.","Ya suma 35 segundos de sanciones de tiempo en la temporada."]},
- {tag:"Desde la pista · C8",cr:true,real:true,p:"GM",t:"Mazato, tercero con vuelta rápida y segundo en el campeonato",b:["Guillermo Mazato terminó tercero y marcó la vuelta más rápida, 0:43.832: su tercera de la temporada.","Con 108 puntos supera a su compañero Salcido, que fue cuarto, y queda como el principal perseguidor de Laborin."]},
- {tag:"Desde la pista · C8",cr:true,real:true,p:"CS",t:"Constructores al rojo vivo: un punto separa a Los Caballeros de Optura",b:["Los Caballeros suman 213 puntos y Optura 212. Con dos carreras por delante, el título de constructores se decide en Las Vegas y Qiddiya.","Mao Zedong (172) y Macrohard (168) quedan lejos de la pelea."]},
- {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"ES",t:"Silva, 15 segundos de sanción; Gutiérrez, a una vuelta",b:["Emir Silva recibió 15 segundos de sanción y cayó al séptimo lugar. Nájera salió desde la pole y terminó quinto.","Gutiérrez cerró la clasificación a una vuelta del ganador."]}
-],
-9:[
- {tag:"Desde la pista · C9",cr:true,real:true,p:"ES",t:"Silva gana Las Vegas de punta a punta y con vuelta rápida",b:["Emir Silva salió desde la pole, nunca soltó la punta y ganó con 6.1 segundos de ventaja. Además marcó la vuelta más rápida, 1:45.905: 26 puntos.","Es su tercera victoria de la temporada, la mayor cantidad de la parrilla. Macrohard pasa al tercer lugar de constructores."]},
- {tag:"Desde la pista · C9",cr:true,real:true,p:"JL",t:"Revocan la sanción a Laborin: sube al tercer lugar",b:["Laborin cruzó la meta con 5 segundos de sanción que lo dejaban sexto, pero el equipo de análisis post carrera la revocó: determinó que el accidente no se pudo evitar. Sin esos 5 segundos queda tercero.","Con 144 puntos, llega a Qiddiya con 21 de ventaja sobre Salcido: le basta con terminar entre los siete primeros para ser campeón."]},
- {tag:"Desde la pista · C9",cr:true,real:true,p:"CS",t:"Salcido, segundo; Los Caballeros mantienen la punta en constructores",b:["Carlos Salcido terminó segundo y sigue como el único que todavía puede alcanzar a Laborin. Mazato fue cuarto.","Los Caballeros suman 243 puntos y llegan a la final con 8 de ventaja sobre Optura."]},
- {tag:"Desde la pista · C9",cr:true,real:true,spice:true,p:"SA",t:"Arguello, de segundo a séptimo con otros 5 segundos",b:["Saul Arguello arrancó segundo, pero terminó séptimo con una nueva sanción de 5 segundos. Ya suma 40 segundos de sanciones de tiempo en la temporada.","Nájera también tuvo una tarde difícil: salió cuarto y terminó último, a casi un minuto."]}
-],
-10:[
- {tag:"Desde la pista · C10",cr:true,real:true,p:"JL",t:"¡José Laborin, campeón de la Temporada 2!",b:["José Laborin terminó tercero en Qiddiya y se coronó campeón con 159 puntos, 28 por delante de Salcido.","Cerró la temporada con dos victorias, en Grobnik y Norisring, y ocho podios en diez carreras: nadie subió al podio tantas veces en una temporada de la Liga GPA."]},
- {tag:"Desde la pista · C10",cr:true,real:true,p:"MG",t:"Optura, primer campeón de constructores de la historia",b:["Optura llegó a la final ocho puntos detrás de Los Caballeros y la ganó: Laborin fue tercero, Gracia quinto, y Mazato abandonó por daños terminales.","El equipo de Laborin y Gracia termina con 260 puntos, nueve más que Los Caballeros (251)."]},
- {tag:"Desde la pista · C10",cr:true,real:true,p:"SA",t:"Arguello gana la gran final",b:["Saul Arguello salió sexto y ganó en Qiddiya por 1.3 segundos sobre Nájera. Es su segunda victoria de la temporada.","Con 25 puntos más, sube al cuarto lugar del campeonato y Mao Zedong cierra tercero en constructores."]},
- {tag:"Desde la pista · C10",cr:true,real:true,p:"JN",t:"Nájera cierra con segundo lugar y vuelta rápida",b:["Javier Nájera terminó segundo y marcó la vuelta más rápida de la final, 2:26.021: 19 puntos para despedir la temporada.","Silva, que salió segundo, terminó séptimo con 5 segundos de sanción. Salcido fue sexto y se queda con el subcampeonato."]}
-]};
+/* Una lista por número de carrera; se llena conforme se corre la temporada */
+const PISTA={};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
  (w,t)=>`${w} conquista ${t}`,
@@ -1156,71 +1070,20 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
- 10:[
-  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Le basta con terminar séptimo, pero Laborin no viene a cuidar el campeonato: viene a cerrar la temporada ganando.",loca:"Laborin se corona campeón.",lok:true},
-  {r:"CC",win:"ES",pod:["ES","CS","JL"],t:"Silva ganó dos de las últimas tres con vuelta rápida. En los 8.16 km de Qiddiya, el ritmo manda.",loca:"Silva gana y se lleva la vuelta rápida.",lok:false},
-  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido necesita ganar y que Laborin se quede fuera de los siete primeros. Yo creo en los milagros… y en Los Caballeros campeones de constructores.",loca:"Los Caballeros ganan el título de constructores.",lok:false},
-  {r:"TR",win:"MG",pod:["MG","AG","SA"],t:"Gracia todavía no gana. Nunca saben lo que voy a poner: cierra la temporada con su primera victoria.",loca:"Gracia termina por delante de Laborin.",lok:false}
- ],
- 9:[
-  {r:"LT",win:"JL",pod:["JL","GM","CS"],t:"Dos victorias en tres carreras: Laborin está imparable. En Las Vegas puede dejar el campeonato casi decidido.",loca:"Laborin llega a Qiddiya con más de 26 puntos de ventaja.",lok:false},
-  {r:"CC",win:"GM",pod:["GM","JL","CS"],t:"Mazato ya lleva tres vueltas rápidas. Los números dicen que es el más rápido de la parrilla y en las rectas de Las Vegas eso pesa.",loca:"Mazato hace su cuarta vuelta rápida.",lok:false},
-  {r:"VC",win:"CS",pod:["CS","JL","GM"],t:"Los Caballeros mandan por un punto en constructores y Salcido sabe que su victoria tiene que llegar ahora.",loca:"Los Caballeros salen de Las Vegas al frente de constructores.",lok:true},
-  {r:"TR",win:"AG",pod:["AG","ES","SA"],t:"Gutiérrez terminó a una vuelta en Norisring. Nunca saben lo que voy a poner: en Las Vegas pasa de último a primero.",loca:"Mao Zedong suma más puntos que Optura.",lok:false}
- ],
- 8:[
-  {r:"LT",win:"JL",pod:["JL","ES","CS"],t:"Laborin suma podios sin parar y ya le saca 11 puntos a Salcido. En Norisring, el urbano más corto del calendario, el líder manda.",loca:"Laborin amplía su ventaja en el campeonato.",lok:true},
-  {r:"CC",win:"ES",pod:["ES","JL","GM"],t:"Silva ganó con vuelta rápida y, cuando aparece su ritmo, nadie lo alcanza. Los números dicen que va por la segunda seguida.",loca:"Silva repite vuelta rápida.",lok:false},
-  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido tiene que ganar ya o se le escapa el campeonato. En Los Caballeros dicen que esta vez sí.",loca:"Salcido sale de Norisring como líder del campeonato.",lok:false},
-  {r:"TR",win:"SA",pod:["SA","MG","JN"],t:"Arguello terminó último en Australia. Nunca saben lo que voy a poner: en Norisring, el campeón despierta.",loca:"Arguello termina en el top 4.",lok:true}
- ],
- 7:[
-  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Laborin ganó y es líder. En Barbagallo, el circuito más corto del calendario, la presión de defender el liderato pesa más que nunca.",loca:"Laborin termina sin sanción.",lok:true},
-  {r:"CC",win:"CS",pod:["CS","JL","GM"],t:"Salcido lleva tres segundos lugares y está a un punto del liderato. Los números dicen que su victoria tiene que llegar.",loca:"Salcido gana su primera carrera.",lok:false},
-  {r:"VC",win:"MG",pod:["MG","JL","CS"],t:"Gracia ya lleva tres podios y dos vueltas rápidas. El chisme en Optura es que ya no quiere ser el segundo piloto.",loca:"Gracia por fin se lleva el punto de vuelta rápida.",lok:false},
-  {r:"TR",win:"AG",pod:["AG","JN","ES"],t:"Gutiérrez y Nájera no terminaron en Grobnik. Nunca saben lo que voy a poner: en Australia regresan.",loca:"Mao Zedong y Macrohard suman 20 puntos o más cada uno.",lok:false}
- ],
- 6:[
-  {r:"LT",win:"SA",pod:["SA","CS","GM"],t:"Arguello por fin ganó sin sanción. Cuando el campeón se suelta, no hay quien lo pare.",loca:"Arguello repite victoria.",lok:false},
-  {r:"CC",win:"CS",pod:["CS","JN","GM"],t:"Salcido terminó a 0.280 de la victoria y está a tres del liderato. Los números dicen que su primera victoria está cerca.",loca:"Los cinco primeros terminan separados por menos de 3 segundos.",lok:null},
-  {r:"VC",win:"JN",pod:["JN","CS","SA"],t:"Nájera nunca ha terminado fuera del top 6 y ya lleva dos podios. El chisme en Macrohard es que ya es el piloto número uno.",loca:"Nájera termina por delante de Mazato.",lok:false},
-  {r:"TR",win:"JL",pod:["JL","MG","ES"],t:"Laborin salió de la pole y terminó último. Nunca saben lo que voy a poner: en Grobnik se desquita.",loca:"Optura mete a sus dos pilotos en el top 3.",lok:true}
- ],
- 5:[
-  {r:"LT",win:"GM",pod:["GM","JL","AG"],t:"Dos victorias seguidas y dos vueltas rápidas. En las 22 curvas de Valencia, Mazato llega como el piloto del momento.",loca:"Mazato hace su tercera vuelta rápida seguida.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","GM","MG"],t:"Laborin está a cuatro puntos del liderato y suma podios sin errores. En un urbano, la precisión vale más que la velocidad.",loca:"Laborin sale de Valencia como líder del campeonato.",lok:false},
-  {r:"VC",win:"GM",pod:["GM","CS","JL"],t:"Le atiné a Mazato y no me bajo de la racha. Los Caballeros mandan en constructores y el chisme dice que ya encargaron otro trofeo.",loca:"Arguello termina una carrera sin sanción.",lok:true},
-  {r:"TR",win:"ES",pod:["ES","JN","SA"],t:"Silva lleva tres carreras al fondo. Nunca saben lo que voy a poner: Valencia es urbano y ahí ganó en la Temporada 1.",loca:"Macrohard suma más puntos que cualquier otro equipo.",lok:false}
- ],
- 4:[
-  {r:"LT",win:"AG",pod:["AG","GM","JL"],t:"Dos segundos lugares y una victoria: Gutiérrez es el piloto más regular de la temporada. En los 5.25 km de Virginia no hay espacio para errores.",loca:"Mao Zedong mete a sus dos pilotos en el podio.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","AG","MG"],t:"Laborin salió último en Sachsenring y terminó quinto. Con una salida normal, el cronómetro dice que pelea la victoria.",loca:"El ganador remonta al menos tres lugares desde su salida.",lok:false},
-  {r:"VC",win:"GM",pod:["GM","CS","AG"],t:"Primer triunfo de Mazato y el chisme en Los Caballeros es que Salcido ya pidió el mismo setup. Yo me subo a la racha.",loca:"Los Caballeros hacen el 1-2.",lok:false},
-  {r:"TR",win:"MG",pod:["MG","SA","ES"],t:"Gracia ya subió al podio. Nunca saben lo que voy a poner: ahora va por la victoria.",loca:"Silva termina en el top 4.",lok:false}
- ],
- 3:[
-  {r:"LT",win:"AG",pod:["AG","CS","JN"],t:"Gutiérrez ganó en Mónaco sin una sola sanción. Cuando un novato aprende tan rápido, no hay que soltarlo.",loca:"Gutiérrez repite podio.",lok:true},
-  {r:"CC",win:"CS",pod:["CS","JL","AG"],t:"Los números no mienten: Salcido lleva un segundo y un cuarto, y nadie suma tan parejo. En Sachsenring premia la constancia.",loca:"Ningún piloto recibe sanción.",lok:false},
-  {r:"VC",win:"JN",pod:["JN","AG","CS"],t:"Nájera salió de la pole y fue segundo; el chisme dice que ya le sacó ventaja a su compañero en el garaje de Macrohard.",loca:"Nájera termina por delante de Silva.",lok:true},
-  {r:"TR",win:"ES",pod:["ES","SA","GM"],t:"Silva ganó en Chang y lo descalificaron en Mónaco. Nunca saben lo que voy a poner, y él tampoco sabe lo que va a hacer.",loca:"Silva gana y se lleva la vuelta rápida.",lok:false}
- ],
- 2:[
-  {r:"LT",win:"CS",pod:["CS","ES","JL"],t:"Salcido salió de Chang con 19 puntos y la vuelta rápida. En Mónaco casi no se rebasa, y él ya sabe lo que es subir al podio en el Principado.",loca:"Arguello termina la carrera sin sanciones.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","ES","CS"],t:"Mónaco es de cronómetro y paciencia. Laborin fue tercero en Chang sin un solo error, y en el urbano más lento del año la regularidad paga.",loca:"El ganador arranca desde la pole.",lok:false},
-  {r:"VC",win:"ES",pod:["ES","CS","JN"],t:"Le atiné a Silva en Chang y no lo suelto. Macrohard ya manda en constructores y dicen que Silva ya se aprendió de memoria los muros del Principado.",loca:"Macrohard vuelve a meter a sus dos pilotos en el top 4.",lok:false},
-  {r:"TR",win:"SA",pod:["SA","GM","MG"],t:"Arguello terminó octavo y sancionado. ¿Y qué? Ganó en Mónaco la temporada pasada. Nunca saben lo que voy a poner.",loca:"Gracia termina por delante de su compañero Laborin.",lok:false}
- ],
  1:[
-  {r:"LT",win:"SA",pod:["SA","ES","JL"],t:"El campeón llega con el número 1 y ahora con un equipo detrás. En el arranque de temporada manda la experiencia.",loca:"Un debutante sube al podio en su primera carrera.",lok:false},
-  {r:"CC",win:"JL",pod:["JL","SA","ES"],t:"Laborin perdió el título por dos puntos y eso no se olvida. Con el nuevo reparto de puntos, cada error pesa el doble.",loca:"Optura hace el 1-2 en Chang.",lok:false},
-  {r:"VC",win:"ES",pod:["ES","JN","GM"],t:"Campeona de los Picks y no pienso soltar mi corona. Silva ganó más carreras que nadie y ahora tiene compañero para cubrirle la espalda.",loca:"Silva y Nájera terminan juntos en el podio.",lok:false},
-  {r:"TR",win:"CS",pod:["CS","GM","AG"],t:"Nunca saben lo que voy a poner, y abro el año con Salcido. Ya me dio un podio en Sebring y Los Caballeros llegan con hambre.",loca:"Los ocho pilotos terminan la carrera.",lok:true}
+  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"El campeón defiende el número 1 con el mismo equipo que ganó constructores. Optura arranca como el rival a vencer.",loca:"Optura suma más puntos que cualquier otro equipo.",lok:null},
+  {r:"CC",win:"GM",pod:["GM","JL","CS"],t:"Mazato marcó tres vueltas rápidas en la Temporada 2. Si termina las carreras, los números dicen que es el más rápido de la parrilla.",loca:"Mazato hace la vuelta rápida.",lok:null},
+  {r:"VC",win:"ES",pod:["ES","JL","SA"],t:"Imparcial como siempre: Silva fue el que más carreras ganó en la Temporada 2. Que nadie diga nada.",loca:"Silva termina en el podio.",lok:null},
+  {r:"TR",win:"SA",pod:["SA","JN","AG"],t:"Arguello ganó la última carrera del año y ya no está el director que lo traía en la mira. Nunca saben lo que voy a poner.",loca:"Arguello termina sin sanción.",lok:null}
  ]
-};/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
+};
+/* ======== AVISOS: noticias de la organización antes de una carrera (clave = número de carrera) ======== */
 const AVISOS={
- 1:[{tag:"Pretemporada",real:true,p:"SA",t:"Arranca la Temporada 2: ocho pilotos, cuatro equipos y dos coronas",b:["La Liga GPA vuelve más grande. Después de una Temporada 1 que se decidió por dos puntos en Sebring, el campeonato pasa de cinco a ocho pilotos y estrena formato por equipos.","Ahora hay dos títulos en juego: el de pilotos y el de constructores, que suma los puntos de los dos pilotos de cada equipo.","El reparto de puntos también cambia al estilo F1: 25, 18, 15, 12, 10, 8, 6 y 4 del primero al octavo, más un punto por la vuelta rápida si ese piloto termina en el top 4.","Saul Arguello defiende la corona; Laborin, Silva, Salcido y Mazato llegan con cuentas pendientes."]},
-{tag:"Fichajes",real:true,p:"MG",t:"Bienvenidos Gracia, Nájera y Gutiérrez",b:["Tres pilotos nuevos llegan a la parrilla. Moisés Gracia corre con José Laborin en Optura; Javier Nájera, con Emir Silva en Macrohard, y Alan Gutiérrez, con el campeón Saul Arguello en Mao Zedong.","Carlos Salcido y Guillermo Mazato forman Los Caballeros, el único equipo con los dos pilotos de la Temporada 1. Salcido ya se puso los colores de su compañero.","Cada pareja comparte color y monoplaza: el título de constructores se pelea en equipo."]},
- {tag:"Calendario",real:true,p:"ES",t:"Chang abre la Temporada 2 y Qiddiya la cierra",b:["La Liga GPA presentó el calendario: diez fechas, cuatro urbanas y seis permanentes, todas con trazado completo.","Arranca en Chang, Tailandia, y sigue por Mónaco, Sachsenring, Virginia, Valencia, Grobnik, Barbagallo, Norisring y Las Vegas. La gran final será en Qiddiya, Arabia Saudita: 8.16 km, el circuito más largo de la historia de la liga.","Siete sedes son nuevas: Mónaco, Valencia y Norisring repiten, y Las Vegas por fin tendrá su carrera después de quedarse fuera de la Temporada 1. Silva ya pidió el mapa de los muros de cada una."]}]
+ 1:[{tag:"Pretemporada",real:true,p:"JL",t:"Arranca la Temporada 3: mismos equipos, reglas nuevas",b:["José Laborin defiende el título de pilotos y Optura el de constructores. Los cuatro equipos repiten alineación: Optura (Laborin y Gracia), Los Caballeros (Mazato y Salcido), Mao Zedong (Arguello y Gutiérrez) y Macrohard (Silva y Nájera).","Llegan tres reglas nuevas. El VAR revisa los choques en la misma vuelta en que ocurren; después de la carrera solo evalúa revocar sanciones o sancionar una acción, y si el causante le provocó un DNF a otro piloto, la sanción es de tiempo, con un mínimo de 3 segundos.","Los reinicios por piloto solo se permiten antes de que el líder cruce a la vuelta 3, y en las últimas tres carreras se desactiva la línea de trazado del juego."]},
+ {tag:"Dirección de carrera",real:true,spice:true,p:"SA",t:"Cambio de director de carrera: llega Don Armando",b:["La Liga GPA cambió de director de carrera ante la presión mediática que generaron los comentarios de Saul Arguello durante la Temporada 2.","El nuevo director será Don Armando. Arguello, que cerró la temporada pasada con siete sanciones de tiempo y tres puntos menos, ya sabe a quién reclamarle."]},
+ {tag:"Rumor",real:true,spice:true,p:"ES",t:"¿Silva y Vale Chisme, algo más que entrevistas?",b:["En el paddock se dice que Emir Silva empezó a salir con Vale Chisme, de Paddock Rosa, con la esperanza de que eso le ayude a ganar la Temporada 3.","Ninguno de los dos lo ha confirmado. Vale Chisme, campeona de Paddock Picks dos temporadas seguidas, asegura que sus pronósticos siguen siendo imparciales."]},
+ {tag:"Festejo",real:true,p:"MG",t:"Optura festeja el título llenando su auto de palomitas",b:["Para celebrar el campeonato de constructores, el equipo de Laborin y Gracia llenó su monoplaza de palomitas.","En el taller juran que el auto estará limpio para la primera carrera. En el paddock no todos están tan seguros."]},
+ {tag:"Rumor",real:true,p:"GM",t:"Patrocinadores fuertes, en la mira para la Temporada 4",b:["Se rumora que para la Temporada 4 llegarían patrocinadores muy fuertes a la Liga GPA.","Por ahora no hay nombres confirmados, pero los equipos ya empezaron a hacer espacio en los autos para los logotipos."]}]
 };const PR_PTS={win:3,pod:1,loca:2};
 let prSel=null;
 function prScore(race,x){const r=REAL[race-1];if(!r)return null;
@@ -1243,7 +1106,7 @@ function renderPronos(){
     ${s?`<div class="prres"><span class="${s.okW?"y":"n"}">${s.okW?"✓ Le atinó al ganador":"✗ Falló el ganador"}</span><span>${s.pod}/3 en el podio</span>${x.lok!=null?`<span class="${x.lok?"y":"n"}">${x.lok?"✓ Efecto Safety Car":"✗ Sin Safety Car"}</span>`:""}<span class="t">+${s.pts} pts</span></div>`:""}</article>`}).join("");
   const tab=Object.keys(REPORT).map(k=>{let pts=0,aw=0,n=0;Object.keys(PRONOS).forEach(r=>{const x=PRONOS[r].find(y=>y.r===k);const s=x&&prScore(+r,x);if(s){pts+=s.pts;aw+=s.okW?1:0;n++;}});return {k,pts,aw,n}}).sort((a,b)=>b.pts-a.pts||b.aw-a.aw);
   const graded=tab.some(x=>x.n);
-  $("#prtab").innerHTML=`<h3>Tabla de los Picks</h3><p>${graded?"Puntos por pronósticos acertados.":(()=>{const t0=PISTAS[Math.min(...Object.keys(PRONOS).map(Number))-1];return t0.tba?"Arranca con la primera carrera de la Temporada 2.":`Arranca en cuanto se corra ${esc(t0.n)}.`})()}</p><ol>${tab.map((x,i)=>`<li><span>${i+1}</span><span class="prav" style="--rc:${REPORT[x.k].c}">${REPORT[x.k].ini}</span><span>${esc(REPORT[x.k].n)}</span><strong>${x.pts}</strong></li>`).join("")}</ol><p class="rl">Ganador +${PR_PTS.win} · Piloto en podio +${PR_PTS.pod} · Safety Car +${PR_PTS.loca}</p>`;
+  $("#prtab").innerHTML=`<h3>Tabla de los Picks</h3><p>${graded?"Puntos por pronósticos acertados.":(()=>{const t0=PISTAS[Math.min(...Object.keys(PRONOS).map(Number))-1];return t0.tba?`Arranca con la primera carrera de la Temporada ${HOF.length+1}.`:`Arranca en cuanto se corra ${esc(t0.n)}.`})()}</p><ol>${tab.map((x,i)=>`<li><span>${i+1}</span><span class="prav" style="--rc:${REPORT[x.k].c}">${REPORT[x.k].ini}</span><span>${esc(REPORT[x.k].n)}</span><strong>${x.pts}</strong></li>`).join("")}</ol><p class="rl">Ganador +${PR_PTS.win} · Piloto en podio +${PR_PTS.pod} · Safety Car +${PR_PTS.loca}</p>`;
 }
 const prFit=()=>{const g=$("#prgrid");g.classList.remove("ovf");g.classList.toggle("ovf",g.scrollHeight>g.clientHeight+4)};
 window.addEventListener("resize",prFit);
@@ -1304,12 +1167,14 @@ function renderMapa(){
     const nx=!R[i],cur=i===R.length;
     P+=`<circle class="pin${nx?" nx":""}${cur?" on":""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${cur?6.5:5.5}"><title>C${i+1} · ${esc(PISTAS[i].n)}</title></circle>`});
   $("#mlines").innerHTML=L;$("#mpins").innerHTML=P;
+  $("#mlist").classList.toggle("empty",!ok.length);
+  if(!ok.length)$("#mlist").innerHTML=`<li class="mc nx" style="grid-template-columns:1fr"><span class="t">Calendario por anunciar</span><span class="d" style="color:var(--mute);font-weight:500">Las sedes aparecerán en el mapa en cuanto se anuncien.</span></li>`;
 }
 $("#mapa").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b&&b.dataset.p)ficha(b.dataset.p)});
 let NEWS=[];
 function renderNews(){
   const G=[];const nx=R.length+1;
-  if(mode==="real"&&AVISOS[nx])G.push({l:PISTAS[nx-1].tba?(nx===1?"Pretemporada · <b>Temporada 2</b>":`Rumbo a la carrera ${nx}`):`Rumbo a la carrera ${nx} · <b>${esc(PISTAS[nx-1].n)}</b>`,it:AVISOS[nx]});
+  if(mode==="real"&&AVISOS[nx])G.push({l:PISTAS[nx-1].tba?(nx===1?`Pretemporada · <b>Temporada ${HOF.length+1}</b>`:`Rumbo a la carrera ${nx}`):`Rumbo a la carrera ${nx} · <b>${esc(PISTAS[nx-1].n)}</b>`,it:AVISOS[nx]});
   for(let i=R.length-1;i>=0;i--)G.push({l:`Carrera ${i+1} · <b>${esc(PISTAS[i].n)}</b>`,it:[cronica(i),...(mode==="real"&&PISTA[i+1]?PISTA[i+1]:[]),...(mode==="real"&&AVISOS[i+1]?AVISOS[i+1]:[])]});
   G.push({l:"Más del paddock · <b>en broma</b>",it:HUMOR});
   NEWS=G.flatMap(g=>g.it);const H=window.__HEX;
