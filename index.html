@@ -838,7 +838,8 @@ const REAL=[
  {pos:{JL:5,MG:3,SA:4,AG:2,ES:8,JN:6,GM:1,CS:7},vr:"GM",vt:"1:05.120"},
  {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null},
  {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"},
- {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"}
+ {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"},
+ {pos:{JL:2,MG:7,SA:8,AG:3,ES:1,JN:5,GM:4,CS:6},vr:"ES",vt:"0:44.325"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1098,6 +1099,12 @@ const PISTA={
  {tag:"Desde la pista · C6",cr:true,real:true,p:"ES",t:"Silva marca la vuelta rápida… y se queda sin el punto",b:["Emir Silva firmó la vuelta más rápida de Grobnik, 1:09.2, pero terminó sexto y el punto extra solo cuenta para el top 4.","Él y Arguello corrieron sin derecho a reinicio y los dos terminaron la carrera: Arguello fue cuarto."]},
  {tag:"Comunicado",real:true,p:"JL",t:"Grobnik se pospone",b:["La carrera 6 en Grobnik se pospuso por falta de preparativos, después de varias salidas canceladas en la primera vuelta.","Se correrá en una nueva fecha. El campeonato sigue como quedó después de Valencia."]},
  {tag:"Sanción",real:true,spice:true,p:"SA",t:"Arguello pierde 2 puntos más; él y Silva, sin reinicio en la próxima carrera",b:["Dirección de carrera le restó otros 2 puntos a Saul Arguello por sus incidentes en la primera vuelta de los intentos de Grobnik. Con el punto que ya le habían quitado los directivos, se queda con 54.","Además, Arguello y Emir Silva no tendrán derecho a reinicio en la siguiente competición: si se salen o chocan, la carrera sigue sin ellos."]}
+],
+7:[
+ {tag:"Desde la pista · C7",cr:true,real:true,p:"ES",t:"Silva gana en Barbagallo con vuelta rápida",b:["Emir Silva salió tercero, tomó la punta en la arrancada y no la soltó: ganó por un segundo sobre Laborin y marcó la vuelta más rápida, 0:44.325. Son 26 puntos y su segunda victoria de la temporada.","Macrohard sube al tercer lugar de constructores con 152 puntos, dos por delante de Mao Zedong."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,p:"JL",t:"Laborin, segundo por un segundo, amplía su ventaja",b:["José Laborin terminó a un segundo de Silva y suma 104 puntos. Ya le saca 11 a Salcido, que fue sexto.","Gutiérrez volvió al podio en tercero y Mazato fue cuarto, a tres segundos del ganador. Los siete primeros llegaron en menos de siete segundos."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Advertencia para Silva por un contacto con Arguello",b:["Hubo contacto entre Silva y Arguello, pero dirección de carrera determinó que no fue decisivo y solo le dio una advertencia a Silva.","Arguello salió desde la pole y terminó último, a 41 segundos. Mao Zedong cae al cuarto lugar de constructores."]},
+ {tag:"Desde la pista · C7",cr:true,real:true,p:"GM",t:"Barbagallo necesitó cinco salidas",b:["La carrera se reinició cuatro veces antes de la salida buena: en los intentos anteriores, la punta pasó por Laborin, Salcido, Silva y Arguello.","En el intento válido, Arguello arrancó primero, con Gutiérrez y Silva detrás."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1127,11 +1134,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 8:[
+  {r:"LT",win:"JL",pod:["JL","ES","CS"],t:"Laborin suma podios sin parar y ya le saca 11 puntos a Salcido. En Norisring, el urbano más corto del calendario, el líder manda.",loca:"Laborin amplía su ventaja en el campeonato.",lok:null},
+  {r:"CC",win:"ES",pod:["ES","JL","GM"],t:"Silva ganó con vuelta rápida y, cuando aparece su ritmo, nadie lo alcanza. Los números dicen que va por la segunda seguida.",loca:"Silva repite vuelta rápida.",lok:null},
+  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido tiene que ganar ya o se le escapa el campeonato. En Los Caballeros dicen que esta vez sí.",loca:"Salcido sale de Norisring como líder del campeonato.",lok:null},
+  {r:"TR",win:"SA",pod:["SA","MG","JN"],t:"Arguello terminó último en Australia. Nunca saben lo que voy a poner: en Norisring, el campeón despierta.",loca:"Arguello termina en el top 4.",lok:null}
+ ],
  7:[
-  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Laborin ganó y es líder. En Barbagallo, el circuito más corto del calendario, la presión de defender el liderato pesa más que nunca.",loca:"Laborin termina sin sanción.",lok:null},
-  {r:"CC",win:"CS",pod:["CS","JL","GM"],t:"Salcido lleva tres segundos lugares y está a un punto del liderato. Los números dicen que su victoria tiene que llegar.",loca:"Salcido gana su primera carrera.",lok:null},
-  {r:"VC",win:"MG",pod:["MG","JL","CS"],t:"Gracia ya lleva tres podios y dos vueltas rápidas. El chisme en Optura es que ya no quiere ser el segundo piloto.",loca:"Gracia por fin se lleva el punto de vuelta rápida.",lok:null},
-  {r:"TR",win:"AG",pod:["AG","JN","ES"],t:"Gutiérrez y Nájera no terminaron en Grobnik. Nunca saben lo que voy a poner: en Australia regresan.",loca:"Mao Zedong y Macrohard suman 20 puntos o más cada uno.",lok:null}
+  {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Laborin ganó y es líder. En Barbagallo, el circuito más corto del calendario, la presión de defender el liderato pesa más que nunca.",loca:"Laborin termina sin sanción.",lok:true},
+  {r:"CC",win:"CS",pod:["CS","JL","GM"],t:"Salcido lleva tres segundos lugares y está a un punto del liderato. Los números dicen que su victoria tiene que llegar.",loca:"Salcido gana su primera carrera.",lok:false},
+  {r:"VC",win:"MG",pod:["MG","JL","CS"],t:"Gracia ya lleva tres podios y dos vueltas rápidas. El chisme en Optura es que ya no quiere ser el segundo piloto.",loca:"Gracia por fin se lleva el punto de vuelta rápida.",lok:false},
+  {r:"TR",win:"AG",pod:["AG","JN","ES"],t:"Gutiérrez y Nájera no terminaron en Grobnik. Nunca saben lo que voy a poner: en Australia regresan.",loca:"Mao Zedong y Macrohard suman 20 puntos o más cada uno.",lok:false}
  ],
  6:[
   {r:"LT",win:"SA",pod:["SA","CS","GM"],t:"Arguello por fin ganó sin sanción. Cuando el campeón se suelta, no hay quien lo pare.",loca:"Arguello repite victoria.",lok:false},
