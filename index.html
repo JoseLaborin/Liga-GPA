@@ -839,7 +839,8 @@ const REAL=[
  {pos:{JL:2,MG:3,SA:7,AG:6,ES:8,JN:5,GM:1,CS:4},vr:"GM",vt:null},
  {pos:{JL:8,MG:5,SA:1,AG:7,ES:4,JN:3,GM:6,CS:2},vr:"MG",vt:"1:47.138"},
  {pos:{JL:1,MG:3,SA:4,AG:"DNF",ES:6,JN:"DNF",GM:5,CS:2},vr:"ES",vt:"1:09.2"},
- {pos:{JL:2,MG:7,SA:8,AG:3,ES:1,JN:5,GM:4,CS:6},vr:"ES",vt:"0:44.325"}
+ {pos:{JL:2,MG:7,SA:8,AG:3,ES:1,JN:5,GM:4,CS:6},vr:"ES",vt:"0:44.325"},
+ {pos:{JL:1,MG:6,SA:2,AG:8,ES:7,JN:5,GM:3,CS:4},vr:"GM",vt:"0:43.832"}
 ];
 /* ===================================================================== */
 const DEMO=[
@@ -1105,6 +1106,13 @@ const PISTA={
  {tag:"Desde la pista · C7",cr:true,real:true,p:"JL",t:"Laborin, segundo por un segundo, amplía su ventaja",b:["José Laborin terminó a un segundo de Silva y suma 104 puntos. Ya le saca 11 a Salcido, que fue sexto.","Gutiérrez volvió al podio en tercero y Mazato fue cuarto, a tres segundos del ganador. Los siete primeros llegaron en menos de siete segundos."]},
  {tag:"Desde la pista · C7",cr:true,real:true,spice:true,p:"SA",t:"Advertencia para Silva por un contacto con Arguello",b:["Hubo contacto entre Silva y Arguello, pero dirección de carrera determinó que no fue decisivo y solo le dio una advertencia a Silva.","Arguello salió desde la pole y terminó último, a 41 segundos. Mao Zedong cae al cuarto lugar de constructores."]},
  {tag:"Desde la pista · C7",cr:true,real:true,p:"GM",t:"Barbagallo necesitó cinco salidas",b:["La carrera se reinició cuatro veces antes de la salida buena: en los intentos anteriores, la punta pasó por Laborin, Salcido, Silva y Arguello.","En el intento válido, Arguello arrancó primero, con Gutiérrez y Silva detrás."]}
+],
+8:[
+ {tag:"Desde la pista · C8",cr:true,real:true,p:"JL",t:"Laborin gana en Norisring saliendo desde el último lugar",b:["José Laborin arrancó octavo, remontó siete lugares y ganó con 3.6 segundos de ventaja. Es su segunda victoria de la temporada.","Con 129 puntos, le saca 21 a Mazato cuando quedan dos carreras."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"SA",t:"Arguello, segundo… con otros 5 segundos",b:["Saul Arguello salió cuarto, llegó a tomar la punta y terminó segundo. Dirección de carrera le sumó 5 segundos, pero esta vez no le costaron el lugar.","Ya suma 35 segundos de sanciones de tiempo en la temporada."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,p:"GM",t:"Mazato, tercero con vuelta rápida y segundo en el campeonato",b:["Guillermo Mazato terminó tercero y marcó la vuelta más rápida, 0:43.832: su tercera de la temporada.","Con 108 puntos supera a su compañero Salcido, que fue cuarto, y queda como el principal perseguidor de Laborin."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,p:"CS",t:"Constructores al rojo vivo: un punto separa a Los Caballeros de Optura",b:["Los Caballeros suman 213 puntos y Optura 212. Con dos carreras por delante, el título de constructores se decide en Las Vegas y Qiddiya.","Mao Zedong (172) y Macrohard (168) quedan lejos de la pelea."]},
+ {tag:"Desde la pista · C8",cr:true,real:true,spice:true,p:"ES",t:"Silva, 15 segundos de sanción; Gutiérrez, a una vuelta",b:["Emir Silva recibió 15 segundos de sanción y cayó al séptimo lugar. Nájera salió desde la pole y terminó quinto.","Gutiérrez cerró la clasificación a una vuelta del ganador."]}
 ]};
 const RX=[
  (w,t)=>`${w} manda en ${t}`,
@@ -1134,11 +1142,17 @@ const REPORT={
  VC:{n:"Vale Chisme",m:"Paddock Rosa",c:"#d63384",ini:"VC",bio:"Sabe quién chocó a quién antes que los comisarios."},
  TR:{n:"Toño R.",m:"Toño 93.9",c:"#1f9d55",ini:"TR",bio:"Especialista en automovilismo. «Nunca sabes lo que va a poner»."}};
 const PRONOS={
+ 9:[
+  {r:"LT",win:"JL",pod:["JL","GM","CS"],t:"Dos victorias en tres carreras: Laborin está imparable. En Las Vegas puede dejar el campeonato casi decidido.",loca:"Laborin llega a Qiddiya con más de 26 puntos de ventaja.",lok:null},
+  {r:"CC",win:"GM",pod:["GM","JL","CS"],t:"Mazato ya lleva tres vueltas rápidas. Los números dicen que es el más rápido de la parrilla y en las rectas de Las Vegas eso pesa.",loca:"Mazato hace su cuarta vuelta rápida.",lok:null},
+  {r:"VC",win:"CS",pod:["CS","JL","GM"],t:"Los Caballeros mandan por un punto en constructores y Salcido sabe que su victoria tiene que llegar ahora.",loca:"Los Caballeros salen de Las Vegas al frente de constructores.",lok:null},
+  {r:"TR",win:"AG",pod:["AG","ES","SA"],t:"Gutiérrez terminó a una vuelta en Norisring. Nunca saben lo que voy a poner: en Las Vegas pasa de último a primero.",loca:"Mao Zedong suma más puntos que Optura.",lok:null}
+ ],
  8:[
-  {r:"LT",win:"JL",pod:["JL","ES","CS"],t:"Laborin suma podios sin parar y ya le saca 11 puntos a Salcido. En Norisring, el urbano más corto del calendario, el líder manda.",loca:"Laborin amplía su ventaja en el campeonato.",lok:null},
-  {r:"CC",win:"ES",pod:["ES","JL","GM"],t:"Silva ganó con vuelta rápida y, cuando aparece su ritmo, nadie lo alcanza. Los números dicen que va por la segunda seguida.",loca:"Silva repite vuelta rápida.",lok:null},
-  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido tiene que ganar ya o se le escapa el campeonato. En Los Caballeros dicen que esta vez sí.",loca:"Salcido sale de Norisring como líder del campeonato.",lok:null},
-  {r:"TR",win:"SA",pod:["SA","MG","JN"],t:"Arguello terminó último en Australia. Nunca saben lo que voy a poner: en Norisring, el campeón despierta.",loca:"Arguello termina en el top 4.",lok:null}
+  {r:"LT",win:"JL",pod:["JL","ES","CS"],t:"Laborin suma podios sin parar y ya le saca 11 puntos a Salcido. En Norisring, el urbano más corto del calendario, el líder manda.",loca:"Laborin amplía su ventaja en el campeonato.",lok:true},
+  {r:"CC",win:"ES",pod:["ES","JL","GM"],t:"Silva ganó con vuelta rápida y, cuando aparece su ritmo, nadie lo alcanza. Los números dicen que va por la segunda seguida.",loca:"Silva repite vuelta rápida.",lok:false},
+  {r:"VC",win:"CS",pod:["CS","GM","JL"],t:"Salcido tiene que ganar ya o se le escapa el campeonato. En Los Caballeros dicen que esta vez sí.",loca:"Salcido sale de Norisring como líder del campeonato.",lok:false},
+  {r:"TR",win:"SA",pod:["SA","MG","JN"],t:"Arguello terminó último en Australia. Nunca saben lo que voy a poner: en Norisring, el campeón despierta.",loca:"Arguello termina en el top 4.",lok:true}
  ],
  7:[
   {r:"LT",win:"JL",pod:["JL","CS","GM"],t:"Laborin ganó y es líder. En Barbagallo, el circuito más corto del calendario, la presión de defender el liderato pesa más que nunca.",loca:"Laborin termina sin sanción.",lok:true},
